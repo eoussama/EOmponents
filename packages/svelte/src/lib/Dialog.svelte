@@ -1,0 +1,85 @@
+<!--
+  @component
+  A modal dialog on the native `<dialog>` element: focus trapping, Esc and the
+  backdrop come from the browser. Bind visibility with `bind:open`.
+-->
+<script lang="ts">
+  import { classes, isBackdropClick, type DialogOptions } from '@eomponents/core';
+  import type { Snippet } from 'svelte';
+  import type { HTMLDialogAttributes } from 'svelte/elements';
+  import { css } from './shared.js';
+
+  type Props = Omit<HTMLDialogAttributes, 'color' | 'title' | 'open' | 'onclose'> &
+    DialogOptions & {
+      open?: boolean;
+      /** Heading, and the dialog's accessible name. */
+      title?: string;
+      /** Content of the footer, usually buttons. */
+      footer?: Snippet;
+      /** Close when the backdrop is clicked. */
+      dismissOnBackdrop?: boolean;
+      /** Label of the close button. Pass `null` to hide the button. */
+      closeLabel?: string | null;
+      /** The dialog closed — Esc, the close button, the backdrop or a form inside it. */
+      onclose?: (returnValue: string) => void;
+      children?: Snippet;
+    };
+
+  const titleId = $props.id();
+
+  let {
+    open = $bindable(false),
+    title,
+    footer,
+    color,
+    size,
+    dismissOnBackdrop = false,
+    closeLabel = 'Close',
+    onclose,
+    class: className,
+    style,
+    children,
+    ...rest
+  }: Props = $props();
+
+  let dialog: HTMLDialogElement;
+
+  $effect(() => {
+    if (open && !dialog.open) dialog.showModal();
+    else if (!open && dialog.open) dialog.close();
+  });
+</script>
+
+<dialog
+  bind:this={dialog}
+  class={[classes.dialog({ color, size }), className]}
+  style={css(color, style)}
+  aria-labelledby={title ? titleId : undefined}
+  onclose={() => {
+    open = false;
+    onclose?.(dialog.returnValue);
+  }}
+  onclick={(event) => {
+    if (dismissOnBackdrop && isBackdropClick(dialog, event)) dialog.close();
+  }}
+  {...rest}
+>
+  {#if title || closeLabel}
+    <header class={classes.dialogHeader()}>
+      {#if title}
+        <h2 id={titleId} class={classes.dialogTitle()}>{title}</h2>
+      {:else}
+        <span></span>
+      {/if}
+      {#if closeLabel}
+        <button type="button" class={classes.dialogClose()} aria-label={closeLabel} onclick={() => dialog.close()}>
+          ×
+        </button>
+      {/if}
+    </header>
+  {/if}
+  <div class={classes.dialogBody()}>{@render children?.()}</div>
+  {#if footer}
+    <footer class={classes.dialogFooter()}>{@render footer()}</footer>
+  {/if}
+</dialog>
