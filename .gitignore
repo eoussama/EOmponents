@@ -1,14 +1,34 @@
+# Env
+.env*
+!.env.example
+
+# Dependencies
 node_modules/
+
+# Build output
 dist/
-.DS_Store
-*.log
-*.tsbuildinfo
-**/.vitepress/cache/
-storybook-static/
-.svelte-kit/
-.angular/
+build/
 bin/
 obj/
-coverage/
+.angular/
+.svelte-kit/
+storybook-static/
 packages/blazor/wwwroot/
+
+# Caches and reports
+coverage/
 .eslintcache
+*.tsbuildinfo
+**/.vitepress/cache/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp

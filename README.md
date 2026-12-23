@@ -170,7 +170,11 @@ Each push to `master` publishes the documentation to [eomponents.ouss.es](https:
 
 ### Releasing
 
-Set the new version in every `packages/*/package.json` and in `EOmponents.Blazor.csproj`, add its section to [`CHANGELOG.md`](CHANGELOG.md), then push a matching tag, such as `v2.0.0`. The [publish workflow](.github/workflows/publish.yml) checks the repository, publishes the five packages to npm and GitHub Packages, and creates the GitHub release from the changelog.
+Set the new version in every `packages/*/package.json` and in `EOmponents.Blazor.csproj`, add its section to [`CHANGELOG.md`](CHANGELOG.md), then push a matching tag, such as `v2.0.0`. The [publish workflow](.github/workflows/publish.yml) checks the repository, publishes the five packages to npm and the Blazor library to NuGet, copies all six to GitHub Packages, and creates the GitHub release from the changelog.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report vulnerabilities as the [security policy](SECURITY.md) describes, not in an issue.
 
 ## License
 
