@@ -13,7 +13,7 @@ const preview: Preview = {
     layout: "padded",
     controls: { expanded: true, sort: "requiredFirst" },
     docs: { source: { language: "html" } },
-    a11y: { test: "todo" },
+    a11y: { test: "error" },
   },
   decorators: [
     // Tabs, range fills and dialog triggers are wired from markup.

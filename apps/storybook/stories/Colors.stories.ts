@@ -23,7 +23,7 @@ function swatch(name: string): string {
   return html`
   <div class="eo-bg-${name}" style="padding: var(--eo-space-3); border-radius: var(--eo-radius-lg); min-height: 5.5rem">
     <strong>${name}</strong><br />
-    <code style="font-size: .8em; opacity: .85">.eo-${name}</code>
+    <code style="font-size: .8em">.eo-${name}</code>
   </div>`;
 }
 

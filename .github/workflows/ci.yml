@@ -37,6 +37,9 @@ jobs:
     - name: Check
       run: pnpm check
 
+    - name: Accessibility Check
+      run: pnpm a11y
+
     - name: End-to-end Test
       run: pnpm e2e
 

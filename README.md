@@ -118,6 +118,7 @@ pnpm build
 | `pnpm typecheck`                         | Type-check every package. Needs a build: the bindings are checked against the built core.          |
 | `pnpm test`                              | Run every test suite. Needs a build too.                                                           |
 | `pnpm e2e`                               | Drive the four framework examples in your installed Chrome or Edge.                                |
+| `pnpm a11y`                              | Check the accessibility of every story in the same browser. Needs `pnpm storybook:build`.          |
 | `pnpm storybook`, `pnpm storybook:build` | Run or build Storybook.                                                                            |
 | `pnpm docs:dev`, `pnpm docs:build`       | Run or build the documentation site.                                                               |
 | `pnpm examples`                          | Run the framework examples.                                                                        |
@@ -137,7 +138,7 @@ packages/
   blazor/     Components/
 apps/
   docs/       guide/  components/  frameworks/  reference/
-  storybook/  stories/
+  storybook/  stories/  scripts/a11y.mjs
   examples/   one page per framework, e2e.mjs
 ```
 
