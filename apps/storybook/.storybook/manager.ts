@@ -8,7 +8,7 @@ addons.setConfig({
     base: "light",
     brandTitle: "EOmponents",
     brandImage: "logo.svg",
-    brandUrl: "https://github.com/eoussama/eomponents",
+    brandUrl: "https://eomponents.ouss.es",
     colorPrimary: "#428bca",
     colorSecondary: "#428bca",
     fontBase: "\"Roboto\", system-ui, sans-serif",

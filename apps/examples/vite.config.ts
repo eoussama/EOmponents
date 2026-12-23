@@ -8,6 +8,8 @@ import { defineConfig } from "vite";
 const page = (name: string): string => resolve(import.meta.dirname, `${name}.html`);
 
 export default defineConfig({
+  // The published site has the examples in a folder.
+  base: "./",
   plugins: [vue(), svelte()],
   build: {
     rollupOptions: {

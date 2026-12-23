@@ -36,3 +36,4 @@ A rewrite. The look of v1 carries over; everything underneath is new. The [migra
 - `pnpm check` audits, lints, builds, type checks and tests the repository. Linting comes from `@eoussama/dx`.
 - `pnpm a11y` checks every story in a real browser: axe, focus, contrast, small screens and contrast themes.
 - Pushing a version tag publishes the packages to npm and GitHub Packages, and creates the GitHub release.
+- Pushing to `master` publishes the documentation, Storybook and the examples to [eomponents.ouss.es](https://eomponents.ouss.es).

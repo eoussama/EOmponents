@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">React bindings for <a href="https://github.com/eoussama/eomponents#readme">EOmponents</a>, the vivid lightweight stylesheet.</p>
+<p align="center">React bindings for <a href="https://eomponents.ouss.es">EOmponents</a>, the vivid lightweight stylesheet.</p>
 
 <p align="center">
     <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>
@@ -43,7 +43,7 @@ import "@eoussama/eomponents/css";
 </>;
 ```
 
-Every component, with its options, is in the [React guide](https://github.com/eoussama/eomponents/blob/master/apps/docs/frameworks/react.md).
+Every component, with its options, is in the [React guide](https://eomponents.ouss.es/frameworks/react), and you can [try it live](https://eomponents.ouss.es/examples/react.html).
 
 ## License
 

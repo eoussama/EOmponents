@@ -1,0 +1,73 @@
+name: Documentation
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, and none stopped halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v7
+
+    - name: Setup PNPM
+      uses: pnpm/action-setup@v6
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        cache: pnpm
+
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Build Packages
+      run: pnpm build
+
+    - name: Build Documentation
+      run: pnpm docs:build
+
+    - name: Build Storybook
+      run: pnpm storybook:build
+
+    - name: Build Examples
+      run: pnpm --filter @eoussama/eomponents-examples build
+
+    # Both only use relative links, so they work in any folder.
+    - name: Add Storybook and Examples
+      run: |
+        mv apps/storybook/storybook-static apps/docs/.vitepress/dist/storybook
+        mv apps/examples/dist apps/docs/.vitepress/dist/examples
+
+    - name: Upload Site
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: apps/docs/.vitepress/dist
+
+  # The only job allowed to publish, and it runs no code of the repository.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+    - name: Deploy Site
+      id: deploy
+      uses: actions/deploy-pages@v5

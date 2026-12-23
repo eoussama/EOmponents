@@ -94,7 +94,7 @@ Import `@eoussama/eomponents/auto` to wire up the data attributes when the page 
 
 ## Documentation
 
-Every component, token and mixin is covered in the [documentation](https://github.com/eoussama/eomponents/tree/master/apps/docs).
+Every component, token and mixin is covered in the [documentation](https://eomponents.ouss.es/), and [Storybook](https://eomponents.ouss.es/storybook/) shows them in every state.
 
 ## License
 

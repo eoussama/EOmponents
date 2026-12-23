@@ -3,6 +3,7 @@ import { defineConfig } from "vitepress";
 
 
 
+const site = "https://eomponents.ouss.es";
 // Set DOCS_BASE when the site is not served from the domain root, for example
 // DOCS_BASE=/eomponents/ for GitHub Pages.
 const base = process.env.DOCS_BASE ?? "/";
@@ -14,6 +15,7 @@ export default defineConfig({
   description: "Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime.",
   cleanUrls: true,
   lastUpdated: false,
+  sitemap: { hostname: site },
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: `${base}favicon.svg` }],
     ["meta", { name: "theme-color", content: "#428bca" }],
@@ -64,6 +66,15 @@ export default defineConfig({
       { text: "Components", link: "/components/button", activeMatch: "/(components|elements|layout)/" },
       { text: "Frameworks", link: "/frameworks/react", activeMatch: "/frameworks/" },
       { text: "Reference", link: "/reference/tokens", activeMatch: "/reference/" },
+      {
+        text: "Live",
+        // Only the published site has these two, so the links are complete. The
+        // target keeps the router from looking for a page of the docs.
+        items: [
+          { text: "Storybook", link: `${site}/storybook/`, target: "_self" },
+          { text: "Framework examples", link: `${site}/examples/`, target: "_self" },
+        ],
+      },
     ],
 
     sidebar: [

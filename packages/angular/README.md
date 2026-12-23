@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Angular bindings for <a href="https://github.com/eoussama/eomponents#readme">EOmponents</a>, the vivid lightweight stylesheet.</p>
+<p align="center">Angular bindings for <a href="https://eomponents.ouss.es">EOmponents</a>, the vivid lightweight stylesheet.</p>
 
 <p align="center">
     <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>
@@ -41,7 +41,7 @@ npm install @eoussama/eomponents-angular @eoussama/eomponents
 
 Add `"node_modules/@eoussama/eomponents/dist/css/eomponents.css"` to the `styles` of your build target in `angular.json`.
 
-Every component, with its options, is in the [Angular guide](https://github.com/eoussama/eomponents/blob/master/apps/docs/frameworks/angular.md).
+Every component, with its options, is in the [Angular guide](https://eomponents.ouss.es/frameworks/angular), and you can [try it live](https://eomponents.ouss.es/examples/angular.html).
 
 ## License
 

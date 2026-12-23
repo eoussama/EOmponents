@@ -80,8 +80,6 @@ import { configure } from "@eoussama/eomponents";
 configure({ theme: "auto", colors: { blue: "#2563eb" }, tokens: { radius: "8px" } });
 ```
 
-The documentation covers every component, token and mixin. It lives in [`apps/docs`](apps/docs) and runs locally with `pnpm docs:dev`.
-
 ## Packages
 
 | Package                                            | Description                                                                          |
@@ -94,6 +92,14 @@ The documentation covers every component, token and mixin. It lives in [`apps/do
 | [`EOmponents.Blazor`](packages/blazor)             | A Razor class library. Written but **not compiled yet**, and not published.          |
 
 `@eoussama/eomponents` owns the look, the class names and the few behaviors that need a script. The framework packages are thin: they call the same class builders and the same behaviors, so markup and accessibility are identical everywhere, and a fix in the core reaches all of them.
+
+## Documentation
+
+- [Documentation](https://eomponents.ouss.es/): every component, token and mixin, with live previews.
+- [Storybook](https://eomponents.ouss.es/storybook/): every component in every state, with an accessibility panel.
+- [Framework examples](https://eomponents.ouss.es/examples/): the same form in React, Vue, Svelte and Angular.
+
+The documentation lives in [`apps/docs`](apps/docs) and runs locally with `pnpm docs:dev`.
 
 ## Migrating from v1
 
@@ -141,6 +147,10 @@ apps/
   storybook/  stories/  scripts/a11y.mjs
   examples/   one page per framework, e2e.mjs
 ```
+
+### Publishing the site
+
+Each push to `master` publishes the documentation to [eomponents.ouss.es](https://eomponents.ouss.es), with Storybook and the examples in folders of their own. See the [documentation workflow](.github/workflows/doc.yml).
 
 ### Releasing
 
