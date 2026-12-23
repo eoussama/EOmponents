@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { classes } from '@eomponents/core';
+import { classes } from "@eoussama/eomponents";
 
-/** Stacks disclosures with consistent spacing. */
+
+
+/**
+ * @description
+ * Stacks disclosures with consistent spacing.
+ */
 </script>
 
 <template>
-  <div :class="classes.accordion()"><slot /></div>
+  <div :class="classes.accordion()">
+    <slot />
+  </div>
 </template>

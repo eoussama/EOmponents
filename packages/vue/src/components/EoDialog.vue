@@ -1,48 +1,62 @@
 <script setup lang="ts">
-import { accentStyle, classes, isBackdropClick, type EoColor, type EoSize } from '@eomponents/core';
-import { onMounted, useId, useTemplateRef, watch } from 'vue';
+import type { TEoColor, TEoSize } from "@eoussama/eomponents";
+import { accentStyle, classes, isBackdropClick, syncDialog } from "@eoussama/eomponents";
+import { onMounted, useId, useTemplateRef, watch } from "vue";
+
+
 
 /**
+ * @description
  * A modal dialog on the native `<dialog>` element: focus trapping, Esc and the
  * backdrop come from the browser. Bind visibility with `v-model:open`.
  */
 const props = withDefaults(
   defineProps<{
-    /** Heading, and the dialog's accessible name. */
+    /**
+     * @description
+     * Heading, and the dialog's accessible name.
+     */
     title?: string;
-    color?: EoColor;
-    size?: EoSize;
-    /** Close when the backdrop is clicked. */
+    color?: TEoColor;
+    size?: TEoSize;
+    /**
+     * @description
+     * Close when the backdrop is clicked.
+     */
     dismissOnBackdrop?: boolean;
-    /** Label of the close button. Pass an empty string to hide the button. */
+    /**
+     * @description
+     * Label of the close button. Pass an empty string to hide the button.
+     */
     closeLabel?: string;
   }>(),
-  { closeLabel: 'Close' },
+  { closeLabel: "Close" },
 );
 
 const emit = defineEmits<{
-  /** The dialog closed — Esc, the close button, the backdrop or a form inside it. */
+  /**
+   * @description
+   * The dialog closed — Esc, the close button, the backdrop or a form inside it.
+   */
   close: [returnValue: string];
 }>();
 
-const open = defineModel<boolean>('open', { default: false });
-const dialog = useTemplateRef<HTMLDialogElement>('dialog');
+const open = defineModel<boolean>("open", { default: false });
+const dialog = useTemplateRef<HTMLDialogElement>("dialog");
 const titleId = useId();
 
-const sync = (): void => {
-  const element = dialog.value;
-  if (!element) return;
-
-  if (open.value && !element.open) element.showModal();
-  else if (!open.value && element.open) element.close();
-};
+function sync(): void {
+  if (dialog.value) {
+    syncDialog(dialog.value, open.value);
+  }
+}
 
 onMounted(sync);
 watch(open, sync);
 
 function onClose(): void {
   open.value = false;
-  emit('close', dialog.value?.returnValue ?? '');
+  emit("close", dialog.value?.returnValue ?? "");
 }
 
 function onClick(event: MouseEvent): void {
@@ -63,7 +77,9 @@ function onClick(event: MouseEvent): void {
   >
     <header v-if="title || $slots.title || closeLabel" :class="classes.dialogHeader()">
       <h2 v-if="title || $slots.title" :id="titleId" :class="classes.dialogTitle()">
-        <slot name="title">{{ title }}</slot>
+        <slot name="title">
+          {{ title }}
+        </slot>
       </h2>
       <span v-else />
       <button
@@ -76,7 +92,11 @@ function onClick(event: MouseEvent): void {
         ×
       </button>
     </header>
-    <div :class="classes.dialogBody()"><slot /></div>
-    <footer v-if="$slots.footer" :class="classes.dialogFooter()"><slot name="footer" /></footer>
+    <div :class="classes.dialogBody()">
+      <slot />
+    </div>
+    <footer v-if="$slots.footer" :class="classes.dialogFooter()">
+      <slot name="footer" />
+    </footer>
   </dialog>
 </template>

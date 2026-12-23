@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor } from '@eomponents/core';
+import type { TEoColor } from "@eoussama/eomponents";
 
-/** A progress bar. Omit `value` for the indeterminate animation. Give it an `aria-label`. */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * A progress bar. Omit `value` for the indeterminate animation. Give it an `aria-label`.
+ */
 defineProps<{
-  color?: EoColor;
+  color?: TEoColor;
 }>();
 </script>
 

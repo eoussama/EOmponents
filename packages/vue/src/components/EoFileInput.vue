@@ -1,12 +1,19 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor } from '@eomponents/core';
+import type { TEoColor } from "@eoussama/eomponents";
 
-/** A file picker with a styled button. */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * A file picker with a styled button.
+ */
 defineProps<{
-  color?: EoColor;
+  color?: TEoColor;
 }>();
 </script>
 
 <template>
-  <input type="file" :class="classes.file({ color })" :style="accentStyle(color)" />
+  <input type="file" :class="classes.file({ color })" :style="accentStyle(color)">
 </template>

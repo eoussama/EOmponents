@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { classes } from '@eomponents/core';
+import { classes } from "@eoussama/eomponents";
 
-/** A single tab. */
+
+
+/**
+ * @description
+ * A single tab.
+ */
 </script>
 
 <template>
-  <button type="button" role="tab" :class="classes.tabsTab()"><slot /></button>
+  <button type="button" role="tab" :class="classes.tabsTab()">
+    <slot />
+  </button>
 </template>

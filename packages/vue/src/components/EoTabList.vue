@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import { classes } from '@eomponents/core';
+import { classes } from "@eoussama/eomponents";
 
-/** The row of tabs. Give it an `aria-label`. */
+
+
+/**
+ * @description
+ * The row of tabs. Give it an `aria-label`.
+ */
 </script>
 
 <template>
-  <div role="tablist" :class="classes.tabsList()"><slot /></div>
+  <div role="tablist" :class="classes.tabsList()">
+    <slot />
+  </div>
 </template>

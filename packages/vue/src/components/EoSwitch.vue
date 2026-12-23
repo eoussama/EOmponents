@@ -1,12 +1,19 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor, type EoSize } from '@eomponents/core';
+import type { TEoColor, TEoSize } from "@eoussama/eomponents";
 
-/** An on/off switch (`role="switch"`). The default slot is its label. Supports `v-model` (boolean). */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * An on/off switch (`role="switch"`). The default slot is its label. Supports `v-model` (boolean).
+ */
 defineOptions({ inheritAttrs: false });
 
 defineProps<{
-  color?: EoColor;
-  size?: EoSize;
+  color?: TEoColor;
+  size?: TEoSize;
 }>();
 
 const model = defineModel<boolean>({ default: false });
@@ -21,7 +28,7 @@ const model = defineModel<boolean>({ default: false });
       role="switch"
       :class="classes.switch({ color })"
       :style="accentStyle(color)"
-    />
+    >
     <slot />
   </label>
 </template>

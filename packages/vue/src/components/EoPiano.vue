@@ -1,10 +1,20 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor } from '@eomponents/core';
+import type { TEoColor } from "@eoussama/eomponents";
 
-/** A row of buttons fused into one bar. Give it an `aria-label`. */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * A row of buttons fused into one bar. Give it an `aria-label`.
+ */
 defineProps<{
-  /** Colours every key; a key's own `color` still wins. */
-  color?: EoColor;
+  /**
+   * @description
+   * Colors every key; a key's own `color` still wins.
+   */
+  color?: TEoColor;
   vertical?: boolean;
   block?: boolean;
 }>();

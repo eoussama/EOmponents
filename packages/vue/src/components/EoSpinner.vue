@@ -1,15 +1,25 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor, type EoSize } from '@eomponents/core';
+import type { TEoColor, TEoSize } from "@eoussama/eomponents";
 
-/** A loading indicator. */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * A loading indicator.
+ */
 withDefaults(
   defineProps<{
-    color?: EoColor;
-    size?: EoSize;
-    /** Announced by screen readers. */
+    color?: TEoColor;
+    size?: TEoSize;
+    /**
+     * @description
+     * Announced by screen readers.
+     */
     label?: string;
   }>(),
-  { label: 'Loading' },
+  { label: "Loading" },
 );
 </script>
 

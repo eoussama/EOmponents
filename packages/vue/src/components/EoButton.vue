@@ -1,24 +1,38 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor, type EoSize } from '@eomponents/core';
+import type { IBtnOptions, TEoColor, TEoSize } from "@eoussama/eomponents";
+
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
 
 /**
+ * @description
  * A button with the EOmponents "key" look.
  * For links, style an anchor instead: `<a :class="classes.btn({ color: 'blue' })">`.
  */
 withDefaults(
   defineProps<{
-    color?: EoColor;
-    variant?: 'solid' | 'invert' | 'ghost' | 'flat';
-    size?: EoSize;
-    /** Stretch to the container's width. */
+    color?: TEoColor;
+    variant?: IBtnOptions["variant"];
+    size?: TEoSize;
+    /**
+     * @description
+     * Stretch to the container's width.
+     */
     block?: boolean;
-    /** Square, for a single icon. */
+    /**
+     * @description
+     * Square, for a single icon.
+     */
     icon?: boolean;
-    /** Shows a spinner and blocks interaction while keeping the button's size. */
+    /**
+     * @description
+     * Shows a spinner and blocks interaction while keeping the button's size.
+     */
     loading?: boolean;
-    type?: 'button' | 'submit' | 'reset';
+    type?: "button" | "submit" | "reset";
   }>(),
-  { type: 'button' },
+  { type: "button" },
 );
 </script>
 

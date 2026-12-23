@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor, type EoSize } from '@eomponents/core';
-import { computed } from 'vue';
+import type { TEoColor, TEoSize } from "@eoussama/eomponents";
+import { accentStyle, classes } from "@eoussama/eomponents";
+import { computed } from "vue";
+
+
 
 /**
+ * @description
  * A native `<select>` dressed as a key. Supports `v-model`.
- * For a labelled one, use `<EoField as="select">`.
+ * For a labeled one, use `<EoField as="select">`.
  */
 defineProps<{
-  color?: EoColor;
-  size?: EoSize;
+  color?: TEoColor;
+  size?: TEoSize;
   block?: boolean;
 }>();
 

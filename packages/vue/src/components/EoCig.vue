@@ -1,11 +1,18 @@
 <script setup lang="ts">
-import { accentStyle, classes, type EoColor, type EoSize } from '@eomponents/core';
+import type { ICigOptions, TEoColor, TEoSize } from "@eoussama/eomponents";
 
-/** A small label, badge or tag. */
+import { accentStyle, classes } from "@eoussama/eomponents";
+
+
+
+/**
+ * @description
+ * A small label, badge or tag.
+ */
 defineProps<{
-  color?: EoColor;
-  variant?: 'solid' | 'invert';
-  size?: EoSize;
+  color?: TEoColor;
+  variant?: ICigOptions["variant"];
+  size?: TEoSize;
   round?: boolean;
 }>();
 </script>
