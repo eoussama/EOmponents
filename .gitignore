@@ -3,12 +3,12 @@ dist/
 .DS_Store
 *.log
 *.tsbuildinfo
-.vitepress/cache/
+**/.vitepress/cache/
 storybook-static/
-apps/docs/.vitepress/dist/
 .svelte-kit/
 .angular/
 bin/
 obj/
 coverage/
-apps/docs/.vitepress/theme/generated/
+packages/blazor/wwwroot/
+.eslintcache
