@@ -48,7 +48,8 @@ const restore = configure({
 | `onThemeChange(listener, target?)` | Calls `listener({ theme, resolved })` on every change, including the operating system switching under `auto`. Returns an unsubscribe function. |
 | `rememberTheme(key = 'eo-theme', target?)` | Restores the theme from `localStorage` and saves it on change. |
 
-`setTheme()` also dispatches a bubbling `eo:themechange` event.
+`setTheme()` dispatches a bubbling `eo:themechange` event. Components switch at
+once, without transitions.
 
 ## Behaviors
 

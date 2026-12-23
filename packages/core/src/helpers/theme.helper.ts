@@ -51,7 +51,27 @@ export function resolveTheme(target?: TNullable<Element>): string {
 
 /**
  * @description
- * Applies a theme to `target`.
+ * Runs `change` with the transitions of `target` and everything in it held
+ * back, so the new colors are painted at once.
+ *
+ * @param target - The element about to change.
+ * @param change - Changes it.
+ */
+function withoutTransitions(target: Element, change: () => void): void {
+  const attribute = data("switching");
+
+  target.setAttribute(attribute, "");
+  change();
+  // Reading a style settles it. Without this the browser would only see the
+  // attribute gone, and transition after all.
+  void globalThis.getComputedStyle?.(target).color;
+  target.removeAttribute(attribute);
+}
+
+/**
+ * @description
+ * Applies a theme to `target`. The switch is immediate: components do not
+ * transition from one theme to the other.
  *
  * @param theme - The theme, or `null` to remove the attribute and fall back to the stylesheet's default.
  * @param target - The element to change, the root element by default.
@@ -63,11 +83,16 @@ export function setTheme(theme: TNullable<TEoTheme>, target?: TNullable<Element>
     return;
   }
 
-  if (isNil(theme)) {
-    el.removeAttribute(data("theme"));
-  }
-  else {
-    el.setAttribute(data("theme"), theme);
+  // Holding transitions back restyles the page, which is only worth it for a change.
+  if (getTheme(el) !== (theme ?? null)) {
+    withoutTransitions(el, () => {
+      if (isNil(theme)) {
+        el.removeAttribute(data("theme"));
+      }
+      else {
+        el.setAttribute(data("theme"), theme);
+      }
+    });
   }
 
   el.dispatchEvent(

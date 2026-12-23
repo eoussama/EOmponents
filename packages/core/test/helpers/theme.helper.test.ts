@@ -25,6 +25,24 @@ describe("theme", () => {
     vi.unstubAllGlobals();
   });
 
+  it("holds transitions back only while it switches", () => {
+    const read = vi.spyOn(globalThis, "getComputedStyle").mockImplementation((element) => {
+      expect(element.getAttribute("data-eo-theme")).toBe("dark");
+      expect(element.hasAttribute("data-eo-switching")).toBe(true);
+
+      return { color: "" } as CSSStyleDeclaration;
+    });
+
+    setTheme("dark");
+    expect(read).toHaveBeenCalledOnce();
+    expect(document.documentElement.hasAttribute("data-eo-switching")).toBe(false);
+
+    // Nothing to hold back when the theme stays the same.
+    setTheme("dark");
+    expect(read).toHaveBeenCalledOnce();
+    read.mockRestore();
+  });
+
   it("notifies listeners, including on direct attribute changes", async () => {
     const seen: string[] = [];
     const stop = onThemeChange(({ resolved }) => seen.push(resolved));

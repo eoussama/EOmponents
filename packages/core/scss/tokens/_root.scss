@@ -129,6 +129,14 @@ $-p: config.$prefix;
     // A themed subtree repaints its own text so nested themes are readable.
     [#{eo.data(theme)}] {
       color: eo.token(text);
+      // It may be a control, with a focus ring around its edge.
+      @include eo.unpainted($ring: false);
+    }
+
+    // Set by `setTheme()` while it switches: every color changes at once, and
+    // that many transitions take longer than the switch itself.
+    [#{eo.data(switching)}] {
+      #{eo.prop(duration)}: 0s !important;
     }
 
     @keyframes #{$-p}-spin {
