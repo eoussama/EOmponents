@@ -3,7 +3,7 @@
 @use "../abstracts" as eo;
 
 @mixin list {
-  @include eo.accent(eo.token(text-muted));
+  @include eo.accent(eo.token(text-muted), false);
 
   margin-block: eo.space(3);
   padding-inline-start: 1.4em;

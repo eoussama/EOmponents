@@ -10,7 +10,7 @@ $-p: config.$prefix;
 
 @if config.enabled(progress) {
   @include eo.component(progress) {
-    @include eo.accent(eo.token(text), eo.token(surface));
+    @include eo.accent(eo.token(text), false);
 
     display: block;
     width: 100%;

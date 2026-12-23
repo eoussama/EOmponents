@@ -10,7 +10,7 @@
 
 @if config.enabled(select) {
   @include eo.component(select) {
-    @include eo.accent(eo.token(border), eo.token(text));
+    @include eo.accent(eo.token(border), false);
 
     max-width: 100%;
     padding: 0.5em 2.2em 0.5em 0.75em;

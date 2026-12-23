@@ -33,7 +33,7 @@
 
 @if config.enabled(range) {
   @include eo.component(range) {
-    @include eo.accent(eo.token(text), eo.token(surface));
+    @include eo.accent(eo.token(text), false);
 
     #{eo.prop(range-fill)}: 0%;
 

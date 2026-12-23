@@ -10,15 +10,25 @@
 
 @if config.enabled(piano) {
   @include eo.component(piano) {
-    // Re-export the (non-inherited) accent so the keys can pick it up.
+    @include eo.accent;
+
+    // The accent is not inherited, so the keys read it from these.
     #{eo.prop(group-accent)}: var(#{eo.prop(accent)});
-    #{eo.prop(group-on-accent)}: var(#{eo.prop(on-accent)});
+    #{eo.prop(group-on-a)}: #{eo.token(on-a)};
 
     display: inline-flex;
     vertical-align: middle;
     isolation: isolate;
 
     > #{eo.sel(btn)} {
+      // Fallbacks, so a key with a color of its own keeps it, and its text.
+      @include eo.accent(
+        var(#{eo.prop(group-accent)}, #{eo.token(neutral)}),
+        eo.token(group-on-a)
+      );
+
+      #{eo.prop(btn-ink)}: var(#{eo.prop(accent)}, var(#{eo.prop(group-accent)}, #{eo.token(text)}));
+
       flex: 0 1 auto;
       border-radius: 0;
 
@@ -71,14 +81,6 @@
           #{eo.prop(btn-depth)}: 0px;
         }
       }
-    }
-  }
-
-  @include eo.layer(components) {
-    // Zero specificity: a key's own `.eo-<color>` class always wins.
-    :where(#{eo.sel(piano)}) > :where(#{eo.sel(btn)}) {
-      #{eo.prop(accent)}: var(#{eo.prop(group-accent)});
-      #{eo.prop(on-accent)}: var(#{eo.prop(group-on-accent)});
     }
   }
 }

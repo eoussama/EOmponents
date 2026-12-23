@@ -15,7 +15,7 @@
 
 @if config.enabled(disclosure) {
   @include eo.component(disclosure) {
-    @include eo.accent(eo.token(border), eo.token(text));
+    @include eo.accent(eo.token(border), false);
 
     color: eo.token(text);
     background-color: eo.token(surface);

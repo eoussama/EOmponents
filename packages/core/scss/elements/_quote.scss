@@ -3,7 +3,7 @@
 @use "../abstracts" as eo;
 
 @mixin quote {
-  @include eo.accent(eo.token(text-muted));
+  @include eo.accent(eo.token(text-muted), false);
 
   margin: eo.space(4) 0;
   padding-inline-start: eo.space(3);

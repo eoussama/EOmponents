@@ -17,6 +17,7 @@
     #{eo.prop(btn-face)}: #{eo.token(a)};
     #{eo.prop(btn-bg)}: #{eo.token(btn-face)};
     #{eo.prop(btn-fg)}: #{eo.token(on-a)};
+    #{eo.prop(btn-ink)}: var(#{eo.prop(accent)}, #{eo.token(text)});
     #{eo.prop(btn-depth)}: #{eo.token(key-depth)};
 
     position: relative;
@@ -85,13 +86,13 @@
     // Neutral face, colored label.
     &--invert {
       #{eo.prop(btn-face)}: #{eo.token(neutral)};
-      @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));
+      @include eo.ink(eo.prop(btn-fg), eo.token(btn-ink));
     }
 
     // No face until hovered.
     &--ghost {
       #{eo.prop(btn-face)}: transparent;
-      @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));
+      @include eo.ink(eo.prop(btn-fg), eo.token(btn-ink));
       #{eo.prop(btn-depth)}: 0px;
       #{eo.prop(key-light)}: transparent;
 

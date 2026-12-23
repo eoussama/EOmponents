@@ -36,13 +36,21 @@
 /// Resolves the accent of the current element into two private properties:
 /// `--eo-a` (the color) and `--eo-on-a` (text placed on it).
 ///
-/// `$fallback` / `$on-fallback` are used when the element carries no accent.
+/// `$fallback` / `$on-fallback` are used when the element carries no accent. Pass
+/// `false` as `$on-fallback` when nothing is painted on the accent, to leave
+/// `--eo-on-a` out.
 @mixin accent($fallback: fn.token(neutral), $on-fallback: null) {
   #{fn.prop(a)}: var(#{fn.prop(accent)}, #{$fallback});
 
   @if $on-fallback {
     #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, #{$on-fallback});
-  } @else {
+
+    @include on-color-supports {
+      // Invalid without an accent, which is what lets `$on-fallback` through.
+      #{fn.prop(on-derived)}: #{fn.on-color-runtime(fn.token(accent))};
+      #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, var(#{fn.prop(on-derived)}, #{$on-fallback}));
+    }
+  } @else if $on-fallback == null {
     #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, #{fn.token(on-neutral)});
 
     @include on-color-supports {

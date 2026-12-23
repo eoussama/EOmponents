@@ -3,7 +3,7 @@
 @use "../abstracts" as eo;
 
 @mixin hr {
-  @include eo.accent(eo.token(border));
+  @include eo.accent(eo.token(border), false);
 
   height: 2px;
   margin-block: eo.space(4);
