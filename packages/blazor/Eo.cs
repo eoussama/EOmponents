@@ -4,7 +4,7 @@ namespace EOmponents.Blazor;
 
 /// <summary>
 /// Class-name helpers shared by the components — the C# counterpart of
-/// <c>classes</c> in <c>@eomponents/core</c>. Useful in your own markup too:
+/// <c>classes</c> in <c>@eoussama/eomponents</c>. Useful in your own markup too:
 /// <c>&lt;a class="@Eo.Block("btn", "blue", ("lg", true))"&gt;</c>.
 /// </summary>
 public static partial class Eo
@@ -18,7 +18,7 @@ public static partial class Eo
     [GeneratedRegex("^[a-zA-Z][a-zA-Z0-9-]*$")]
     private static partial Regex PaletteName();
 
-    /// <summary>Whether a colour names a palette entry (<c>blue</c>) rather than a CSS colour (<c>#0d9488</c>).</summary>
+    /// <summary>Whether a color names a palette entry (<c>blue</c>) rather than a CSS color (<c>#0d9488</c>).</summary>
     public static bool IsPaletteName(string? color) =>
         !string.IsNullOrWhiteSpace(color) && PaletteName().IsMatch(color);
 
@@ -30,7 +30,7 @@ public static partial class Eo
 
     /// <summary>
     /// <c>Block("btn", "blue", ("lg", true))</c> → <c>eo-btn eo-btn--lg eo-blue</c>.
-    /// A colour that is not a palette name adds no class; pair with <see cref="Accent"/>.
+    /// A color that is not a palette name adds no class; pair with <see cref="Accent"/>.
     /// </summary>
     public static string Block(string name, string? color = null, params (string Modifier, bool Enabled)[] modifiers)
     {
@@ -47,7 +47,7 @@ public static partial class Eo
         return string.Join(' ', parts);
     }
 
-    /// <summary>Inline style for an arbitrary CSS colour; <c>null</c> for palette names.</summary>
+    /// <summary>Inline style for an arbitrary CSS color; <c>null</c> for palette names.</summary>
     public static string? Accent(string? color) =>
         string.IsNullOrWhiteSpace(color) || IsPaletteName(color) ? null : $"--{Prefix}-accent: {color}";
 
