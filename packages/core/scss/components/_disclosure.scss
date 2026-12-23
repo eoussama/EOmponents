@@ -16,6 +16,7 @@
 @if config.enabled(disclosure) {
   @include eo.component(disclosure) {
     @include eo.accent(eo.token(border), false);
+    @include eo.unpainted;
 
     color: eo.token(text);
     background-color: eo.token(surface);
@@ -41,11 +42,8 @@
         display: none;
       }
 
-      &:focus-visible {
-        @include eo.focus-ring;
-
-        outline-offset: -2px;
-      }
+      @include eo.focusable;
+      @include eo.ring-inside;
 
       // Chevron
       &::after {

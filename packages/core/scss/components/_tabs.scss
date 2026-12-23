@@ -22,15 +22,15 @@
   @include eo.component(tabs) {
     @include eo.accent(eo.token(text), false);
 
-    #{eo.prop(tabs-accent)}: #{eo.token(a)};
+    @include eo.edge(eo.prop(tabs-line), eo.token(a));
     #{eo.prop(tabs-rest)}: transparent;
 
     display: flex;
     flex-direction: column;
 
     // Only system colors survive here: without them every tab looks selected.
-    @media (forced-colors: active) {
-      #{eo.prop(tabs-accent)}: Highlight;
+    @include eo.forced-colors {
+      #{eo.prop(tabs-line)}: Highlight;
       #{eo.prop(tabs-rest)}: Canvas;
     }
 
@@ -43,7 +43,7 @@
       box-shadow: inset 0 -2px 0 eo.token(border);
       scrollbar-width: thin;
 
-      @media (forced-colors: active) {
+      @include eo.forced-colors {
         border-block-end: 2px solid;
       }
     }
@@ -55,7 +55,7 @@
       font: inherit;
       font-weight: 700;
       line-height: 1.25;
-      color: eo.token(text-muted);
+      color: eo.muted();
       white-space: nowrap;
       appearance: none;
       cursor: pointer;
@@ -64,26 +64,27 @@
       border-block-end: eo.token(key-depth) solid eo.token(tabs-rest);
       border-radius: eo.token(radius) eo.token(radius) 0 0;
       @include eo.motion(color, background-color, border-color);
-
-      &:focus-visible {
-        @include eo.focus-ring;
-
-        outline-offset: -2px;
-      }
+      @include eo.focusable;
+      @include eo.ring-inside;
 
       &:hover:not(:disabled, [aria-disabled="true"]) {
-        color: eo.token(text);
-        background-color: eo.token(surface-2);
+        color: eo.on-paint(eo.token(text));
+        @include eo.paint-wash(background-color, eo.token(surface-2), 0.1);
       }
 
       &[aria-selected="true"] {
-        @include eo.ink(color, eo.token(tabs-accent));
-        border-block-end-color: eo.token(tabs-accent);
+        @include eo.ink(color, eo.token(a));
+        border-block-end-color: eo.token(tabs-line);
       }
 
       &:disabled,
       &[aria-disabled="true"] {
         @include eo.disabled;
+
+        // In a contrast theme, a gray edge would make it look selected.
+        &:not([aria-selected="true"]) {
+          border-color: eo.token(tabs-rest);
+        }
       }
     }
 
@@ -137,11 +138,11 @@
       border-radius: eo.token(radius) 0 0 eo.token(radius);
 
       &[aria-selected="true"] {
-        border-inline-end-color: eo.token(tabs-accent);
+        border-inline-end-color: eo.token(tabs-line);
       }
 
       // The resting edge is opaque here, and would cover the list's own.
-      @media (forced-colors: active) {
+      @include eo.forced-colors {
         margin-inline-end: 0;
       }
     }

@@ -71,6 +71,18 @@
   @return mix($color, black, $amount);
 }
 
+/// `$color`, unless the element sits on a surface painted with a color, whose
+/// own text color then takes over. See the `painted` mixin.
+@function on-paint($color) {
+  @return var(#{prop(on-paint)}, #{$color});
+}
+
+/// Secondary text and quiet borders, on whatever is behind them. On a background
+/// of the element itself, read `token(text-muted)`.
+@function muted() {
+  @return on-paint(token(text-muted));
+}
+
 // -----------------------------------------------------------------------------
 // Contrast
 // -----------------------------------------------------------------------------

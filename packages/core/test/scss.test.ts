@@ -18,10 +18,10 @@ function compile(source: string, compiler: ICompiler = sass): string {
 }
 
 const withConfig = (config: string): string => compile(`@use "index" with (${config});`);
+const block = (css: string, selector: string): string => css.slice(css.indexOf(selector)).split("}", 1)[0]!;
+const css = compile("@use \"index\";");
 
 describe("default build", () => {
-  const css = compile("@use \"index\";");
-
   it("emits every component into cascade layers", () => {
     expect(css).toContain("@layer eo.tokens, eo.base, eo.layout, eo.components, eo.helpers;");
     for (const name of [
@@ -90,6 +90,26 @@ describe("default build", () => {
   });
 });
 
+describe("themes", () => {
+  it.each(["light", "dark"])("keeps the text and focus colors of %s readable on every surface", (theme) => {
+    const tokens = block(css, `[data-eo-theme=${theme}]`).matchAll(/--eo-([\w-]+): ([^;]+);/g);
+    const values: Record<string, string> = Object.fromEntries([...tokens].map(match => match.slice(1)));
+
+    for (const surface of ["surface", "surface-2", "surface-3"]) {
+      for (const text of ["text", "text-muted", "link", "link-hover", "link-visited"]) {
+        expect(contrast(values[text]!, values[surface]!), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+
+      expect(contrast(values.focus!, values[surface]!), `focus on ${surface}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("does not draw a radio as chosen while none of its group is", () => {
+    expect(css).toContain(".eo-checkbox:indeterminate");
+    expect(css).not.toContain(".eo-radio:indeterminate");
+  });
+});
+
 describe("configuration", () => {
   it("changes the prefix everywhere", () => {
     const css = withConfig("$prefix: \"ui\"");
@@ -133,6 +153,14 @@ describe("configuration", () => {
     expect(css).not.toContain(".eo-mt-1");
   });
 
+  it("takes breakpoints away, and in any unit", () => {
+    const css = withConfig("$breakpoints: (sm: null, md: 48em)");
+
+    expect(css).toContain("@media (min-width: 48em)");
+    expect(css).not.toContain("(min-width: 480px)");
+    expect(compile("@use \"api\" as eo; a { @include eo.down(48em) { color: red; } }")).toContain("@media (width < 48em)");
+  });
+
   it("can exclude modules", () => {
     const css = withConfig("$exclude: (landleg, table)");
 
@@ -151,12 +179,11 @@ describe("configuration", () => {
 
   it("completes a custom theme from the built-in one with the same scheme", () => {
     const css = withConfig("$theme: \"ocean\", $themes: (ocean: (scheme: dark, surface: #02202b), paper: (surface: #fdf6e3))");
-    const block = (selector: string): string => css.slice(css.indexOf(selector)).split("}", 1)[0]!;
 
-    expect(block("[data-eo-theme=ocean]")).toContain("--eo-border: #364552;");
-    expect(block("[data-eo-theme=paper]")).toContain("--eo-border: #d5d9dc;");
-    expect(block(":root")).toContain("--eo-surface: #02202b;");
-    expect(block(":root")).toContain("--eo-border: #364552;");
+    expect(block(css, "[data-eo-theme=ocean]")).toContain("--eo-border: #364552;");
+    expect(block(css, "[data-eo-theme=paper]")).toContain("--eo-border: #d5d9dc;");
+    expect(block(css, ":root")).toContain("--eo-surface: #02202b;");
+    expect(block(css, ":root")).toContain("--eo-border: #364552;");
   });
 
   it("rejects invalid configuration with a clear message", () => {

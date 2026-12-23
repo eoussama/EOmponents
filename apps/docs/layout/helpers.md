@@ -39,7 +39,7 @@ Also: `.eo-mx-auto`, and `.eo-gap-<step>` for [rows, stacks and clusters](/layou
 | Group | Classes |
 | --- | --- |
 | Alignment | `.eo-txt-left`, `-center`, `-right`, `-justify`, `-start`, `-end` |
-| Weight & style | `.eo-txt-bold`, `-light`, `-italic` |
+| Weight & style | `.eo-txt-bold`, `-thin`, `-italic` |
 | Decoration | `.eo-txt-underline`, `-strikethrough`, `-overline`, `-shadow` |
 | Case | `.eo-txt-uppercase`, `-lowercase`, `-capitalize` |
 | Size | `.eo-txt-sm`, `-lg` |
@@ -48,7 +48,12 @@ Also: `.eo-mx-auto`, and `.eo-gap-<step>` for [rows, stacks and clusters](/layou
 ## Color
 
 For every palette color and alias: `.eo-txt-<color>` and `.eo-bg-<color>`.
-Background helpers also set a readable text color.
+Text helpers keep the hue and adapt the lightness to the theme, so even yellow is
+readable on white. Background helpers also set a readable text color, which links
+and `.eo-txt-*` inside take as well.
+
+Colors close to white or black, such as `.eo-txt-light` and `.eo-txt-dark`, never
+adapt. They are for text over a picture or a background of your own.
 
 ```html demo
 <div class="eo-cluster">

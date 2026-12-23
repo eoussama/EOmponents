@@ -59,6 +59,21 @@
   }
 }
 
+/// Makes the system's highlight color the accent where the operating system
+/// imposes its colors, and its gray while disabled — for controls whose accent
+/// tells a state. Include it after `accent`.
+@mixin forced-accent {
+  @include forced-colors {
+    #{fn.prop(a)}: Highlight;
+    #{fn.prop(on-a)}: HighlightText;
+
+    &:disabled {
+      #{fn.prop(a)}: GrayText;
+      #{fn.prop(on-a)}: Canvas;
+    }
+  }
+}
+
 /// Sets the accent of an element from a palette key, a semantic alias or any
 /// CSS color: `@include eo.set-accent(blue)` / `eo.set-accent(#ff00aa)`.
 @mixin set-accent($color) {
@@ -81,22 +96,123 @@
   }
 }
 
+/// Content only applied where the operating system imposes its own colors
+/// (Windows contrast themes). Backgrounds, shadows and gradients are dropped
+/// there, and only system colors survive.
+@mixin forced-colors {
+  @media (forced-colors: active) {
+    @content;
+  }
+}
+
+/// For an element painted with a color: links, focus rings, secondary and
+/// colored text placed directly on it take `$ink`, its text color, because the
+/// theme picked theirs for plain surfaces and few colors leave room for a second
+/// one.
+@mixin painted($ink: fn.token(on-a)) {
+  // Off the edge: on a page in the color of the text, the element would only
+  // look smaller.
+  @include ring-inside(2);
+
+  #{fn.prop(on-paint)}: #{$ink};
+}
+
+/// For an element that brings the theme's own surface back, wherever it sits. Pass
+/// `false` as `$ring` to leave its focus ring where it is.
+@mixin unpainted($ring: true) {
+  @if $ring {
+    @include ring-inside;
+  }
+
+  #{fn.prop(on-paint)}: initial;
+  #{fn.prop(on-tint)}: initial;
+}
+
+/// For a small element with a face of its own, such as a button: secondary and
+/// colored text inside take its text color, while the element itself keeps the
+/// focus ring of the surface around it.
+@mixin own-face {
+  @at-root :where(#{&}) > * {
+    #{fn.prop(on-paint)}: currentColor;
+  }
+}
+
+/// A wash of the accent over the surface. Links on it take the text color: the
+/// wash costs the theme's own too much contrast.
+@mixin tinted($amount) {
+  #{fn.prop(on-tint)}: currentColor;
+
+  @include paint-wash(background-color, fn.mix(fn.token(a), fn.token(surface), 100% - $amount));
+}
+
+/// Sets `$property` to `$color`, or on a painted surface to a wash of it, away from
+/// its text, whichever way that is.
+@mixin paint-wash($property, $color, $amount: 0.2) {
+  #{$property}: #{fn.token(wash, $color)};
+
+  @include on-color-supports {
+    // Invalid where nothing is painted, which lets `$color` through.
+    #{fn.prop(wash)}: #{"oklch(from #{fn.token(on-paint)} calc(1 - l) 0 h / #{$amount})"};
+  }
+}
+
+/// Sets `$property` to `$value`, or to `$fallback` in browsers that can not
+/// derive it, unless a painted surface has a color to use instead.
+@mixin -derived($property, $value, $fallback, $own-face) {
+  @if not $own-face {
+    $value: fn.on-paint($value);
+    $fallback: fn.on-paint($fallback);
+  }
+
+  #{$property}: #{$fallback};
+
+  @include on-color-supports {
+    #{$property}: #{$value};
+  }
+}
+
 /// Sets `$property` to a readable, colored ink derived from `$color` — for
 /// colored text sitting on a surface (labels, titles, inverted buttons).
 /// Keeps the hue, takes its lightness from the theme (`--eo-ink-l`), so the
 /// result has enough contrast whatever color comes in.
-@mixin ink($property, $color) {
-  #{$property}: #{fn.mix($color, fn.token(text), 60%)};
+///
+/// Pass `true` as `$own-face` when the text sits on a background of the element
+/// itself, rather than on whatever is behind it.
+@mixin ink($property, $color, $own-face: false) {
+  @include -derived(
+    $property,
+    oklch(from #{$color} #{fn.token(ink-l)} min(c, 0.16) h),
+    fn.mix($color, fn.token(text), 60%),
+    $own-face
+  );
+}
 
-  @include on-color-supports {
-    #{$property}: oklch(from #{$color} #{fn.token(ink-l)} min(c, 0.16) h);
-  }
+/// Sets `$property` to `$color`, moved only as far from the surface as it takes
+/// to be told apart from it (3:1) — for borders and indicators that carry
+/// meaning. The theme decides how far through `--eo-edge-l`.
+///
+/// Pass `true` as `$own-face` as for `ink`.
+@mixin edge($property, $color, $own-face: false) {
+  // OKLab: a near-gray has no hue of its own in OKLCH, and would turn reddish.
+  @include -derived(
+    $property,
+    oklab(from #{$color} #{fn.token(edge-l)} a b),
+    fn.mix($color, fn.token(text), 35%),
+    $own-face
+  );
 }
 
 /// The visible focus indicator shared by every interactive component.
 @mixin focus-ring($color: fn.token(focus)) {
-  outline: fn.token(focus-width) solid #{$color};
-  outline-offset: fn.token(focus-offset);
+  outline: fn.token(focus-width) solid #{fn.on-paint($color)};
+  outline-offset: fn.token(ring-offset, fn.token(focus-offset));
+}
+
+/// Draws the focus ring of the element inside its edge: where there is no room
+/// around it, or where the color of the ring is meant for its own surface.
+/// `$depth` is how far in, as a multiple of its width.
+@mixin ring-inside($depth: 1) {
+  #{fn.prop(ring-offset)}: calc(#{-$depth} * #{fn.token(focus-width)});
 }
 
 /// Applies `focus-ring` on keyboard focus.
@@ -127,14 +243,20 @@
 
 /// Transitions of a key: the color eases, the press is immediate.
 @mixin key-motion {
+  $press: min(0.06s, #{fn.token(duration)});
+
   transition:
     background-color #{fn.token(duration)} #{fn.token(ease)},
     color #{fn.token(duration)} #{fn.token(ease)},
-    box-shadow 0.06s linear,
-    translate 0.06s linear;
+    box-shadow $press linear,
+    translate $press linear;
+  @include -reduced-motion;
+}
 
+// Not zero, which would keep `transitionend` from firing, unless the duration is.
+@mixin -reduced-motion {
   @media (prefers-reduced-motion: reduce) {
-    transition-duration: 0.01ms;
+    transition-duration: min(0.01ms, #{fn.token(duration)});
   }
 }
 
@@ -144,6 +266,13 @@
   border-block-start-color: $color;
   border-radius: 50%;
   animation: #{config.$prefix}-spin 0.7s linear infinite;
+
+  // A ring in one color would not look like it turns: only the arc stays.
+  @include forced-colors {
+    forced-color-adjust: none;
+    border-color: transparent;
+    border-block-start-color: CanvasText;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     animation-duration: 2s;
@@ -169,7 +298,7 @@
 
 /// Styles below a breakpoint: `@include eo.down(md) { ... }`.
 @mixin down($breakpoint) {
-  @media (max-width: #{-breakpoint($breakpoint) - 0.02px}) {
+  @media (width < #{-breakpoint($breakpoint)}) {
     @content;
   }
 }
@@ -179,10 +308,7 @@
   transition-property: $properties;
   transition-duration: fn.token(duration);
   transition-timing-function: fn.token(ease);
-
-  @media (prefers-reduced-motion: reduce) {
-    transition-duration: 0.01ms;
-  }
+  @include -reduced-motion;
 }
 
 /// Visually hides content while keeping it available to assistive technology.
@@ -198,11 +324,28 @@
   border: 0;
 }
 
+/// Grows the area of a small control that reacts to a pointer to the 24px WCAG
+/// asks for. Uses its `::after`; the control has to be positioned.
+@mixin hit-area {
+  &::after {
+    position: absolute;
+    inset: min(0px, 50% - 12px);
+    content: "";
+  }
+}
+
 /// Shared "disabled" treatment.
 @mixin disabled {
   cursor: not-allowed;
   opacity: 0.55;
   filter: saturate(0.4);
+
+  @include forced-colors {
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+    filter: none;
+  }
 }
 
 @function -breakpoint($breakpoint) {
@@ -215,7 +358,8 @@
   @return map.get(config.$all-breakpoints, $breakpoint);
 }
 
-/// A pure-CSS dropdown chevron drawn in `currentColor`, for `<select>`.
+/// A pure-CSS dropdown chevron drawn in `currentColor`, for `<select>`. The
+/// native one comes back where the drawn one is dropped.
 @mixin select-arrow {
   background-image:
     linear-gradient(45deg, transparent 50%, currentColor 50%),
@@ -230,6 +374,11 @@
     background-position:
       0.7em 50%,
       1.05em 50%;
+  }
+
+  @include forced-colors {
+    padding-inline-end: 0.5em;
+    appearance: auto;
   }
 }
 

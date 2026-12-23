@@ -42,6 +42,12 @@ $-p: config.$prefix;
     inherits: false;
   }
 
+  // Set by a surface, for its own focus ring only.
+  @property #{eo.prop(ring-offset)} {
+    syntax: "*";
+    inherits: false;
+  }
+
   @if config.$layer {
     $l: config.$layer;
     @layer #{$l}.tokens, #{$l}.base, #{$l}.layout, #{$l}.components, #{$l}.helpers;

@@ -10,6 +10,7 @@
 @if config.enabled(cig) {
   @include eo.component(cig) {
     @include eo.accent;
+    @include eo.own-face;
 
     display: inline-flex;
     gap: 0.35em;
@@ -31,7 +32,7 @@
     }
 
     &--invert {
-      @include eo.ink(color, var(#{eo.prop(accent)}, #{eo.token(text)}));
+      @include eo.ink(color, var(#{eo.prop(accent)}, #{eo.token(text)}), true);
       background-color: eo.mix(eo.token(a), eo.token(surface), 82%);
       border-color: eo.mix(eo.token(a), eo.token(surface), 45%);
     }

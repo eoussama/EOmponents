@@ -15,7 +15,9 @@ A theme is a set of surface, text and border tokens. One attribute selects it.
 
 ## Themed islands
 
-The attribute works on any element, and themes nest.
+The attribute works on any element, and themes nest. Put it on the area around your
+controls rather than on a single one, whose focus outline would take its color from
+one theme and sit on another.
 
 ```html demo
 <div class="eo-row eo-row--auto">
@@ -111,6 +113,7 @@ Built-in themes can be adjusted the same way: `$themes: (dark: (surface: #000))`
 | `--eo-neutral` | Face of uncolored buttons and cigs. |
 | `--eo-key-light` | Highlight along the top of buttons and keys. |
 | `--eo-ink-l` | OKLCH lightness (0 – 1) of colored text on surfaces: field labels, alert titles, inverted buttons. Low for light themes, high for dark ones. |
+| `--eo-edge-l` | OKLCH lightness of borders and indicators that must stand out: `min(l, 0.6)` on light themes, `max(l, 0.6)` on dark ones, where `l` is the color's own. |
 | `--eo-focus` | Focus ring. |
 | `--eo-shadow` | Shadow color. |
 | `--eo-backdrop` | Dialog backdrop. |

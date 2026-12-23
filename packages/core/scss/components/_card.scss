@@ -10,6 +10,8 @@
 
 @if config.enabled(card) {
   @include eo.component(card) {
+    @include eo.unpainted;
+
     display: flex;
     flex-direction: column;
     overflow: hidden;

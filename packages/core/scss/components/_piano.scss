@@ -17,6 +17,8 @@
     #{eo.prop(group-on-a)}: #{eo.token(on-a)};
 
     display: inline-flex;
+    // The keys share one row, so on a phone they wrap their labels to fit in it.
+    max-width: 100%;
     vertical-align: middle;
     isolation: isolate;
 

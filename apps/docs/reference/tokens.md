@@ -73,16 +73,17 @@ These change with [`data-eo-theme`](/guide/themes).
 | `surface-2` | `#f5f5f5` | `#1f2931` |
 | `surface-3` | `#e8e8e8` | `#2a3742` |
 | `text` | `#1f2931` | `#f5f5f5` |
-| `text-muted` | `#5f6b75` | `#a3b0ba` |
+| `text-muted` | `#56626c` | `#a3b0ba` |
 | `border` | `#d5d9dc` | `#364552` |
 | `neutral` | `#dcdcdc` | `#3a4a58` |
 | `key-light` | `transparent` | `rgb(255 255 255 / 0.16)` |
 | `on-neutral` | *derived* | *derived* |
 | `ink-l` | `0.45` | `0.86` |
-| `focus` | `#2f6fa8` | `#7db6e6` |
-| `link` | `#2f6fa8` | `#7db6e6` |
+| `edge-l` | `min(l, 0.6)` | `max(l, 0.6)` |
+| `focus` | `#2a669b` | `#7db6e6` |
+| `link` | `#2a669b` | `#7db6e6` |
 | `link-visited` | `#773aac` | `#c49cec` |
-| `link-hover` | `#1c7f9c` | `#8fdcf3` |
+| `link-hover` | `#176780` | `#8fdcf3` |
 | `shadow` | `rgb(31 41 49 / 0.18)` | `rgb(0 0 0 / 0.5)` |
 | `backdrop` | `rgb(31 41 49 / 0.55)` | `rgb(0 0 0 / 0.65)` |
 

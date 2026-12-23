@@ -11,6 +11,7 @@
 @if config.enabled(landleg) {
   @include eo.component(landleg) {
     @include eo.accent(eo.token(surface-2));
+    @include eo.painted;
 
     display: flex;
     flex-direction: column;

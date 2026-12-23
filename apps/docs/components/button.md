@@ -105,7 +105,8 @@ States are driven by the attributes that already carry the meaning:
 ## Piano
 
 `.eo-piano` fuses buttons into one bar of keys. Color the piano to color every
-key; a key can still pick its own.
+key; a key can still pick its own. Labels wrap on a phone only, so in a narrow
+sidebar prefer `--vertical`.
 
 ```html demo
 <div class="eo-cluster eo-gap-4">

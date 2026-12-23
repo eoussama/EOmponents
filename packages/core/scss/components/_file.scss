@@ -13,7 +13,7 @@
     // Room for the button's edge, which would otherwise be clipped.
     padding-block-end: eo.token(key-depth);
     font: inherit;
-    color: eo.token(text-muted);
+    color: eo.muted();
     cursor: pointer;
     border-radius: eo.token(radius);
     @include eo.focusable;
@@ -31,10 +31,14 @@
       border-radius: eo.token(radius);
       @include eo.key(eo.token(a));
       @include eo.key-motion;
+
+      @include eo.forced-colors {
+        border: 1px solid ButtonText;
+      }
     }
 
     &:hover:not(:disabled)::file-selector-button {
-      background-color: eo.tint(eo.token(a), 14%);
+      background-color: eo.tint(eo.token(a), 12%);
     }
 
     &:active:not(:disabled)::file-selector-button {
@@ -43,6 +47,13 @@
 
     &:disabled {
       @include eo.disabled;
+
+      &::file-selector-button {
+        @include eo.forced-colors {
+          color: GrayText;
+          border-color: GrayText;
+        }
+      }
     }
   }
 }

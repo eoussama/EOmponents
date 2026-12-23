@@ -2,8 +2,13 @@
 @use "../config";
 @use "../abstracts" as eo;
 
+// The theme's color, unless the surface behind asks for another.
+@function -color($token) {
+  @return eo.on-paint(eo.token(on-tint, eo.token($token)));
+}
+
 @mixin link {
-  color: eo.token(link);
+  color: -color(link);
   // Underlined: inside a paragraph, color alone does not mark a link.
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -14,16 +19,16 @@
   @include eo.focusable;
 
   &:visited {
-    color: eo.token(link-visited);
+    color: -color(link-visited);
   }
 
   &:hover {
-    color: eo.token(link-hover);
+    color: -color(link-hover);
     text-decoration-color: currentColor;
   }
 
   &:active {
-    color: eo.mix(eo.token(link-hover), eo.token(text), 35%);
+    text-decoration-thickness: 2px;
   }
 }
 

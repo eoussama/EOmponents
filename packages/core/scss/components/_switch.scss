@@ -12,6 +12,7 @@
 @if config.enabled(switch) {
   @include eo.component(switch) {
     @include eo.accent(eo.token(text), eo.token(surface));
+    @include eo.forced-accent;
 
     #{eo.prop(switch-h)}: 1.35em;
     #{eo.prop(switch-w)}: 2.4em;
@@ -27,10 +28,11 @@
     appearance: none;
     cursor: pointer;
     background-color: eo.token(surface-3);
-    border: 2px solid eo.token(text-muted);
+    border: 2px solid eo.muted();
     border-radius: eo.token(radius-pill);
     @include eo.motion(background-color, border-color);
     @include eo.focusable;
+    @include eo.hit-area;
 
     &::before {
       position: absolute;
@@ -42,15 +44,19 @@
       background-color: eo.token(text-muted);
       border-radius: 50%;
       @include eo.motion(inset-inline-start, background-color);
+
+      @include eo.forced-colors {
+        background-color: CanvasText;
+      }
     }
 
-    &:hover:not(:disabled) {
-      border-color: eo.token(a);
+    &:hover:not(:disabled),
+    &:checked {
+      @include eo.edge(border-color, eo.token(a));
     }
 
     &:checked {
       background-color: eo.token(a);
-      border-color: eo.token(a);
 
       &::before {
         inset-inline-start: calc(100% - #{eo.token(switch-thumb)} - 2px);
@@ -60,12 +66,6 @@
 
     &:disabled {
       @include eo.disabled;
-    }
-
-    @media (forced-colors: active) {
-      &::before {
-        background-color: CanvasText;
-      }
     }
   }
 }

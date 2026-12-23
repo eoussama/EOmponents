@@ -14,7 +14,8 @@
       font-weight: 700 !important;
     }
 
-    #{eo.sel(txt-light)} {
+    // Not `light`, which is a color.
+    #{eo.sel(txt-thin)} {
       font-weight: 300 !important;
     }
 
@@ -45,7 +46,7 @@
     }
 
     #{eo.sel(txt-muted)} {
-      color: eo.token(text-muted) !important;
+      color: eo.muted() !important;
     }
 
     #{eo.sel(txt-mono)} {

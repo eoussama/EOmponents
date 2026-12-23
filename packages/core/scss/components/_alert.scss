@@ -13,10 +13,11 @@
 @if config.enabled(alert) {
   @include eo.component(alert) {
     @include eo.accent(eo.token(text-muted));
+    @include eo.unpainted;
+    @include eo.tinted(14%);
 
     padding: eo.space(3);
     color: eo.token(text);
-    background-color: eo.mix(eo.token(a), eo.token(surface), 86%);
     border: eo.token(border-width) solid eo.mix(eo.token(a), eo.token(surface), 50%);
     border-inline-start: 6px solid eo.token(a);
     border-radius: eo.token(radius);
@@ -39,13 +40,11 @@
     }
 
     &--solid {
+      @include eo.painted;
+
       color: eo.token(on-a);
       background-color: eo.token(a);
       border-color: eo.shade(eo.token(a), 24%);
-    }
-
-    &--solid &__title {
-      color: inherit;
     }
   }
 }

@@ -13,6 +13,7 @@ A rewrite. The look of v1 carries over; everything underneath is new. The [migra
 - Buttons no longer carry a margin, links are underlined, and bare elements are only styled inside `.eo-prose`.
 - The spacing scale is `0.25` to `4rem` instead of multiples of 10px.
 - Roboto is no longer downloaded from Google Fonts.
+- The light font weight is `.eo-txt-thin`, since `.eo-txt-light` is a color.
 
 ### Features
 

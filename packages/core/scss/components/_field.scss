@@ -61,7 +61,8 @@
       color: eo.token(text);
       cursor: text;
       background-color: eo.token(surface);
-      border: eo.token(border-width) solid eo.token(field-accent);
+      @include eo.edge(eo.prop(field-line), eo.token(field-accent), true);
+      border: eo.token(border-width) solid eo.token(field-line);
       border-inline-start-width: eo.token(field-edge);
       border-radius: eo.token(radius);
       border-end-end-radius: eo.token(radius-lg);
@@ -69,7 +70,7 @@
       @include eo.motion(border-color, border-inline-start-width, background-color);
 
       &:has(:focus-visible) {
-        @include eo.focus-ring(eo.token(field-accent));
+        @include eo.focus-ring(eo.token(field-line));
       }
 
       &:has(:disabled) {
@@ -107,8 +108,17 @@
       }
 
       &:is(textarea) {
-        min-height: 5.5em;
+        // Starts below the label, so text that scrolls does not run under it.
+        min-height: 4.15em;
+        margin-block-start: 1.35em;
+        padding-block-start: 0;
         resize: vertical;
+      }
+
+      // The strip the label sits in belongs to the box: let it focus the control.
+      &:is(textarea) ~ #{eo.sel(field)}__label {
+        pointer-events: auto;
+        cursor: text;
       }
 
       &:is(select) {
@@ -127,7 +137,7 @@
       font-size: 0.75em;
       font-weight: 700;
       line-height: 1.4;
-      @include eo.ink(color, eo.token(field-accent));
+      @include eo.ink(color, eo.token(field-accent), true);
       text-overflow: ellipsis;
       white-space: nowrap;
       pointer-events: none;
@@ -151,7 +161,7 @@
       padding-inline-start: calc(#{eo.token(field-edge)} + #{eo.token(field-inset)});
       font-size: 0.8em;
       line-height: 1.4;
-      color: eo.token(text-muted);
+      color: eo.muted();
       @include eo.motion(padding-inline-start);
     }
 

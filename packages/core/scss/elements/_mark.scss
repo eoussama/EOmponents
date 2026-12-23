@@ -4,11 +4,18 @@
 
 @mixin mark {
   @include eo.accent(eo.palette(yellow), eo.on(yellow));
+  @include eo.painted;
 
   padding: 0.05em 0.25em;
   color: eo.token(on-a);
   background-color: eo.token(a);
   border-radius: eo.token(radius);
+
+  @include eo.forced-colors {
+    forced-color-adjust: none;
+    color: MarkText;
+    background-color: Mark;
+  }
 }
 
 @if config.enabled(mark) {

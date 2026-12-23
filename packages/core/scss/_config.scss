@@ -129,19 +129,22 @@ $-themes: (
     surface-2: #f5f5f5,
     surface-3: #e8e8e8,
     text: #1f2931,
-    text-muted: #5f6b75,
+    text-muted: #56626c,
     border: #d5d9dc,
     neutral: #dcdcdc,
     // Highlight along the top of buttons and keys.
     key-light: transparent,
     // OKLCH lightness of colored text placed on surfaces (labels, titles…).
     ink-l: 0.45,
+    // OKLCH lightness of borders and indicators that have to stand out from the
+    // surface. `l` is the color's own, which is kept as long as it is enough.
+    edge-l: "min(l, 0.6)",
     shadow: rgb(31 41 49 / 0.18),
     backdrop: rgb(31 41 49 / 0.55),
-    link: #2f6fa8,
-    focus: #2f6fa8,
+    link: #2a669b,
+    focus: #2a669b,
     link-visited: #773aac,
-    link-hover: #1c7f9c,
+    link-hover: #176780,
   ),
   dark: (
     scheme: dark,
@@ -154,6 +157,7 @@ $-themes: (
     neutral: #3a4a58,
     key-light: rgb(255 255 255 / 0.16),
     ink-l: 0.86,
+    edge-l: "max(l, 0.6)",
     shadow: rgb(0 0 0 / 0.5),
     backdrop: rgb(0 0 0 / 0.65),
     link: #7db6e6,

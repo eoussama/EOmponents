@@ -16,6 +16,7 @@
 
     #{eo.prop(btn-face)}: #{eo.token(a)};
     #{eo.prop(btn-bg)}: #{eo.token(btn-face)};
+    #{eo.prop(btn-hover)}: #{eo.tint(eo.token(btn-face), 12%)};
     #{eo.prop(btn-fg)}: #{eo.token(on-a)};
     #{eo.prop(btn-ink)}: var(#{eo.prop(accent)}, #{eo.token(text)});
     #{eo.prop(btn-depth)}: #{eo.token(key-depth)};
@@ -34,6 +35,7 @@
     text-decoration: none;
     white-space: nowrap;
     vertical-align: middle;
+    touch-action: manipulation;
     appearance: none;
     cursor: pointer;
     user-select: none;
@@ -45,30 +47,58 @@
     @include eo.key-motion;
     @include eo.focusable;
 
-    @media (forced-colors: active) {
+    // A long label wraps on a phone rather than running off the page, whatever the
+    // breakpoints of the grid are.
+    @include eo.down(480px) {
+      white-space: normal;
+    }
+
+    @include eo.forced-colors {
       border: 1px solid ButtonText;
     }
 
-    &:not(:disabled, [aria-disabled="true"]) {
-      &:hover {
-        #{eo.prop(btn-bg)}: #{eo.tint(eo.token(btn-face), 14%)};
-      }
+    &:not(#{&}--ghost) {
+      @include eo.own-face;
+    }
 
-      &:active,
-      &[aria-pressed="true"] {
-        @include eo.key-pressed(eo.token(btn-bg), eo.token(btn-depth));
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+      #{eo.prop(btn-bg)}: #{eo.token(btn-hover)};
+    }
+
+    &:active:not(:disabled, [aria-disabled="true"]),
+    &[aria-pressed="true"] {
+      @include eo.key-pressed(eo.token(btn-bg), eo.token(btn-depth));
+    }
+
+    &[aria-pressed="true"]:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+      @include eo.forced-colors {
+        forced-color-adjust: none;
+        color: HighlightText;
+        background-color: Highlight;
+        outline-color: CanvasText;
+        box-shadow: none;
       }
     }
 
+    // A loading button is disabled too, but the spinner is enough to tell.
     &:disabled,
-    &[aria-disabled="true"] {
+    &[aria-disabled="true"]:not([aria-busy="true"]) {
       @include eo.disabled;
     }
 
     // Loading: keeps its size, hides the label, shows a spinner.
     &[aria-busy="true"] {
       color: transparent;
+      // The keyboard still gets through: see `blockClick` in the runtime.
       pointer-events: none;
+
+      // Otherwise the label is painted back in, under the spinner.
+      @include eo.forced-colors {
+        forced-color-adjust: none;
+        background-color: ButtonFace;
+        outline-color: CanvasText;
+        box-shadow: none;
+      }
 
       &::after {
         position: absolute;
@@ -86,7 +116,9 @@
     // Neutral face, colored label.
     &--invert {
       #{eo.prop(btn-face)}: #{eo.token(neutral)};
-      @include eo.ink(eo.prop(btn-fg), eo.token(btn-ink));
+      // Toward the page: a lighter face would wash out a light label.
+      #{eo.prop(btn-hover)}: #{eo.mix(eo.token(neutral), eo.token(surface), 20%)};
+      @include eo.ink(eo.prop(btn-fg), eo.token(btn-ink), true);
     }
 
     // No face until hovered.
@@ -95,16 +127,13 @@
       @include eo.ink(eo.prop(btn-fg), eo.token(btn-ink));
       #{eo.prop(btn-depth)}: 0px;
       #{eo.prop(key-light)}: transparent;
+      @include eo.paint-wash(eo.prop(btn-hover), eo.mix(eo.token(a), transparent, 85%));
 
-      &:not(:disabled, [aria-disabled="true"]) {
-        &:hover {
-          #{eo.prop(btn-bg)}: #{eo.mix(eo.token(a), transparent, 78%)};
-        }
-
-        &:active,
-        &[aria-pressed="true"] {
-          #{eo.prop(btn-bg)}: #{eo.mix(eo.token(a), transparent, 62%)};
-        }
+      // The hover face too, or a pressed button would look released under the pointer.
+      &:active:not(:disabled, [aria-disabled="true"]),
+      &[aria-pressed="true"] {
+        #{eo.prop(btn-bg)}: #{eo.token(btn-hover)};
+        @include eo.paint-wash(eo.prop(btn-hover), eo.mix(eo.token(a), transparent, 80%), 0.35);
       }
     }
 

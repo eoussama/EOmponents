@@ -14,7 +14,7 @@
   :where(caption) {
     padding-block: eo.space(2);
     font-size: 0.875em;
-    color: eo.token(text-muted);
+    color: eo.muted();
     text-align: start;
     caption-side: bottom;
   }
@@ -27,6 +27,8 @@
   }
 
   :where(thead th) {
+    @include eo.painted;
+
     font-weight: 700;
     color: eo.token(on-a);
     background-color: eo.token(a);
@@ -55,14 +57,14 @@
     @include table;
 
     &--striped :where(tbody tr:nth-child(even)) {
-      background-color: eo.token(surface-2);
+      @include eo.paint-wash(background-color, eo.token(surface-2), 0.1);
     }
 
     &--hover :where(tbody tr) {
       @include eo.motion(background-color);
 
       &:hover {
-        background-color: eo.mix(eo.token(a), eo.token(surface), 70%);
+        @include eo.tinted(30%);
       }
     }
 

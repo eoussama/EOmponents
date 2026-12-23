@@ -13,23 +13,21 @@
     @include eo.accent(eo.token(border), false);
 
     max-width: 100%;
-    padding: 0.5em 2.2em 0.5em 0.75em;
+    padding: 0.5em;
+    padding-inline: 0.75em 2.2em;
     font: inherit;
     line-height: 1.25;
     color: eo.token(text);
     appearance: none;
     cursor: pointer;
     background-color: eo.token(surface);
-    border: eo.token(border-width) solid eo.token(a);
+    border: eo.token(border-width) solid;
+    @include eo.edge(border-color, eo.token(a), true);
     border-bottom-width: eo.token(key-depth);
     border-radius: eo.token(radius);
     @include eo.select-arrow;
     @include eo.motion(border-color, background-color);
     @include eo.focusable;
-
-    &:dir(rtl) {
-      padding: 0.5em 0.75em 0.5em 2.2em;
-    }
 
     &:hover:not(:disabled) {
       background-color: eo.token(surface-2);

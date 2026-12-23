@@ -9,14 +9,25 @@
 @use "../config";
 @use "../abstracts" as eo;
 
-@mixin -track {
-  height: 0.4em;
+@mixin -fill($to) {
   background: linear-gradient(
-    to right,
+    to $to,
     eo.token(a) eo.token(range-fill),
     eo.token(surface-3) eo.token(range-fill)
   );
+}
+
+@mixin -track {
+  height: 0.4em;
+  @include -fill(right);
   border-radius: eo.token(radius-pill);
+
+  @include eo.forced-colors {
+    #{eo.prop(surface-3)}: Canvas;
+
+    forced-color-adjust: none;
+    outline: 1px solid eo.token(range-line, ButtonText);
+  }
 }
 
 @mixin -thumb {
@@ -24,16 +35,24 @@
   width: 1.15em;
   height: 1.15em;
   appearance: none;
-  background-color: eo.token(a);
+  background-color: eo.token(range-thumb);
   border: 2px solid eo.token(surface);
   border-radius: 50%;
-  @include eo.key(eo.token(a), 2px);
+  @include eo.key(eo.token(range-thumb), 2px);
   @include eo.key-motion;
+
+  @include eo.forced-colors {
+    background-color: eo.token(range-line, ButtonText);
+    border-color: Canvas;
+    box-shadow: none;
+  }
 }
 
 @if config.enabled(range) {
   @include eo.component(range) {
     @include eo.accent(eo.token(text), false);
+    @include eo.forced-accent;
+    @include eo.edge(eo.prop(range-thumb), eo.token(a));
 
     #{eo.prop(range-fill)}: 0%;
 
@@ -67,31 +86,27 @@
     }
 
     &:active::-webkit-slider-thumb {
-      @include eo.key-pressed(eo.token(a), 2px);
+      @include eo.key-pressed(eo.token(range-thumb), 2px);
     }
 
     &:active::-moz-range-thumb {
-      @include eo.key-pressed(eo.token(a), 2px);
+      @include eo.key-pressed(eo.token(range-thumb), 2px);
     }
 
     &:dir(rtl)::-webkit-slider-runnable-track {
-      background: linear-gradient(
-        to left,
-        eo.token(a) eo.token(range-fill),
-        eo.token(surface-3) eo.token(range-fill)
-      );
+      @include -fill(left);
     }
 
     &:dir(rtl)::-moz-range-track {
-      background: linear-gradient(
-        to left,
-        eo.token(a) eo.token(range-fill),
-        eo.token(surface-3) eo.token(range-fill)
-      );
+      @include -fill(left);
     }
 
     &:disabled {
       @include eo.disabled;
+
+      @include eo.forced-colors {
+        #{eo.prop(range-line)}: GrayText;
+      }
     }
   }
 }

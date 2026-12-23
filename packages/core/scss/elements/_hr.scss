@@ -5,12 +5,26 @@
 @mixin hr {
   @include eo.accent(eo.token(border), false);
 
+  // A column that centers its items would collapse it, and so would the auto margins
+  // browsers give a rule, in any column. Unlike `100%`, leaves room for the margins a
+  // helper may add.
+  width: -webkit-fill-available;
   height: 2px;
-  margin-block: eo.space(4);
+  margin: eo.space(4) 0;
   border: 0;
   border-radius: eo.token(radius);
   color: eo.token(a);
   background: currentColor;
+
+  // Not a second declaration above: minifiers only keep the last one.
+  @supports (width: -moz-available) {
+    width: -moz-available;
+  }
+
+  @include eo.forced-colors {
+    height: 0;
+    border-block-start: 2px solid CanvasText;
+  }
 }
 
 @if config.enabled(hr) {

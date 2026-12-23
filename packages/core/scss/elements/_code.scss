@@ -3,6 +3,8 @@
 @use "../abstracts" as eo;
 
 @mixin code {
+  @include eo.unpainted;
+
   padding: 0.15em 0.4em;
   font-family: eo.token(font-mono);
   font-size: 0.875em;

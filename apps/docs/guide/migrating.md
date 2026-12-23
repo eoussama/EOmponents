@@ -38,6 +38,7 @@ key under buttons, the thick edge on fields — but the architecture changed.
 | `.col` rows | [`.eo-row` + `.eo-col`](/layout/grid) |
 | `hr.fade` | `.eo-hr.eo-hr--fade` |
 | `.txt-center`, `.txt-bold`… | `.eo-txt-center`, `.eo-txt-bold`… |
+| `.txt-light` for the weight | `.eo-txt-thin` (`.eo-txt-light` is the color) |
 | `.txt-blue`, `.bg-blue` | `.eo-txt-blue`, `.eo-bg-blue` |
 | `.mt-6`, `.p-3`… | `.eo-mt-6`, `.eo-p-3`… *(the scale changed, see below)* |
 | bare `a`, `kbd`, `blockquote`, `table`… | inside `.eo-prose`, or `.eo-link`, `.eo-kbd`, `.eo-quote`, `.eo-table`… |

@@ -12,9 +12,21 @@
 @use "../config";
 @use "../abstracts" as eo;
 
+@mixin -on {
+  background-color: eo.token(a);
+  border-color: eo.token(check-line);
+
+  &::before {
+    scale: 1;
+  }
+}
+
 @mixin -control {
   @include eo.accent(eo.token(text), eo.token(surface));
+  @include eo.forced-accent;
+  @include eo.edge(eo.prop(check-line), eo.token(a));
 
+  position: relative;
   display: inline-grid;
   flex: none;
   place-content: center;
@@ -22,20 +34,20 @@
   height: 1.2em;
   margin: 0;
   font: inherit;
-  color: eo.token(on-a);
   vertical-align: -0.2em;
   appearance: none;
   cursor: pointer;
   background-color: eo.token(surface);
-  border: 2px solid eo.token(text-muted);
+  border: 2px solid eo.muted();
   @include eo.motion(background-color, border-color);
   @include eo.focusable;
+  @include eo.hit-area;
 
   &::before {
     width: 0.7em;
     height: 0.7em;
     content: "";
-    background-color: currentColor;
+    background-color: eo.token(on-a);
     scale: 0;
     // Slight overshoot: the mark pops in.
     transition: scale 0.18s cubic-bezier(0.3, 1.7, 0.5, 1);
@@ -46,27 +58,15 @@
   }
 
   &:hover:not(:disabled) {
-    border-color: eo.token(a);
+    border-color: eo.token(check-line);
   }
 
-  &:checked,
-  &:indeterminate {
-    background-color: eo.token(a);
-    border-color: eo.token(a);
-
-    &::before {
-      scale: 1;
-    }
+  &:checked {
+    @include -on;
   }
 
   &:disabled {
     @include eo.disabled;
-  }
-
-  @media (forced-colors: active) {
-    &::before {
-      background-color: CanvasText;
-    }
   }
 }
 
@@ -79,7 +79,7 @@
     cursor: pointer;
 
     &:has(:disabled) {
-      color: eo.token(text-muted);
+      color: eo.muted();
       cursor: not-allowed;
     }
 
@@ -101,8 +101,13 @@
       clip-path: polygon(14% 44%, 0 65%, 43% 100%, 100% 18%, 82% 4%, 40% 66%);
     }
 
-    &:indeterminate::before {
-      clip-path: inset(38% 4%);
+    // Checkboxes only: a radio matches this too, while none of its group is chosen.
+    &:indeterminate {
+      @include -on;
+
+      &::before {
+        clip-path: inset(38% 4%);
+      }
     }
   }
 

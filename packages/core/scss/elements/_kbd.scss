@@ -5,6 +5,7 @@
 @mixin kbd {
   // Inverted against the theme: a dark key on light pages, a light key on dark ones.
   @include eo.accent(eo.token(text), eo.token(surface));
+  @include eo.own-face;
 
   display: inline-block;
   padding: 0.25em 0.6em;
@@ -17,6 +18,10 @@
   border-radius: eo.token(radius);
   user-select: none;
   @include eo.key(eo.token(a), 2px);
+
+  @include eo.forced-colors {
+    border: 1px solid;
+  }
 }
 
 @if config.enabled(kbd) {
