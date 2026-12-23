@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "e2e": "vite build && node e2e.mjs"
+    "e2e": "vite build && pnpm e2e:run",
+    "e2e:run": "node e2e.mjs"
   },
   "dependencies": {
     "@angular/common": "^22.3.4",
@@ -33,7 +34,6 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-vue": "^6.1.2",
-    "playwright-core": "^1.66.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5"
   }

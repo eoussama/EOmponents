@@ -24,7 +24,10 @@ a real Angular application is compiled ahead of time by the Angular CLI.
 pnpm --filter @eoussama/eomponents-examples e2e
 ```
 
-`e2e.mjs` builds the pages, opens each one in your installed Chrome and checks
+This builds the pages, opens each one in your installed Chrome or Edge and checks
 that all four behave the same: bindings, the range fill, tab keyboard
 navigation, the native modal dialog (Esc, button, backdrop) and the theme.
-Set `CHROME_PATH` to use another Chromium.
+`e2e:run` does the same without building again.
+
+Set `CHROME_PATH` to use another Chromium, or `PLAYWRIGHT_BROWSER` to `firefox` or
+`webkit` after `pnpm exec playwright-core install firefox webkit`.

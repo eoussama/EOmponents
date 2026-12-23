@@ -4,13 +4,13 @@
 //
 //   pnpm --filter @eoussama/eomponents-examples e2e
 //
-// Uses your installed Chrome, or Edge when there is none. Set CHROME_PATH to
-// point at another Chromium.
+// Runs in your installed Chrome or Edge. See scripts/browser.mjs for the others.
 
 import assert from "node:assert/strict";
 import process from "node:process";
-import { chromium } from "playwright-core";
 import { preview } from "vite";
+
+import { launch } from "../../scripts/browser.mjs";
 
 
 
@@ -19,9 +19,7 @@ const frameworks = ["react", "vue", "svelte", "angular"];
 const server = await preview({ preview: { port: 4179, strictPort: false }, logLevel: "silent" });
 const base = server.resolvedUrls.local[0];
 
-const browser = process.env.CHROME_PATH
-  ? await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ["--no-sandbox"] })
-  : await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch({ channel: "msedge" }));
+const browser = await launch();
 
 let failed = 0;
 
@@ -173,7 +171,7 @@ for (const framework of frameworks) {
 }
 
 await browser.close();
-await new Promise(resolve => server.httpServer.close(resolve));
+await server.close();
 
 if (failed) {
   console.log(`\n${failed} of ${frameworks.length} frameworks failed.`);

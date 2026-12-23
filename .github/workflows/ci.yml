@@ -39,3 +39,18 @@ jobs:
 
     - name: End-to-end Test
       run: pnpm e2e
+
+    # Chrome comes with the runner, the other two engines do not. They open the
+    # pages the step above built.
+    - name: Install Firefox and WebKit
+      run: pnpm exec playwright-core install --with-deps firefox webkit
+
+    - name: End-to-end Test (Firefox)
+      run: pnpm --filter @eoussama/eomponents-examples e2e:run
+      env:
+        PLAYWRIGHT_BROWSER: firefox
+
+    - name: End-to-end Test (WebKit)
+      run: pnpm --filter @eoussama/eomponents-examples e2e:run
+      env:
+        PLAYWRIGHT_BROWSER: webkit
