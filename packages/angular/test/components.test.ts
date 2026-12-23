@@ -270,6 +270,7 @@ describe("surfaces", () => {
       <header eoLandleg color="dark" gradient="radial" size="sm" title="Hello" subtitle="World">
         <div eoLandlegActions><button eoButton>Start</button></div>
       </header>
+      <eo-landleg level="2" title="Again" />
       <progress eoProgress color="green" value="3" max="10" aria-label="Upload"></progress>
       <eo-spinner size="lg" />
     `,
@@ -294,6 +295,8 @@ describe("surfaces", () => {
 
     expect([...landleg.classList].sort().join(" ")).toBe("eo-dark eo-landleg eo-landleg--radial eo-landleg--sm");
     expect($(landleg, "h1").textContent).toBe("Hello");
+    expect($(landleg, "h1").hasAttribute("aria-level")).toBe(false);
+    expect($(root, "eo-landleg h1").getAttribute("aria-level")).toBe("2");
     expect($(landleg, ".eo-landleg__actions button").textContent).toBe("Start");
 
     expect([...$(root, "progress").classList].sort().join(" ")).toBe("eo-green eo-progress");

@@ -77,7 +77,7 @@ dialogs and disclosures.
 | `select[eoSelect]` | `color`, `size`, `block` |
 | `eo-alert`, `[eoAlert]` | `color`, `variant`, `title` |
 | `[eoCard]`, `[eoCardHeader]`, `[eoCardBody]`, `[eoCardFooter]` | `color` |
-| `eo-landleg`, `[eoLandleg]`, `[eoLandlegActions]` | `color`, `size`, `gradient`, `align`, `title`, `subtitle` |
+| `eo-landleg`, `[eoLandleg]`, `[eoLandlegActions]` | `color`, `size`, `gradient`, `align`, `title`, `level`, `subtitle` |
 | `dialog[eoDialog]`, `[eoDialogFooter]` | `[(open)]`, `title`, `color`, `size`, `dismissOnBackdrop`, `closeLabel`, `(closed)` |
 | `details[eoDisclosure]`, `[eoAccordion]` | `summary`, `color`, `[(open)]` |
 | `[eoTabs]`, `[eoTabList]`, `button[eoTab]`, `[eoTabPanel]` | `[(selected)]`, `color`, `vertical`, `fill`, `activation` |

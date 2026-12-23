@@ -50,8 +50,8 @@ the directive may print a notice that it was ignored; that is harmless.
 | `Checkbox`, `Radio`, `Switch` | `<label>` + `<input>` | Children are the label; without children, the bare input |
 | `Range`, `Select`, `FileInput` | the native control | |
 | `Alert` | `<div>` | `title`, `variant` |
-| `Card`, `CardHeader`, `CardBody`, `CardFooter` | `<article>` … | |
-| `Landleg` | `<header>` | `title`, `subtitle`, `actions` |
+| `Card`, `CardHeader`, `CardBody`, `CardFooter` | `<article>` … | `level` on `CardHeader` |
+| `Landleg` | `<header>` | `title`, `level`, `subtitle`, `actions` |
 | `Dialog` | `<dialog>` | `open`, `onClose`, `title`, `footer` |
 | `Disclosure`, `Accordion` | `<details>`, `<div>` | `summary`, `onToggle` |
 | `Tabs`, `TabList`, `Tab`, `TabPanel` | | `value`, `defaultValue`, `onChange` |

@@ -244,6 +244,19 @@ describe("surfaces", () => {
   });
 });
 
+describe("headings", () => {
+  it("follow the outline of the page", () => {
+    render(
+      <>
+        <Landleg level={2} title="Banner" />
+        <Card><CardHeader level={4}>Card</CardHeader></Card>
+      </>,
+    );
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Banner");
+    expect(screen.getByRole("heading", { level: 4 }).textContent).toBe("Card");
+  });
+});
+
 describe("dialog", () => {
   function Example({ onClose = () => {} }: { onClose?: (value: string) => void }) {
     const [open, setOpen] = useState(false);

@@ -1,4 +1,4 @@
-import type { ILandlegOptions } from "@eoussama/eomponents";
+import type { ILandlegOptions, TEoHeadingLevel } from "@eoussama/eomponents";
 import type { HTMLAttributes, ReactNode } from "react";
 import { classes, cx } from "@eoussama/eomponents";
 import { forwardRef } from "react";
@@ -8,6 +8,11 @@ import { withAccent } from "../helpers";
 
 export interface ILandlegProps extends Omit<HTMLAttributes<HTMLElement>, "color" | "title">, ILandlegOptions {
   title?: ReactNode;
+  /**
+   * @description
+   * Level of the title, 1 by default. Raise it when the page already has an `<h1>`.
+   */
+  level?: TEoHeadingLevel;
   subtitle?: ReactNode;
   /**
    * @description
@@ -21,9 +26,11 @@ export interface ILandlegProps extends Omit<HTMLAttributes<HTMLElement>, "color"
  * The big landing banner.
  */
 export const Landleg = /* @__PURE__ */ forwardRef<HTMLElement, ILandlegProps>((
-  { color, size, gradient, align, title, subtitle, actions, className, style, children, ...rest },
+  { color, size, gradient, align, title, level = 1, subtitle, actions, className, style, children, ...rest },
   ref,
 ) => {
+  const Heading = `h${level}` as const;
+
   return (
     <header
       ref={ref}
@@ -31,7 +38,7 @@ export const Landleg = /* @__PURE__ */ forwardRef<HTMLElement, ILandlegProps>((
       style={withAccent(color, style)}
       {...rest}
     >
-      {title ? <h1 className={classes.landlegTitle()}>{title}</h1> : null}
+      {title ? <Heading className={classes.landlegTitle()}>{title}</Heading> : null}
       {subtitle ? <p className={classes.landlegSubtitle()}>{subtitle}</p> : null}
       {children}
       {actions ? <div className={classes.landlegActions()}>{actions}</div> : null}

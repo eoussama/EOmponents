@@ -253,6 +253,13 @@ describe("surfaces", () => {
   });
 });
 
+describe("headings", () => {
+  it("follow the outline of the page", () => {
+    expect(mount(EoLandleg, { props: { title: "Banner", level: 2 } }).get("h2").text()).toBe("Banner");
+    expect(mount(EoCard, { props: { title: "Card", level: 4 } }).get("h4").text()).toBe("Card");
+  });
+});
+
 describe("eoDialog", () => {
   it("follows v-model:open and reports closing", async () => {
     const wrapper = mount(EoDialog, {

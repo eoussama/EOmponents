@@ -41,6 +41,26 @@ describe("basics", () => {
     expect(custom.getAttribute("aria-busy")).toBe("true");
   });
 
+  it("ignores clicks while loading", async () => {
+    const onclick = vi.fn();
+    const { rerender } = render(Basics, { onclick });
+    const button = screen.getByTestId("custom");
+
+    await fireEvent.click(button);
+    expect(onclick).not.toHaveBeenCalled();
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+
+    await rerender({ onclick, loading: false });
+    await fireEvent.click(button);
+    expect(onclick).toHaveBeenCalledOnce();
+    expect(button.hasAttribute("aria-disabled")).toBe(false);
+  });
+
+  it("lets headings follow the outline of the page", () => {
+    render(Basics, { level: 2 });
+    expect(screen.getAllByRole("heading", { level: 2 }).map(heading => heading.textContent.trim())).toEqual(["Title", "Hello"]);
+  });
+
   it("renders piano, alert, card, landleg, cig, progress and spinner", () => {
     render(Basics);
 

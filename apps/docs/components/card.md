@@ -93,3 +93,8 @@ import { Button, Card, CardBody, CardFooter, CardHeader } from "@eoussama/eompon
 | `.eo-card__header` | Heading. |
 | `.eo-card__body` | Content; grows to fill the card. |
 | `.eo-card__footer` | Actions, right-aligned. |
+
+| Component prop | Values |
+| --- | --- |
+| `color` | palette name, alias or CSS color |
+| `level` | level of the heading, `3` by default (on `CardHeader` in React) |

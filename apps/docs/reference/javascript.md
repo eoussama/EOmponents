@@ -103,7 +103,19 @@ controller.destroy();
 ```
 
 `syncDialog(element, open, returnValue?)` only opens the dialog as a modal or
-closes it, and does nothing when it already is in that state.
+closes it, and does nothing when it already is in that state. Both also measure
+the scrollbar that is about to go away (`--eo-scrollbar`), so the page behind does
+not move.
+
+### `blockClick(event)`
+
+Cancels a click before anything else hears about it. For a loading button in your
+own component: listen in the capture phase, and call it while loading.
+
+### `headingTag(level)`
+
+The tag of a heading, `"h1"` to `"h6"`, whatever comes in. For a heading level that is
+a property of your own component.
 
 ### Range
 

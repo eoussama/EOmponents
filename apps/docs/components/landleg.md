@@ -107,3 +107,4 @@ gradient derived from the same accent.
 | `gradient` | `linear` · `radial` |
 | `align` | `center` · `start` |
 | `title`, `subtitle` | text |
+| `level` | level of the title, `1` by default |

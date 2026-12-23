@@ -1,8 +1,9 @@
-import type { TEoColor } from "@eoussama/eomponents";
+import type { TEoColor, TEoHeadingLevel } from "@eoussama/eomponents";
 import type { HTMLAttributes } from "react";
 import { classes, cx } from "@eoussama/eomponents";
 import { forwardRef } from "react";
 import { withAccent } from "../helpers";
+
 
 
 export interface ICardProps extends Omit<HTMLAttributes<HTMLElement>, "color"> {
@@ -11,6 +12,14 @@ export interface ICardProps extends Omit<HTMLAttributes<HTMLElement>, "color"> {
    * Draws a colored bar along the top edge.
    */
   color?: TEoColor;
+}
+
+export interface ICardHeaderProps extends HTMLAttributes<HTMLHeadingElement> {
+  /**
+   * @description
+   * Level of the heading, 3 by default. Pick the one that follows the heading above the card.
+   */
+  level?: TEoHeadingLevel;
 }
 
 /**
@@ -31,9 +40,11 @@ export const Card = /* @__PURE__ */ forwardRef<HTMLElement, ICardProps>((
   );
 });
 
-export const CardHeader = /* @__PURE__ */ forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
-  ({ className, ...rest }, ref) => {
-    return <h3 ref={ref} className={cx(classes.cardHeader(), className)} {...rest} />;
+export const CardHeader = /* @__PURE__ */ forwardRef<HTMLHeadingElement, ICardHeaderProps>(
+  ({ level = 3, className, ...rest }, ref) => {
+    const Heading = `h${level}` as const;
+
+    return <Heading ref={ref} className={cx(classes.cardHeader(), className)} {...rest} />;
   },
 );
 

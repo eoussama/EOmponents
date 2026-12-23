@@ -1,8 +1,8 @@
-import type { ILandlegOptions } from "@eoussama/eomponents";
-import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
+import type { ILandlegOptions, TEoHeadingLevel } from "@eoussama/eomponents";
+import { ChangeDetectionStrategy, Component, computed, input, numberAttribute } from "@angular/core";
 import { classes } from "@eoussama/eomponents";
 
-import { EoAccent } from "../directives";
+import { EoTitled } from "../directives";
 
 
 
@@ -20,7 +20,7 @@ import { EoAccent } from "../directives";
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (title(); as text) {
-      <h1 [class]="titleClass">{{ text }}</h1>
+      <h1 [class]="titleClass" [attr.aria-level]="level() === 1 ? null : level()">{{ text }}</h1>
     }
     @if (subtitle(); as text) {
       <p [class]="subtitleClass">{{ text }}</p>
@@ -28,11 +28,15 @@ import { EoAccent } from "../directives";
     <ng-content />
   `,
 })
-export class EoLandleg extends EoAccent {
+export class EoLandleg extends EoTitled {
   readonly size = input<ILandlegOptions["size"]>();
   readonly gradient = input<ILandlegOptions["gradient"]>();
   readonly align = input<ILandlegOptions["align"]>();
-  readonly title = input<string>();
+  /**
+   * @description
+   * Level of the title. Raise it when the page already has an `<h1>`.
+   */
+  readonly level = input<TEoHeadingLevel, unknown>(1, { transform: value => numberAttribute(value, 1) as TEoHeadingLevel });
   readonly subtitle = input<string>();
 
   protected readonly hostClass = computed(() =>
