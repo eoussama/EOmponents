@@ -1,0 +1,6 @@
+// The Sass API only — functions, mixins and resolved configuration.
+// Emits no CSS. Use it in component stylesheets once the library itself has
+// been loaded elsewhere.
+
+@forward "config";
+@forward "abstracts";

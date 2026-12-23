@@ -1,0 +1,32 @@
+// Horizontal rule — `.eo-hr`, `--fade`, `--fade-left`, `--fade-right`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin hr {
+  @include eo.accent(eo.token(border));
+
+  height: 2px;
+  margin-block: eo.space(4);
+  border: 0;
+  border-radius: eo.token(radius);
+  color: eo.token(a);
+  background: currentColor;
+}
+
+@if config.enabled(hr) {
+  @include eo.component(hr) {
+    @include hr;
+
+    &--fade {
+      background: linear-gradient(to right, transparent, currentColor, transparent);
+    }
+
+    &--fade-left {
+      background: linear-gradient(to right, currentColor, transparent);
+    }
+
+    &--fade-right {
+      background: linear-gradient(to left, currentColor, transparent);
+    }
+  }
+}

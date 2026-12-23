@@ -1,0 +1,5 @@
+// Everything, without cascade layers — for pages whose own CSS is unlayered
+// and would otherwise always win.
+@use "index" with (
+  $layer: false
+);

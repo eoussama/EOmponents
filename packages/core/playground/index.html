@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-eo-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EOmponents — playground</title>
+    <link rel="stylesheet" href="../dist/css/eomponents.css" />
+    <style>
+      section { margin-block: 2.5rem; }
+      section > h2 { margin: 0 0 1rem; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--eo-text-muted); }
+    </style>
+  </head>
+  <body>
+    <header class="eo-landleg eo-dark eo-landleg--radial">
+      <h1 class="eo-landleg__title">EOmponents</h1>
+      <p class="eo-landleg__subtitle">Vivid lightweight stylesheet. Every component on one page, for development.</p>
+      <div class="eo-landleg__actions">
+        <button class="eo-btn eo-yellow eo-btn--lg" data-eo-theme-toggle>Toggle theme</button>
+        <a class="eo-btn eo-btn--lg" href="#buttons">Browse</a>
+      </div>
+    </header>
+
+    <main class="eo-container">
+      <section id="buttons">
+        <h2>Buttons</h2>
+        <div class="eo-cluster">
+          <button class="eo-btn">Default</button>
+          <button class="eo-btn eo-dark">Dark</button>
+          <button class="eo-btn eo-gray">Gray</button>
+          <button class="eo-btn eo-blue">Blue</button>
+          <button class="eo-btn eo-aqua">Aqua</button>
+          <button class="eo-btn eo-green">Green</button>
+          <button class="eo-btn eo-yellow">Yellow</button>
+          <button class="eo-btn eo-orange">Orange</button>
+          <button class="eo-btn eo-red">Red</button>
+          <button class="eo-btn eo-pink">Pink</button>
+          <button class="eo-btn eo-violet">Violet</button>
+          <button class="eo-btn eo-brown">Brown</button>
+        </div>
+        <div class="eo-cluster eo-mt-3">
+          <button class="eo-btn eo-btn--invert">Invert</button>
+          <button class="eo-btn eo-btn--invert eo-blue">Invert</button>
+          <button class="eo-btn eo-btn--invert eo-red">Invert</button>
+          <button class="eo-btn eo-btn--ghost eo-violet">Ghost</button>
+          <button class="eo-btn eo-btn--flat eo-green">Flat</button>
+          <button class="eo-btn eo-blue" disabled>Disabled</button>
+          <button class="eo-btn eo-blue" aria-busy="true">Loading</button>
+          <button class="eo-btn eo-orange" aria-pressed="true">Pressed</button>
+          <button class="eo-btn" style="--eo-accent: #0d9488">Custom #0d9488</button>
+        </div>
+        <div class="eo-cluster eo-mt-3">
+          <button class="eo-btn eo-blue eo-btn--sm">Small</button>
+          <button class="eo-btn eo-blue">Medium</button>
+          <button class="eo-btn eo-blue eo-btn--lg">Large</button>
+          <div class="eo-piano eo-blue" role="group" aria-label="Alignment">
+            <button class="eo-btn">Left</button>
+            <button class="eo-btn">Center</button>
+            <button class="eo-btn eo-red">Right</button>
+          </div>
+          <div class="eo-piano eo-piano--vertical" role="group" aria-label="Zoom">
+            <button class="eo-btn">+</button>
+            <button class="eo-btn">−</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cigs</h2>
+        <div class="eo-cluster">
+          <span class="eo-cig">Default</span>
+          <span class="eo-cig eo-blue">Blue</span>
+          <span class="eo-cig eo-green eo-cig--round">Round</span>
+          <span class="eo-cig eo-red eo-cig--invert">Invert</span>
+          <span class="eo-cig eo-yellow eo-cig--invert eo-cig--round">Invert</span>
+          <span class="eo-cig eo-cig--invert">Invert</span>
+          <span class="eo-cig eo-violet eo-cig--sm">Small</span>
+          <span class="eo-cig eo-orange eo-cig--lg">Large</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Fields</h2>
+        <div class="eo-row eo-row--auto">
+          <div class="eo-field">
+            <div class="eo-field__box">
+              <input class="eo-field__input" id="f1" placeholder=" " />
+              <label class="eo-field__label" for="f1">Full name</label>
+            </div>
+            <p class="eo-field__hint">As it appears on your ID.</p>
+          </div>
+          <div class="eo-field eo-blue">
+            <div class="eo-field__box">
+              <input class="eo-field__input" id="f2" type="email" value="oussama@example.com" placeholder=" " />
+              <label class="eo-field__label" for="f2">Email</label>
+            </div>
+          </div>
+          <div class="eo-field">
+            <div class="eo-field__box">
+              <input class="eo-field__input" id="f3" value="nope" aria-invalid="true" aria-describedby="f3e" placeholder=" " />
+              <label class="eo-field__label" for="f3">Username</label>
+            </div>
+            <p class="eo-field__error" id="f3e">That name is taken.</p>
+          </div>
+          <div class="eo-field eo-green">
+            <div class="eo-field__box">
+              <select class="eo-field__input" id="f4">
+                <option>Morocco</option>
+                <option>Japan</option>
+              </select>
+              <label class="eo-field__label" for="f4">Country</label>
+            </div>
+          </div>
+          <div class="eo-field eo-violet">
+            <div class="eo-field__box">
+              <textarea class="eo-field__input" id="f5" placeholder=" "></textarea>
+              <label class="eo-field__label" for="f5">Message</label>
+            </div>
+          </div>
+          <div class="eo-field">
+            <div class="eo-field__box">
+              <input class="eo-field__input" id="f6" placeholder=" " disabled />
+              <label class="eo-field__label" for="f6">Disabled</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Choices</h2>
+        <div class="eo-cluster eo-gap-4">
+          <label class="eo-check"><input type="checkbox" class="eo-checkbox" checked /> Default</label>
+          <label class="eo-check"><input type="checkbox" class="eo-checkbox eo-blue" checked /> Blue</label>
+          <label class="eo-check"><input type="checkbox" class="eo-checkbox eo-red" /> Unchecked</label>
+          <label class="eo-check"><input type="checkbox" class="eo-checkbox eo-green" id="ind" /> Indeterminate</label>
+          <label class="eo-check"><input type="checkbox" class="eo-checkbox eo-blue" checked disabled /> Disabled</label>
+          <label class="eo-check"><input type="radio" name="r" class="eo-radio eo-orange" checked /> One</label>
+          <label class="eo-check"><input type="radio" name="r" class="eo-radio eo-orange" /> Two</label>
+          <label class="eo-check"><input type="checkbox" role="switch" class="eo-switch eo-green" checked /> Wi-Fi</label>
+          <label class="eo-check"><input type="checkbox" role="switch" class="eo-switch" /> Bluetooth</label>
+          <label class="eo-check eo-check--lg"><input type="checkbox" class="eo-checkbox eo-pink" checked /> Large</label>
+        </div>
+        <div class="eo-row eo-row--auto eo-mt-4">
+          <input type="range" class="eo-range eo-blue" value="40" aria-label="Volume" />
+          <input type="range" class="eo-range" value="70" aria-label="Brightness" />
+          <select class="eo-select" aria-label="Fruit"><option>Banana</option><option>Fig</option></select>
+          <input type="file" class="eo-file eo-violet" aria-label="Attachment" />
+        </div>
+        <div class="eo-stack eo-mt-4">
+          <progress class="eo-progress eo-green" value="64" max="100" aria-label="Upload"></progress>
+          <progress class="eo-progress eo-orange" aria-label="Working"></progress>
+          <div class="eo-cluster"><span class="eo-spinner" role="status" aria-label="Loading"></span><span class="eo-spinner eo-blue eo-spinner--lg" role="status" aria-label="Loading"></span></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Alerts &amp; cards</h2>
+        <div class="eo-row">
+          <div class="eo-col eo-col-md-6 eo-stack">
+            <div class="eo-alert"><p class="eo-alert__title">Heads up</p>A neutral callout with no colour.</div>
+            <div class="eo-alert eo-info" role="status"><p class="eo-alert__title">Saved</p>Your changes are live.</div>
+            <div class="eo-alert eo-danger" role="alert"><p class="eo-alert__title">Payment failed</p>Check the card number and try again.</div>
+            <div class="eo-alert eo-warning eo-alert--solid"><p class="eo-alert__title">Maintenance</p>Back at 14:00.</div>
+          </div>
+          <div class="eo-col eo-col-md-6">
+            <article class="eo-card eo-blue">
+              <h3 class="eo-card__header">Card title</h3>
+              <div class="eo-card__body"><p>Cards group related content. The accent draws the bar on top.</p></div>
+              <footer class="eo-card__footer">
+                <button class="eo-btn eo-btn--ghost">Cancel</button>
+                <button class="eo-btn eo-blue" data-eo-open="demo-dialog">Open dialog</button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Tabs &amp; disclosure</h2>
+        <div class="eo-row">
+          <div class="eo-col eo-col-md-6">
+            <div class="eo-tabs eo-blue" data-eo-tabs>
+              <div class="eo-tabs__list" role="tablist" aria-label="Frameworks">
+                <button class="eo-tabs__tab" role="tab">React</button>
+                <button class="eo-tabs__tab" role="tab">Vue</button>
+                <button class="eo-tabs__tab" role="tab">Svelte</button>
+                <button class="eo-tabs__tab" role="tab" disabled>Angular</button>
+              </div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>React panel.</p></div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>Vue panel.</p></div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>Svelte panel.</p></div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>Angular panel.</p></div>
+            </div>
+          </div>
+          <div class="eo-col eo-col-md-6 eo-accordion">
+            <details class="eo-disclosure eo-violet" name="faq" open>
+              <summary>Is it configurable at runtime?</summary>
+              <div class="eo-disclosure__body"><p>Yes. Every value is a custom property.</p></div>
+            </details>
+            <details class="eo-disclosure eo-violet" name="faq">
+              <summary>Does it need JavaScript?</summary>
+              <div class="eo-disclosure__body"><p>Only tabs do.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Elements</h2>
+        <div class="eo-row">
+          <div class="eo-col eo-col-md-6 eo-prose">
+            <h3>Prose heading</h3>
+            <p>Plain HTML inside <code>.eo-prose</code> gets styled: a <a href="#x">link</a>, a <mark>highlight</mark>, a key <kbd>Ctrl</kbd> + <kbd class="eo-kbd eo-blue">K</kbd>.</p>
+            <blockquote>Vivid, flat, and a little bit loud.</blockquote>
+            <ul><li>First</li><li>Second</li></ul>
+            <hr />
+            <hr class="eo-hr eo-hr--fade eo-orange" />
+            <pre>npm i @eomponents/core</pre>
+          </div>
+          <div class="eo-col eo-col-md-6">
+            <div class="eo-table-wrap">
+              <table class="eo-table eo-table--striped eo-table--hover eo-dark">
+                <caption>Palette</caption>
+                <thead><tr><th>Name</th><th>Hex</th><th>Use</th></tr></thead>
+                <tbody>
+                  <tr><td>Blue</td><td>#428bca</td><td><span class="eo-cig eo-blue">primary</span></td></tr>
+                  <tr><td>Green</td><td>#5cb85c</td><td><span class="eo-cig eo-green">success</span></td></tr>
+                  <tr><td>Red</td><td>#e73232</td><td><span class="eo-cig eo-red">danger</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="eo-dialog eo-blue" id="demo-dialog" aria-labelledby="demo-dialog-title">
+      <header class="eo-dialog__header">
+        <h2 class="eo-dialog__title" id="demo-dialog-title">Delete project?</h2>
+        <button class="eo-dialog__close" aria-label="Close" data-eo-close>×</button>
+      </header>
+      <div class="eo-dialog__body"><p>This cannot be undone.</p></div>
+      <footer class="eo-dialog__footer">
+        <button class="eo-btn eo-btn--ghost" data-eo-close>Cancel</button>
+        <button class="eo-btn eo-red" data-eo-close>Delete</button>
+      </footer>
+    </dialog>
+
+    <script src="../dist/eomponents.global.js"></script>
+    <script>
+      document.getElementById('ind').indeterminate = true;
+    </script>
+  </body>
+</html>

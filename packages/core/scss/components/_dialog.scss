@@ -1,0 +1,147 @@
+// =============================================================================
+// Dialog — `.eo-dialog`, on the native <dialog> element.
+//
+//   <dialog class="eo-dialog" aria-labelledby="t">
+//     <header class="eo-dialog__header">
+//       <h2 class="eo-dialog__title" id="t">Title</h2>
+//       <button class="eo-dialog__close" aria-label="Close">×</button>
+//     </header>
+//     <div class="eo-dialog__body">…</div>
+//     <footer class="eo-dialog__footer">…</footer>
+//   </dialog>
+//
+// Open it with `dialog.showModal()` to get focus trapping, Esc and the
+// backdrop from the browser. Accent draws a bar along the top edge.
+// Modifiers: --sm, --lg
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+$-p: config.$prefix;
+
+@if config.enabled(dialog) {
+  @include eo.component(dialog) {
+    width: min(32rem, calc(100vw - 2rem));
+    max-height: min(85vh, 44rem);
+    padding: 0;
+    overflow: hidden;
+    color: eo.token(text);
+    background-color: eo.token(surface);
+    border: eo.token(border-width) solid eo.token(border);
+    border-radius: eo.token(radius-lg);
+    box-shadow:
+      inset 0 4px 0 var(#{eo.prop(accent)}, transparent),
+      0 16px 48px eo.token(shadow);
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      animation: #{$-p}-dialog-in eo.token(duration) eo.token(ease);
+    }
+
+    &::backdrop {
+      background-color: eo.token(backdrop);
+      animation: #{$-p}-fade-in eo.token(duration) linear;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &[open],
+      &::backdrop {
+        animation: none;
+      }
+    }
+
+    &--sm {
+      width: min(22rem, calc(100vw - 2rem));
+    }
+
+    &--lg {
+      width: min(48rem, calc(100vw - 2rem));
+    }
+
+    &__header {
+      display: flex;
+      gap: eo.space(3);
+      align-items: center;
+      justify-content: space-between;
+      padding: eo.space(3) eo.space(3) eo.space(2);
+    }
+
+    &__title {
+      margin: 0;
+      font-size: 1.25em;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    &__close {
+      display: grid;
+      flex: none;
+      place-content: center;
+      width: 2em;
+      height: 2em;
+      padding: 0;
+      font: inherit;
+      font-size: 1.15em;
+      line-height: 1;
+      color: eo.token(text-muted);
+      appearance: none;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      border-radius: eo.token(radius);
+      @include eo.motion(background-color, color);
+      @include eo.focusable;
+
+      &:hover {
+        color: eo.token(text);
+        background-color: eo.token(surface-3);
+      }
+    }
+
+    &__body {
+      flex: 1;
+      padding: eo.space(2) eo.space(3) eo.space(3);
+      overflow: auto;
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    &__footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: eo.space(2);
+      justify-content: flex-end;
+      padding: eo.space(2) eo.space(3) calc(#{eo.space(2)} + #{eo.token(key-depth)});
+      background-color: eo.token(surface-2);
+      border-block-start: eo.token(border-width) solid eo.token(border);
+    }
+  }
+
+  @include eo.layer(components) {
+    // The page behind a modal dialog should not scroll.
+    :root:has(#{eo.sel(dialog)}:modal) {
+      overflow: hidden;
+    }
+
+    @keyframes #{$-p}-dialog-in {
+      from {
+        opacity: 0;
+        translate: 0 0.75rem;
+      }
+    }
+
+    @keyframes #{$-p}-fade-in {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+}

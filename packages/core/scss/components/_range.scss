@@ -1,0 +1,101 @@
+// =============================================================================
+// Range — `.eo-range`
+//
+// The filled part of the track follows `--eo-range-fill` (a percentage). The
+// runtime (`autoInit()` or the framework components) keeps it in sync; without
+// JavaScript the slider still works, just without the fill.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin -track {
+  height: 0.4em;
+  background: linear-gradient(
+    to right,
+    eo.token(a) eo.token(range-fill),
+    eo.token(surface-3) eo.token(range-fill)
+  );
+  border-radius: eo.token(radius-pill);
+}
+
+@mixin -thumb {
+  box-sizing: border-box;
+  width: 1.15em;
+  height: 1.15em;
+  appearance: none;
+  background-color: eo.token(a);
+  border: 2px solid eo.token(surface);
+  border-radius: 50%;
+  box-shadow: 0 2px 0 eo.shade(eo.token(a), 24%);
+  transition:
+    box-shadow 0.06s linear,
+    translate 0.06s linear;
+}
+
+@if config.enabled(range) {
+  @include eo.component(range) {
+    @include eo.accent(eo.token(text), eo.token(surface));
+
+    #{eo.prop(range-fill)}: 0%;
+
+    display: block;
+    width: 100%;
+    height: 1.5em;
+    margin: 0;
+    font: inherit;
+    appearance: none;
+    cursor: pointer;
+    background: transparent;
+    border-radius: eo.token(radius);
+    @include eo.focusable;
+
+    &::-webkit-slider-runnable-track {
+      @include -track;
+    }
+
+    &::-moz-range-track {
+      @include -track;
+    }
+
+    &::-webkit-slider-thumb {
+      @include -thumb;
+
+      margin-top: calc((0.4em - 1.15em) / 2);
+    }
+
+    &::-moz-range-thumb {
+      @include -thumb;
+    }
+
+    &:active::-webkit-slider-thumb {
+      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
+      translate: 0 1px;
+    }
+
+    &:active::-moz-range-thumb {
+      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
+      translate: 0 1px;
+    }
+
+    &:dir(rtl)::-webkit-slider-runnable-track {
+      background: linear-gradient(
+        to left,
+        eo.token(a) eo.token(range-fill),
+        eo.token(surface-3) eo.token(range-fill)
+      );
+    }
+
+    &:dir(rtl)::-moz-range-track {
+      background: linear-gradient(
+        to left,
+        eo.token(a) eo.token(range-fill),
+        eo.token(surface-3) eo.token(range-fill)
+      );
+    }
+
+    &:disabled {
+      @include eo.disabled;
+    }
+  }
+}

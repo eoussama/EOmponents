@@ -1,0 +1,163 @@
+// =============================================================================
+// Button — `.eo-btn`
+//
+// Modifiers: --invert, --ghost, --flat, --sm, --lg, --block, --icon
+// States:    :disabled / [aria-disabled="true"], [aria-busy="true"],
+//            [aria-pressed="true"]
+// Accent:    any `.eo-<colour>` class or `--eo-accent`
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(btn) {
+  @include eo.component(btn) {
+    @include eo.accent;
+
+    #{eo.prop(btn-face)}: #{eo.token(a)};
+    #{eo.prop(btn-bg)}: #{eo.token(btn-face)};
+    #{eo.prop(btn-fg)}: #{eo.token(on-a)};
+    #{eo.prop(btn-depth)}: #{eo.token(key-depth)};
+
+    position: relative;
+    display: inline-flex;
+    gap: 0.5em;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em 0.8em;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.25;
+    color: eo.token(btn-fg);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    vertical-align: middle;
+    appearance: none;
+    cursor: pointer;
+    user-select: none;
+    background-color: eo.token(btn-bg);
+    border: 0;
+    border-radius: eo.token(radius);
+    box-shadow: 0 eo.token(btn-depth) 0 eo.shade(eo.token(btn-bg), 24%);
+    transition:
+      background-color eo.token(duration) eo.token(ease),
+      color eo.token(duration) eo.token(ease),
+      box-shadow 0.06s linear,
+      translate 0.06s linear;
+    -webkit-tap-highlight-color: transparent;
+    @include eo.focusable;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition-duration: 0.01ms;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+    }
+
+    &:not(:disabled, [aria-disabled="true"]) {
+      &:hover {
+        #{eo.prop(btn-bg)}: #{eo.tint(eo.token(btn-face), 14%)};
+      }
+
+      // The key travels down onto its own edge.
+      &:active,
+      &[aria-pressed="true"] {
+        box-shadow: 0 1px 0 eo.shade(eo.token(btn-bg), 24%);
+        translate: 0 calc(#{eo.token(btn-depth)} - 1px);
+      }
+    }
+
+    &:disabled,
+    &[aria-disabled="true"] {
+      @include eo.disabled;
+    }
+
+    // Loading: keeps its size, hides the label, shows a spinner.
+    &[aria-busy="true"] {
+      color: transparent;
+      pointer-events: none;
+
+      &::after {
+        position: absolute;
+        inset: 0;
+        width: 1.1em;
+        height: 1.1em;
+        margin: auto;
+        content: "";
+        border: 0.15em solid eo.mix(eo.token(btn-fg), transparent, 70%);
+        border-top-color: eo.token(btn-fg);
+        border-radius: 50%;
+        animation: #{config.$prefix}-spin 0.7s linear infinite;
+      }
+    }
+
+    // -- Variants -------------------------------------------------------------
+
+    // Neutral face, coloured label.
+    &--invert {
+      #{eo.prop(btn-face)}: #{eo.token(neutral)};
+      @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));
+    }
+
+    // No face until hovered.
+    &--ghost {
+      #{eo.prop(btn-face)}: transparent;
+      @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));
+      #{eo.prop(btn-depth)}: 0px;
+
+      box-shadow: none;
+
+      &:not(:disabled, [aria-disabled="true"]) {
+        &:hover {
+          #{eo.prop(btn-bg)}: #{eo.mix(eo.token(a), transparent, 78%)};
+        }
+
+        &:active,
+        &[aria-pressed="true"] {
+          #{eo.prop(btn-bg)}: #{eo.mix(eo.token(a), transparent, 62%)};
+
+          box-shadow: none;
+          translate: 0 1px;
+        }
+      }
+    }
+
+    // Keeps the face, drops the edge.
+    &--flat {
+      #{eo.prop(btn-depth)}: 0px;
+
+      &:not(:disabled, [aria-disabled="true"]) {
+        &:active,
+        &[aria-pressed="true"] {
+          box-shadow: none;
+          translate: 0 1px;
+        }
+      }
+    }
+
+    // -- Sizes ----------------------------------------------------------------
+
+    &--sm {
+      padding: 0.4em 0.65em;
+      font-size: 0.8125em;
+    }
+
+    &--lg {
+      padding: 0.6em 1em;
+      font-size: 1.125em;
+    }
+
+    &--block {
+      display: flex;
+      width: 100%;
+    }
+
+    &--icon {
+      width: 2.25em;
+      height: 2.25em;
+      padding: 0;
+    }
+  }
+}

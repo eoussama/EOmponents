@@ -1,0 +1,88 @@
+// Table — `.eo-table`, `--striped`, `--hover`, `--bordered`, `--compact`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin table {
+  @include eo.accent(eo.token(surface-3), eo.token(text));
+
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+  border-spacing: 0;
+  border-collapse: separate;
+
+  :where(caption) {
+    padding-block: eo.space(2);
+    font-size: 0.875em;
+    color: eo.token(text-muted);
+    text-align: start;
+    caption-side: bottom;
+  }
+
+  :where(th, td) {
+    padding: eo.space(2) eo.space(3);
+    text-align: inherit;
+    vertical-align: top;
+    border-bottom: eo.token(border-width) solid eo.token(border);
+  }
+
+  :where(thead th) {
+    font-weight: 700;
+    color: eo.token(on-a);
+    background-color: eo.token(a);
+    border-bottom: eo.token(key-depth) solid eo.shade(eo.token(a), 24%);
+
+    &:first-child {
+      border-start-start-radius: eo.token(radius);
+    }
+
+    &:last-child {
+      border-start-end-radius: eo.token(radius);
+    }
+  }
+
+  :where(tbody th) {
+    font-weight: 700;
+  }
+
+  :where(tbody tr:last-child) > * {
+    border-bottom: 0;
+  }
+}
+
+@if config.enabled(table) {
+  @include eo.component(table) {
+    @include table;
+
+    &--striped :where(tbody tr:nth-child(even)) {
+      background-color: eo.token(surface-2);
+    }
+
+    &--hover :where(tbody tr) {
+      @include eo.motion(background-color);
+
+      &:hover {
+        background-color: eo.mix(eo.token(a), eo.token(surface), 70%);
+      }
+    }
+
+    &--bordered {
+      border: eo.token(border-width) solid eo.token(border);
+      border-radius: eo.token(radius);
+
+      :where(th, td):not(:last-child) {
+        border-inline-end: eo.token(border-width) solid eo.token(border);
+      }
+    }
+
+    &--compact :where(th, td) {
+      padding: eo.space(1) eo.space(2);
+    }
+  }
+
+  // Lets wide tables scroll instead of breaking the page.
+  @include eo.component(table-wrap) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

@@ -1,0 +1,12 @@
+// Accessibility helpers — `.eo-sr-only`, `.eo-sr-only-focusable`
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(a11y) {
+  @include eo.layer(helpers) {
+    #{eo.sel(sr-only)},
+    #{eo.sel(sr-only-focusable)}:not(:focus, :focus-within) {
+      @include eo.sr-only;
+    }
+  }
+}

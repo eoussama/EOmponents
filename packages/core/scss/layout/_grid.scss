@@ -1,0 +1,58 @@
+// =============================================================================
+// Grid — `.eo-row` + `.eo-col`
+//
+//   <div class="eo-row">
+//     <div class="eo-col eo-col-md-8">…</div>
+//     <div class="eo-col eo-col-md-4">…</div>
+//   </div>
+//
+// Twelve columns. `.eo-col` is full width; `.eo-col-<n>` spans n columns;
+// `.eo-col-<breakpoint>-<n>` does so from that breakpoint up.
+// `.eo-row--auto` skips the classes: children share the row equally and wrap
+// when narrower than `--eo-col-min`.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(grid) {
+  @include eo.layer(layout) {
+    #{eo.sel(row)} {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(#{eo.prop(gap)}, #{eo.space(3)});
+
+      &--auto {
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(var(#{eo.prop(col-min)}, 14rem), 100%), 1fr)
+        );
+      }
+    }
+
+    #{eo.sel(col)} {
+      grid-column: span 12;
+      min-width: 0;
+    }
+
+    #{eo.sel(row)}--auto > #{eo.sel(col)} {
+      grid-column: auto;
+    }
+
+    @for $i from 1 through 12 {
+      #{eo.sel("col-#{$i}")} {
+        grid-column: span $i;
+      }
+    }
+
+    @each $name, $width in config.$all-breakpoints {
+      @include eo.up($name) {
+        @for $i from 1 through 12 {
+          #{eo.sel("col-#{$name}-#{$i}")} {
+            grid-column: span $i;
+          }
+        }
+      }
+    }
+  }
+}

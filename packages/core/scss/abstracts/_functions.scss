@@ -1,0 +1,147 @@
+// =============================================================================
+// EOmponents — functions
+// =============================================================================
+
+@use "sass:color";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+@use "../config";
+
+/// Name of a custom property: `prop(radius)` → `--eo-radius`.
+@function prop($name) {
+  @return "--#{config.$prefix}-#{$name}";
+}
+
+/// Reads a token at runtime: `token(radius)` → `var(--eo-radius)`.
+/// Pass a fallback as second argument if you need one.
+@function token($name, $fallback: null) {
+  @if $fallback != null {
+    @return var(#{prop($name)}, #{$fallback});
+  }
+  @return var(#{prop($name)});
+}
+
+/// Reads a palette colour at runtime: `palette(blue)` → `var(--eo-color-blue)`.
+@function palette($name) {
+  @if not map.has-key(config.$palette, $name) and not map.has-key(config.$aliases, $name) {
+    @error 'EOmponents: unknown colour "#{$name}". Known: #{map.keys(config.$palette)}, #{map.keys(config.$aliases)}.';
+  }
+  @return var(#{prop("color-#{$name}")});
+}
+
+/// Reads the text colour meant to sit on a palette colour:
+/// `on(blue)` → `var(--eo-on-blue)`.
+@function on($name) {
+  @return var(#{prop("on-#{$name}")});
+}
+
+/// Reads a step of the spacing scale: `space(3)` → `var(--eo-space-3)`.
+@function space($step) {
+  @if not map.has-key(config.$all-spacing, $step) {
+    @error 'EOmponents: unknown spacing step "#{$step}". Known: #{map.keys(config.$all-spacing)}.';
+  }
+  @return var(#{prop("space-#{$step}")});
+}
+
+/// Class selector with the configured prefix: `sel(btn)` → `.eo-btn`.
+@function sel($name) {
+  @return ".#{config.$prefix}-#{$name}";
+}
+
+/// Data attribute name with the configured prefix: `data(theme)` → `data-eo-theme`.
+@function data($name) {
+  @return "data-#{config.$prefix}-#{$name}";
+}
+
+/// Mixes a runtime colour towards another one. Thin wrapper over `color-mix()`
+/// so component code reads the same everywhere.
+@function mix($color, $with, $amount) {
+  @return string.unquote("color-mix(in oklab, #{$color}, #{$with} #{$amount})");
+}
+
+/// A lighter version of a runtime colour.
+@function tint($color, $amount) {
+  @return mix($color, white, $amount);
+}
+
+/// A darker version of a runtime colour.
+@function shade($color, $amount) {
+  @return mix($color, black, $amount);
+}
+
+// -----------------------------------------------------------------------------
+// Contrast
+// -----------------------------------------------------------------------------
+
+// OKLCH lightness of the two inks text can take on a colour.
+$-ink-dark: 0.14;
+$-ink-light: 0.98;
+
+@function -channel-luminance($value) {
+  $value: math.div($value, 255);
+  @if $value <= 0.04045 {
+    @return math.div($value, 12.92);
+  }
+  @return math.pow(math.div($value + 0.055, 1.055), 2.4);
+}
+
+/// WCAG relative luminance of a (build-time) colour.
+@function luminance($color) {
+  $rgb: color.to-gamut(color.to-space($color, rgb), $method: clip);
+  @return 0.2126 * -channel-luminance(color.channel($rgb, "red")) + 0.7152 *
+    -channel-luminance(color.channel($rgb, "green")) + 0.0722 *
+    -channel-luminance(color.channel($rgb, "blue"));
+}
+
+/// WCAG contrast ratio between two (build-time) colours.
+@function contrast($a, $b) {
+  $la: luminance($a);
+  $lb: luminance($b);
+  @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
+}
+
+/// Build-time text colour for content placed on `$color`.
+///
+/// Mirrors `on-color-runtime()` exactly: light colours get a deep, slightly
+/// tinted ink, dark colours get an almost-white one. Keeping both in sync means
+/// the static fallback and the live CSS formula never disagree.
+@function on-color($color) {
+  @if meta.type-of($color) != color {
+    @error "EOmponents: on-color() needs a colour, got #{meta.inspect($color)}.";
+  }
+
+  $oklch: color.to-space($color, oklch);
+  $lightness: math.div(color.channel($oklch, "lightness"), 100%);
+  $chroma: color.channel($oklch, "chroma");
+  $is-dark: $lightness < config.$contrast-threshold;
+
+  $ink-lightness: $-ink-dark * 100%;
+  $ink-chroma: $chroma * 0.4;
+  @if $is-dark {
+    $ink-lightness: $-ink-light * 100%;
+    $ink-chroma: $chroma * 0.1;
+  }
+
+  $ink: color.change($oklch, $lightness: $ink-lightness, $chroma: $ink-chroma);
+
+  $rgb: color.to-space(color.to-gamut($ink, $space: rgb, $method: clip), rgb);
+
+  // Whole channels so the output is a plain hex colour.
+  @return rgb(
+    math.round(color.channel($rgb, "red")),
+    math.round(color.channel($rgb, "green")),
+    math.round(color.channel($rgb, "blue"))
+  );
+}
+
+/// Runtime text colour for content placed on `$color` (any CSS colour or
+/// `var()`), using relative colour syntax. Only use inside a matching
+/// `@supports` block — see the `on-color-supports` mixin.
+@function on-color-runtime($color) {
+  $t: "clamp(0, (#{config.$contrast-threshold} - l) * 999, 1)";
+  @return string.unquote(
+    "oklch(from #{$color} calc(#{$-ink-dark} + #{$-ink-light - $-ink-dark} * #{$t}) calc(c * (0.4 - 0.3 * #{$t})) h)"
+  );
+}

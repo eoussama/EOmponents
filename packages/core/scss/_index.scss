@@ -1,0 +1,18 @@
+// =============================================================================
+// EOmponents
+//
+// Loading this file emits the whole library and exposes its Sass API:
+//
+//   @use "@eomponents/core" as eo with ($prefix: "eo", $tokens: (radius: 8px));
+//
+//   .my-thing {
+//     padding: eo.space(3);
+//     @include eo.key(eo.palette(blue));
+//   }
+//
+// To use the API without emitting any CSS, load `@eomponents/core/scss/api`.
+// =============================================================================
+
+@forward "config";
+@forward "abstracts";
+@use "all";

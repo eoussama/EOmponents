@@ -1,0 +1,18 @@
+// Highlight — `.eo-mark`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin mark {
+  @include eo.accent(eo.palette(yellow), eo.on(yellow));
+
+  padding: 0.05em 0.25em;
+  color: eo.token(on-a);
+  background-color: eo.token(a);
+  border-radius: eo.token(radius);
+}
+
+@if config.enabled(mark) {
+  @include eo.component(mark) {
+    @include mark;
+  }
+}

@@ -1,0 +1,61 @@
+// Lists — `.eo-list`, `--none`, `--inline`, `--check`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin list {
+  @include eo.accent(eo.token(text-muted));
+
+  margin-block: eo.space(3);
+  padding-inline-start: 1.4em;
+
+  > li {
+    margin-block: eo.space(1);
+
+    &::marker {
+      font-weight: 700;
+      color: eo.token(a);
+    }
+  }
+}
+
+@if config.enabled(list) {
+  @include eo.component(list) {
+    @include list;
+
+    &--none {
+      padding-inline-start: 0;
+      list-style: none;
+    }
+
+    &--inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: eo.space(1) eo.space(3);
+      padding-inline-start: 0;
+      list-style: none;
+    }
+
+    &--check {
+      padding-inline-start: 0;
+      list-style: none;
+
+      > li {
+        position: relative;
+        padding-inline-start: 1.6em;
+
+        &::before {
+          position: absolute;
+          inset-inline-start: 0.15em;
+          top: 0.45em;
+          width: 0.9em;
+          height: 0.55em;
+          content: "";
+          border: solid eo.token(a);
+          border-width: 0 0 0.2em 0.2em;
+          transform: rotate(-45deg) scale(0.85);
+          transform-origin: center;
+        }
+      }
+    }
+  }
+}

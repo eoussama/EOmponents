@@ -1,0 +1,101 @@
+// =============================================================================
+// Prose — `.eo-prose` styles plain, class-less HTML (Markdown output, CMS
+// content...) with the same look as the element classes.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+@use "../elements/link";
+@use "../elements/hr";
+@use "../elements/kbd";
+@use "../elements/quote";
+@use "../elements/code";
+@use "../elements/mark";
+@use "../elements/list";
+@use "../elements/table";
+
+@if config.enabled(prose) {
+  @include eo.layer(base) {
+    #{eo.sel(prose)} {
+      line-height: eo.token(line-height);
+
+      :where(h1, h2, h3, h4, h5, h6):not([class]) {
+        margin-block: 1.4em 0.5em;
+        font-weight: 700;
+        line-height: 1.25;
+        text-wrap: balance;
+      }
+
+      :where(h1):not([class]) {
+        font-size: 2.25em;
+      }
+
+      :where(h2):not([class]) {
+        font-size: 1.75em;
+      }
+
+      :where(h3):not([class]) {
+        font-size: 1.375em;
+      }
+
+      :where(h4):not([class]) {
+        font-size: 1.125em;
+      }
+
+      :where(p):not([class]) {
+        margin-block: 0 eo.space(3);
+        text-wrap: pretty;
+      }
+
+      :where(a):not([class]) {
+        @include link.link;
+      }
+
+      :where(hr):not([class]) {
+        @include hr.hr;
+      }
+
+      :where(kbd):not([class]) {
+        @include kbd.kbd;
+      }
+
+      :where(blockquote):not([class]) {
+        @include quote.quote;
+      }
+
+      :where(:not(pre) > code):not([class]) {
+        @include code.code;
+      }
+
+      :where(pre):not([class]) {
+        @include code.code;
+        @include code.code-block;
+      }
+
+      :where(mark):not([class]) {
+        @include mark.mark;
+      }
+
+      :where(ul, ol):not([class]) {
+        @include list.list;
+      }
+
+      :where(table):not([class]) {
+        @include table.table;
+      }
+
+      :where(img, video, svg):not([class]) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+  }
+}

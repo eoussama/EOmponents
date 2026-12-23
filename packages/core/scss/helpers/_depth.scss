@@ -1,0 +1,17 @@
+// Depth helpers — `.eo-depth-0` … `.eo-depth-5`
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(depth) {
+  @include eo.layer(helpers) {
+    @for $level from 0 through 5 {
+      #{eo.sel("depth-#{$level}")} {
+        @if $level == 0 {
+          box-shadow: none !important;
+        } @else {
+          box-shadow: 0 #{$level * 1px} #{$level * 2px} eo.token(shadow) !important;
+        }
+      }
+    }
+  }
+}
