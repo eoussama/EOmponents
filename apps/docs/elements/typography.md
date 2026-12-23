@@ -13,7 +13,7 @@ Wrap class-less HTML — Markdown output, CMS content — in `.eo-prose`.
   <p>Plain HTML in here is styled: a <a href="#prose">link</a>, a <mark>highlight</mark>, a shortcut like <kbd>Ctrl</kbd> + <kbd>K</kbd> and some <code>inline code</code>.</p>
   <blockquote>Flat, bright, and a little bit loud.</blockquote>
   <ul>
-    <li>Extensible through SCSS</li>
+    <li>Extensible with CSS or SCSS</li>
     <li>Configurable at runtime</li>
   </ul>
   <pre>npm install @eoussama/eomponents</pre>

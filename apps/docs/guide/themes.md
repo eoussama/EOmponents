@@ -11,7 +11,7 @@ A theme is a set of surface, text and border tokens. One attribute selects it.
 | *(no attribute)* | The default theme — `light` unless you changed `$theme`. |
 | `light` / `dark` | That theme. |
 | `auto` | Follows the operating system. |
-| *your own* | Any theme you declared in Sass. |
+| *your own* | Any theme you declared, in CSS or in Sass. |
 
 ## Themed islands
 
@@ -71,8 +71,9 @@ Pages without the attribute then follow `prefers-color-scheme`.
 
 ## Your own theme
 
-Declare it in Sass, and list only what you change. Tokens you leave out come from
-the built-in theme with the same `scheme`: `dark` when it says so, else `light`.
+Declare it in Sass, as below, or in [plain CSS](/guide/css#themes). List only what you
+change: tokens you leave out come from the built-in theme with the same `scheme`,
+`dark` when it says so, else `light`.
 
 ```scss
 @use '@eoussama/eomponents' with (

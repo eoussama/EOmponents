@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime, at home in every framework.</p>
+<p align="center">Vivid lightweight stylesheet. Extensible with CSS or SCSS, configurable at runtime, at home in every framework.</p>
 
 <p align="center">
     <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>
@@ -18,7 +18,8 @@
 
 **EOmponents** is a stylesheet of flat colors and chunky "key" buttons, about 10 kB of CSS over the wire. Load it and write HTML.
 
-- **Extensible through SCSS.** `@use "@eoussama/eomponents" with (…)` renames the prefix, reshapes the palette, adds themes or drops modules. The mixins the library is built from are public.
+- **Extensible with CSS.** Everything sits in a cascade layer and reads custom properties, so your own rules win, and a new color or theme is a few lines.
+- **Extensible with SCSS.** `@use "@eoussama/eomponents" with (…)` renames the prefix, reshapes the palette, adds themes or drops modules. The mixins the library is built from are public.
 - **Configurable at runtime.** Every value is a CSS custom property. Change a color, the radius or the whole theme from CSS or with `configure()`.
 - **Native first.** `<dialog>`, `<details>`, real checkboxes and selects. Only tabs need JavaScript.
 - **Framework bindings.** React, Vue, Svelte and Angular packages over the same markup, each idiomatic to its framework.
@@ -61,7 +62,19 @@ import "@eoussama/eomponents/css";
 <label class="eo-check"><input type="checkbox" role="switch" class="eo-switch eo-green" checked /> Wi-Fi</label>
 ```
 
-Shape it at build time with Sass:
+Shape it with plain CSS:
+
+```css
+:root {
+  --eo-radius: 8px;
+}
+
+.eo-brand {
+  --eo-accent: #6b21a8;
+}
+```
+
+At build time with Sass:
 
 ```scss
 @use "@eoussama/eomponents" with (

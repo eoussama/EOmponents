@@ -107,7 +107,8 @@ Each package wraps the same markup with components that feel native there.
 
 The default stylesheet lives in [cascade layers](https://developer.mozilla.org/docs/Web/CSS/@layer)
 (`eo.tokens`, `eo.base`, `eo.layout`, `eo.components`, `eo.helpers`). Your own
-unlayered CSS therefore always wins, with no specificity battles.
+unlayered CSS therefore always wins, with no specificity battles. See
+[Extending with CSS](/guide/css).
 
 The flip side: an unlayered reset already on your page (`button { padding: 0 }`)
 also wins. If that is your situation, either put the reset in a layer declared

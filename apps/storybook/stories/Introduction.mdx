@@ -26,6 +26,6 @@ that only loads the stylesheet. The framework packages (`@eoussama/eomponents-re
 
 ## How it is built
 
-- **Extensible through SCSS** — `@use "@eoussama/eomponents" with ($prefix: "ui", $colors: (brand: #6b21a8))`.
+- **Extensible with CSS or SCSS** — your own rules win over the `eo` layer, or `@use "@eoussama/eomponents" with ($prefix: "ui", $colors: (brand: #6b21a8))`.
 - **Configurable at runtime** — every value is a CSS custom property: `configure({ tokens: { radius: '8px' } })`.
 - **Native first** — `<dialog>`, `<details>`, real checkboxes and selects. JavaScript is only needed for tabs.

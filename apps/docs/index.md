@@ -4,7 +4,7 @@ layout: home
 hero:
   name: EOmponents
   text: Vivid lightweight stylesheet.
-  tagline: Flat colors, chunky keys, and nothing you have to fight. Extensible through SCSS, configurable at runtime, at home in every framework.
+  tagline: Flat colors, chunky keys, and nothing you have to fight. Extensible with CSS or SCSS, configurable at runtime, at home in every framework.
   image:
     light: /logo.svg
     dark: /logo-dark.svg
@@ -22,10 +22,10 @@ hero:
 
 features:
   - icon: 🎨
-    title: Extensible through SCSS
-    details: One <code>@use … with()</code> renames the prefix, reshapes the palette, adds themes or drops modules you do not need. The same mixins the library uses are yours.
-    link: /guide/sass
-    linkText: Extending with SCSS
+    title: Extensible with CSS or SCSS
+    details: Your own CSS always wins, and a new color or theme is a few lines. With Sass, one <code>@use … with()</code> also renames the prefix or drops modules you do not need.
+    link: /guide/css
+    linkText: Extending with CSS
   - icon: 🎛️
     title: Configurable at runtime
     details: Every value is a CSS custom property. Change a color, the radius or the whole theme from CSS or with <code>configure()</code> — hover, edge and text colors follow.

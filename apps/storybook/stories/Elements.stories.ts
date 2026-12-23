@@ -25,7 +25,7 @@ export const Prose: TStory = {
       <p>Plain HTML inside <code>.eo-prose</code> is styled: a <a href="#">link</a>, a <mark>highlight</mark>, and a shortcut like <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
       <blockquote>Flat, bright, and a little bit loud.</blockquote>
       <ul>
-        <li>Extensible through SCSS</li>
+        <li>Extensible with CSS or SCSS</li>
         <li>Configurable at runtime</li>
       </ul>
       <pre>npm install @eoussama/eomponents</pre>

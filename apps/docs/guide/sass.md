@@ -4,6 +4,8 @@ The library is written with the Sass module system. Loading it with
 `@use … with()` compiles it to your specification; loading its API gives you
 the functions and mixins it is built from.
 
+Not using Sass? Most of this works from [plain CSS](/guide/css) too.
+
 Requires Dart Sass 1.79 or newer (2.x included).
 
 ## Configure

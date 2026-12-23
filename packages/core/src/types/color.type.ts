@@ -26,6 +26,6 @@ export type TEoPaletteColor
 /**
  * @description
  * A palette name (applied as a class) or any CSS color (applied inline as
- * `--eo-accent`). Custom palette entries added in Sass are accepted too.
+ * `--eo-accent`). Colors you added in CSS or Sass are accepted too.
  */
 export type TEoColor = TEoPaletteColor | (string & {});

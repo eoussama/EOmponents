@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center">Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime, at home in every framework.</p>
+<p align="center">Vivid lightweight stylesheet. Extensible with CSS or SCSS, configurable at runtime, at home in every framework.</p>
 
 <p align="center">
     <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>

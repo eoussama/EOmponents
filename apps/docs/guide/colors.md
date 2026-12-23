@@ -133,7 +133,11 @@ configure({ colors: { blue: "#2563eb" } });
 
 ```css [CSS (runtime)]
 :root {
-  --eo-color-blue: #2563eb;
+  --eo-color-blue: #2563eb;   /* change */
+}
+
+.eo-brand {
+  --eo-accent: #6b21a8;       /* add */
 }
 ```
 
