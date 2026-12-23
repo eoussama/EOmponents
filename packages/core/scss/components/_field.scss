@@ -20,11 +20,18 @@
 @use "../abstracts" as eo;
 
 @if config.enabled(field) {
-  @include eo.component(field) {
-    @include eo.accent(eo.token(border), eo.token(text));
+  // Registered as a length so `em` resolves here, once. Unregistered, it would
+  // follow the label's own font size, which animates.
+  @property #{eo.prop(field-inset)} {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0;
+  }
 
-    #{eo.prop(field-accent)}: #{eo.token(a)};
+  @include eo.component(field) {
+    #{eo.prop(field-accent)}: var(#{eo.prop(accent)}, #{eo.token(border)});
     #{eo.prop(field-edge)}: 6px;
+    #{eo.prop(field-inset)}: 0.75em;
 
     display: inline-flex;
     flex-direction: column;
@@ -76,7 +83,7 @@
       flex: 1;
       width: 100%;
       min-width: 0;
-      padding: 1.35em 0.75em 0.45em;
+      padding: 1.35em eo.token(field-inset) 0.45em;
       font: inherit;
       line-height: eo.token(line-height);
       color: inherit;
@@ -115,7 +122,7 @@
     &__label {
       position: absolute;
       inset-block-start: 0.35em;
-      inset-inline: 0.75em;
+      inset-inline: eo.token(field-inset);
       overflow: hidden;
       font-size: 0.75em;
       font-weight: 700;
@@ -140,7 +147,8 @@
     &__hint,
     &__error {
       margin: 0;
-      padding-inline-start: calc(#{eo.token(field-edge)} + 0.75em);
+      // Lines up with the text in the control.
+      padding-inline-start: calc(#{eo.token(field-edge)} + #{eo.token(field-inset)});
       font-size: 0.8em;
       line-height: 1.4;
       color: eo.token(text-muted);
