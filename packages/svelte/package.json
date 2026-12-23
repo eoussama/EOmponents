@@ -3,10 +3,13 @@
   "type": "module",
   "version": "2.0.0",
   "description": "Svelte 5 components for EOmponents.",
-  "author": "Oussama Essamadi",
+  "author": "Oussama Essamadi (https://ouss.es)",
   "license": "Apache-2.0",
-  "funding": "https://github.com/sponsors/eoussama",
-  "homepage": "https://github.com/eoussama/eomponents#readme",
+  "funding": [
+    "https://to.ouss.es/tip",
+    "https://github.com/sponsors/eoussama"
+  ],
+  "homepage": "https://eomponents.ouss.es",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/eoussama/eomponents.git",

@@ -2,11 +2,14 @@
   "name": "@eoussama/eomponents",
   "type": "module",
   "version": "2.0.0",
-  "description": "Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime.",
-  "author": "Oussama Essamadi",
+  "description": "Vivid lightweight stylesheet. Extensible with CSS or SCSS, configurable at runtime.",
+  "author": "Oussama Essamadi (https://ouss.es)",
   "license": "Apache-2.0",
-  "funding": "https://github.com/sponsors/eoussama",
-  "homepage": "https://github.com/eoussama/eomponents#readme",
+  "funding": [
+    "https://to.ouss.es/tip",
+    "https://github.com/sponsors/eoussama"
+  ],
+  "homepage": "https://eomponents.ouss.es",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/eoussama/eomponents.git",

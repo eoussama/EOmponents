@@ -5,8 +5,11 @@ import { defineConfig } from "vitepress";
 
 const site = "https://eomponents.ouss.es";
 // Set DOCS_BASE when the site is not served from the domain root, for example
-// DOCS_BASE=/eomponents/ for GitHub Pages.
+// DOCS_BASE=/docs/.
 const base = process.env.DOCS_BASE ?? "/";
+
+const tip = "https://to.ouss.es/tip";
+const heart = "<svg viewBox=\"0 0 24 24\"><path d=\"M12 21 3.5 12.4a5.4 5.4 0 0 1 0-7.7 5.5 5.5 0 0 1 7.8 0l.7.7.7-.7a5.5 5.5 0 0 1 7.8 0 5.4 5.4 0 0 1 0 7.7Z\"/></svg>";
 
 export default defineConfig({
   base,
@@ -137,11 +140,14 @@ export default defineConfig({
       },
     ],
 
-    socialLinks: [{ icon: "github", link: "https://github.com/eoussama/eomponents" }],
+    socialLinks: [
+      { icon: "github", link: "https://github.com/eoussama/eomponents" },
+      { icon: { svg: heart }, link: tip, ariaLabel: "Leave a tip" },
+    ],
 
     footer: {
       message: "Released under the Apache-2.0 license.",
-      copyright: "Made by Oussama Essamadi.",
+      copyright: `Made by <a href="https://ouss.es">Oussama Essamadi</a>. <a href="${tip}">Leave a tip</a>.`,
     },
   },
 });

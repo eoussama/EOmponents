@@ -179,3 +179,5 @@ See the [contributing guide](CONTRIBUTING.md) and the [code of conduct](CODE_OF_
 ## License
 
 [Apache-2.0](LICENSE)
+
+Made by [Oussama Essamadi](https://ouss.es). If EOmponents is useful to you, you can [leave a tip](https://to.ouss.es/tip).
