@@ -1,0 +1,38 @@
+@namespace EOmponents.Blazor
+
+<label class="@(Eo.Join(Eo.Block("check", null, ("sm", Size == "sm"), ("lg", Size == "lg")), Class))">
+    <input @attributes="Attributes"
+           type="checkbox"
+           class="@(Eo.Block("checkbox", Color))"
+           style="@(Eo.Accent(Color))"
+           checked="@Checked"
+           @onchange="OnChange" />
+    @ChildContent
+</label>
+
+@code {
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>
+    [Parameter] public string? Size { get; set; }
+
+    /// <summary>Extra classes for the label.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    [Parameter] public bool Checked { get; set; }
+
+    [Parameter] public EventCallback<bool> CheckedChanged { get; set; }
+
+    /// <summary>The label.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Unmatched attributes go to the <c>&lt;input&gt;</c>.</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+
+    private async Task OnChange(ChangeEventArgs args)
+    {
+        Checked = args.Value is true;
+        await CheckedChanged.InvokeAsync(Checked);
+    }
+}

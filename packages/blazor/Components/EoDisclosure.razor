@@ -1,0 +1,28 @@
+@namespace EOmponents.Blazor
+
+<details @attributes="Attributes"
+         class="@(Eo.Join(Eo.Block("disclosure", Color), Eo.ClassOf(Attributes)))"
+         style="@(Eo.StyleOf(Color, Attributes))"
+         name="@Name"
+         open="@Open">
+    <summary>@Summary</summary>
+    <div class="@(Eo.Element("disclosure", "body"))">@ChildContent</div>
+</details>
+
+@code {
+    /// <summary>The always-visible heading that toggles the content.</summary>
+    [Parameter, EditorRequired] public string Summary { get; set; } = "";
+
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary>Disclosures sharing a name are mutually exclusive.</summary>
+    [Parameter] public string? Name { get; set; }
+
+    /// <summary>Whether the content starts out visible.</summary>
+    [Parameter] public bool Open { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

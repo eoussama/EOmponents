@@ -1,0 +1,24 @@
+@namespace EOmponents.Blazor
+
+<span @attributes="Attributes"
+      class="@(Eo.Join(Eo.Block("cig", Color, ("invert", Variant == "invert"), ("round", Round), ("sm", Size == "sm"), ("lg", Size == "lg")), Eo.ClassOf(Attributes)))"
+      style="@(Eo.StyleOf(Color, Attributes))">
+    @ChildContent
+</span>
+
+@code {
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary><c>solid</c> (default) or <c>invert</c>.</summary>
+    [Parameter] public string? Variant { get; set; }
+
+    /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>
+    [Parameter] public string? Size { get; set; }
+
+    [Parameter] public bool Round { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

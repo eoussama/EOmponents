@@ -1,0 +1,20 @@
+@namespace EOmponents.Blazor
+
+<progress @attributes="Attributes"
+          class="@(Eo.Join(Eo.Block("progress", Color), Eo.ClassOf(Attributes)))"
+          style="@(Eo.StyleOf(Color, Attributes))"
+          value="@Value"
+          max="@Max"></progress>
+
+@code {
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary>Leave unset for the indeterminate animation.</summary>
+    [Parameter] public double? Value { get; set; }
+
+    [Parameter] public double Max { get; set; } = 100;
+
+    /// <summary>Label it with <c>aria-label</c>.</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

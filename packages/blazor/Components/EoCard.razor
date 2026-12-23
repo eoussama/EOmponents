@@ -1,0 +1,30 @@
+@namespace EOmponents.Blazor
+
+<article @attributes="Attributes"
+         class="@(Eo.Join(Eo.Block("card", Color), Eo.ClassOf(Attributes)))"
+         style="@(Eo.StyleOf(Color, Attributes))">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <h3 class="@(Eo.Element("card", "header"))">@Title</h3>
+    }
+    <div class="@(Eo.Element("card", "body"))">@ChildContent</div>
+    @if (Footer is not null)
+    {
+        <footer class="@(Eo.Element("card", "footer"))">@Footer</footer>
+    }
+</article>
+
+@code {
+    /// <summary>Draws a coloured bar along the top edge.</summary>
+    [Parameter] public string? Color { get; set; }
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Actions shown at the bottom.</summary>
+    [Parameter] public RenderFragment? Footer { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

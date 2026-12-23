@@ -1,0 +1,26 @@
+@namespace EOmponents.Blazor
+
+<div @attributes="Attributes"
+     class="@(Eo.Join(Eo.Block("alert", Color, ("solid", Variant == "solid")), Eo.ClassOf(Attributes)))"
+     style="@(Eo.StyleOf(Color, Attributes))">
+    @if (!string.IsNullOrEmpty(Title))
+    {
+        <p class="@(Eo.Element("alert", "title"))">@Title</p>
+    }
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary><c>soft</c> (default) or <c>solid</c>.</summary>
+    [Parameter] public string? Variant { get; set; }
+
+    [Parameter] public string? Title { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>Pass <c>role="alert"</c> for urgent messages, <c>role="status"</c> for polite ones.</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}
