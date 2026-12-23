@@ -1,6 +1,6 @@
 # Migrating from v1
 
-Version 2 is a rewrite. The look is recognisably the same — flat colours, the
+Version 2 is a rewrite. The look is recognisably the same — flat colors, the
 key under buttons, the thick edge on fields — but the architecture changed.
 
 ## What changed
@@ -9,7 +9,7 @@ key under buttons, the thick edge on fields — but the architecture changed.
 | --- | --- | --- |
 | Source | Less | Sass modules (`@use … with()`) |
 | Class names | bare (`.btn`, `.blue`) | prefixed (`.eo-btn`, `.eo-blue`) |
-| Colours | one rule set per colour, compiled in | one accent, derived at runtime |
+| Colors | one rule set per color, compiled in | one accent, derived at runtime |
 | Theming | recompile | custom properties, `data-eo-theme`, `configure()` |
 | Form controls | `<div>` wrappers driven by a script | native inputs, no script |
 | Fonts | Roboto imported from Google Fonts | Roboto first in the stack, loaded by you if wanted |
@@ -51,14 +51,14 @@ with `.eo-cluster`, `.eo-stack` or a `gap`.
 `1.5`, `2.5` and `4rem`. To keep the old scale:
 
 ```scss
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $spacing: (1: 10px, 2: 20px, 3: 30px, 4: 40px, 5: 50px, 6: 60px),
 );
 ```
 
-**Text on colours changed.** v1 put white text on mid-tone colours such as
+**Text on colors changed.** v1 put white text on mid-tone colors such as
 blue, which fails contrast. v2 picks the readable ink; blue buttons now carry
-dark text. To decide differently for a colour, set `--eo-on-blue` yourself.
+dark text. To decide differently for a color, set `--eo-on-blue` yourself.
 
 **Element styles are opt-in.** v1 styled every `a`, `hr` and `*` on the page.
 v2 leaves bare elements alone unless they sit inside `.eo-prose`.

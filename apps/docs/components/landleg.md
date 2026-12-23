@@ -5,7 +5,7 @@ The big landing banner at the top of a page.
 ```html demo flush
 <header class="eo-landleg eo-dark eo-landleg--radial">
   <h1 class="eo-landleg__title">Vivid lightweight stylesheet</h1>
-  <p class="eo-landleg__subtitle">Flat colours, chunky keys, and nothing you have to fight.</p>
+  <p class="eo-landleg__subtitle">Flat colors, chunky keys, and nothing you have to fight.</p>
   <div class="eo-landleg__actions">
     <a class="eo-btn eo-btn--lg eo-yellow" href="#reference">Get started</a>
     <a class="eo-btn eo-btn--lg" href="#reference">Components</a>
@@ -16,15 +16,17 @@ The big landing banner at the top of a page.
 ::: code-group
 
 ```tsx [React]
-import { Button, Landleg } from '@eomponents/react';
+import { Button, Landleg } from "@eoussama/eomponents-react";
+
+
 
 <Landleg
   color="dark"
   gradient="radial"
   title="Vivid lightweight stylesheet"
-  subtitle="Flat colours, chunky keys, and nothing you have to fight."
+  subtitle="Flat colors, chunky keys, and nothing you have to fight."
   actions={<Button color="yellow" size="lg">Get started</Button>}
-/>
+/>;
 ```
 
 ```vue [Vue]
@@ -32,7 +34,7 @@ import { Button, Landleg } from '@eomponents/react';
   color="dark"
   gradient="radial"
   title="Vivid lightweight stylesheet"
-  subtitle="Flat colours, chunky keys, and nothing you have to fight."
+  subtitle="Flat colors, chunky keys, and nothing you have to fight."
 >
   <template #actions>
     <EoButton color="yellow" size="lg">Get started</EoButton>
@@ -45,7 +47,7 @@ import { Button, Landleg } from '@eomponents/react';
   color="dark"
   gradient="radial"
   title="Vivid lightweight stylesheet"
-  subtitle="Flat colours, chunky keys, and nothing you have to fight."
+  subtitle="Flat colors, chunky keys, and nothing you have to fight."
 >
   {#snippet actions()}
     <Button color="yellow" size="lg">Get started</Button>
@@ -59,7 +61,7 @@ import { Button, Landleg } from '@eomponents/react';
   color="dark"
   gradient="radial"
   title="Vivid lightweight stylesheet"
-  subtitle="Flat colours, chunky keys, and nothing you have to fight."
+  subtitle="Flat colors, chunky keys, and nothing you have to fight."
 >
   <div eoLandlegActions>
     <button eoButton color="yellow" size="lg">Get started</button>
@@ -69,9 +71,9 @@ import { Button, Landleg } from '@eomponents/react';
 
 :::
 
-## Colours and gradients
+## Colors and gradients
 
-Any accent works; the text colour follows. `--linear` and `--radial` add a
+Any accent works; the text color follows. `--linear` and `--radial` add a
 gradient derived from the same accent.
 
 ```html demo flush
@@ -95,12 +97,12 @@ gradient derived from the same accent.
 | `.eo-landleg` | The banner, at least 400px tall. |
 | `.eo-landleg--sm`, `--lg`, `--full` | 200px, 600px, or the whole viewport. |
 | `.eo-landleg--linear`, `--radial` | Gradients. |
-| `.eo-landleg--start` | Left-aligned instead of centred. |
+| `.eo-landleg--start` | Left-aligned instead of centered. |
 | `.eo-landleg__title`, `__subtitle`, `__actions` | Parts. |
 
 | Component prop | Values |
 | --- | --- |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `size` | `sm` · `md` · `lg` · `full` |
 | `gradient` | `linear` · `radial` |
 | `align` | `center` · `start` |

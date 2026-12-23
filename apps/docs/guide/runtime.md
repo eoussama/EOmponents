@@ -1,6 +1,6 @@
 # Runtime configuration
 
-Components never hard-code a colour, radius or duration: they read **CSS custom
+Components never hard-code a color, radius or duration: they read **CSS custom
 properties**. That makes the whole library configurable after it shipped —
 from CSS, or with a few lines of JavaScript.
 
@@ -30,13 +30,15 @@ Override a property where you want the change to apply.
 exactly what it changed.
 
 ```js
-import { configure } from '@eomponents/core';
+import { configure } from "@eoussama/eomponents";
+
+
 
 const restore = configure({
-  theme: 'dark',
-  colors: { blue: '#2563eb', brand: 'rebeccapurple' },
-  tokens: { radius: '8px', 'key-depth': '5px' },
-  spacing: { 3: '1.25rem' },
+  theme: "dark",
+  colors: { blue: "#2563eb", brand: "rebeccapurple" },
+  tokens: { "radius": "8px", "key-depth": "5px" },
+  spacing: { 3: "1.25rem" },
 });
 
 restore(); // back to how it was
@@ -46,17 +48,18 @@ Pass `target` to scope a configuration to one element — this is how the
 playground above leaves the rest of this page alone.
 
 ```js
-configure({ target: document.querySelector('.preview'), theme: 'dark' });
+configure({ target: document.querySelector(".preview"), theme: "dark" });
 ```
 
 Single values have their own helpers:
 
 ```js
-import { setToken, getToken, setColor } from '@eomponents/core';
+import { getToken, setColor, setToken } from "@eoussama/eomponents";
 
-setToken('radius', '8px');
-getToken('radius');          // "8px"
-setColor('blue', '#2563eb'); // also updates --eo-on-blue
+
+setToken("radius", "8px");
+getToken("radius"); // "8px"
+setColor("blue", "#2563eb"); // also updates --eo-on-blue
 ```
 
 ## Per element
@@ -76,7 +79,7 @@ Many components expose their own properties, on top of the global tokens.
 
 Everything listed in [Design tokens](/reference/tokens): fonts, radii, the key
 depth, motion, the focus ring, the palette, the spacing scale and every theme
-colour.
+color.
 
 What **cannot** change at runtime is anything that decides which CSS exists:
 the prefix, the cascade layer, which modules are included, the breakpoints and

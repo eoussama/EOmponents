@@ -45,10 +45,10 @@ Also: `.eo-mx-auto`, and `.eo-gap-<step>` for [rows, stacks and clusters](/layou
 | Size | `.eo-txt-sm`, `-lg` |
 | Other | `.eo-txt-muted`, `-mono`, `-truncate`, `-reset` |
 
-## Colour
+## Color
 
-For every palette colour and alias: `.eo-txt-<colour>` and `.eo-bg-<colour>`.
-Background helpers also set a readable text colour.
+For every palette color and alias: `.eo-txt-<color>` and `.eo-bg-<color>`.
+Background helpers also set a readable text color.
 
 ```html demo
 <div class="eo-cluster">

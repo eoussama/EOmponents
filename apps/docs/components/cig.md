@@ -15,9 +15,11 @@ A small label, badge or tag.
 ::: code-group
 
 ```tsx [React]
-import { Cig } from '@eomponents/react';
+import { Cig } from "@eoussama/eomponents-react";
 
-<Cig color="green" round>new</Cig>
+
+
+<Cig color="green" round>new</Cig>;
 ```
 
 ```vue [Vue]
@@ -53,12 +55,12 @@ Cigs size with the text around them; `--sm` and `--lg` nudge that.
 | --- | --- |
 | `.eo-cig` | The cig. |
 | `.eo-cig--round` | Pill shape. |
-| `.eo-cig--invert` | Soft background, coloured text and border. |
+| `.eo-cig--invert` | Soft background, colored text and border. |
 | `.eo-cig--sm`, `--lg` | Sizes. |
 
 | Component prop | Values |
 | --- | --- |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `variant` | `solid` · `invert` |
 | `size` | `sm` · `md` · `lg` |
 | `round` | boolean |

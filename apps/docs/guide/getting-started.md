@@ -8,15 +8,15 @@ runtime or a framework package when you want them.
 ::: code-group
 
 ```sh [npm]
-npm install @eomponents/core
+npm install @eoussama/eomponents
 ```
 
 ```sh [pnpm]
-pnpm add @eomponents/core
+pnpm add @eoussama/eomponents
 ```
 
 ```sh [yarn]
-yarn add @eomponents/core
+yarn add @eoussama/eomponents
 ```
 
 :::
@@ -28,25 +28,25 @@ Pick whichever fits your setup.
 ::: code-group
 
 ```js [Bundler]
-import '@eomponents/core/css';
+import "@eoussama/eomponents/css";
 ```
 
 ```scss [Sass]
 // Compiles the library with your configuration.
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $tokens: (radius: 6px),
 );
 ```
 
 ```html [CDN]
-<link rel="stylesheet" href="https://unpkg.com/@eomponents/core/dist/css/eomponents.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@eoussama/eomponents/dist/css/eomponents.min.css" />
 ```
 
 :::
 
 ## Write some markup
 
-Components are classes prefixed with `eo-`. Colours are classes too.
+Components are classes prefixed with `eo-`. Colors are classes too.
 
 ```html demo
 <button class="eo-btn eo-blue">Save</button>
@@ -56,7 +56,7 @@ Components are classes prefixed with `eo-`. Colours are classes too.
 
 That is all a static page needs.
 
-## Add behaviour (optional)
+## Add behavior (optional)
 
 Almost everything works without JavaScript. The runtime adds what CSS cannot:
 tabs, the filled part of range sliders, and opening dialogs from markup.
@@ -64,11 +64,15 @@ tabs, the filled part of range sliders, and opening dialogs from markup.
 ::: code-group
 
 ```js [Bundler]
-import '@eomponents/core/auto'; // wires up the page on load
+import "@eoussama/eomponents/auto";
+
+
+
+// wires up the page on load
 ```
 
 ```html [CDN]
-<script src="https://unpkg.com/@eomponents/core"></script>
+<script src="https://unpkg.com/@eoussama/eomponents"></script>
 ```
 
 :::
@@ -93,10 +97,10 @@ Each package wraps the same markup with components that feel native there.
 
 | Package | Framework | Guide |
 | --- | --- | --- |
-| `@eomponents/react` | React 18+ | [React](/frameworks/react) |
-| `@eomponents/vue` | Vue 3.5+ | [Vue](/frameworks/vue) |
-| `@eomponents/svelte` | Svelte 5 | [Svelte](/frameworks/svelte) |
-| `@eomponents/angular` | Angular 22+ | [Angular](/frameworks/angular) |
+| `@eoussama/eomponents-react` | React 18+ | [React](/frameworks/react) |
+| `@eoussama/eomponents-vue` | Vue 3.5+ | [Vue](/frameworks/vue) |
+| `@eoussama/eomponents-svelte` | Svelte 5 | [Svelte](/frameworks/svelte) |
+| `@eoussama/eomponents-angular` | Angular 22+ | [Angular](/frameworks/angular) |
 | `EOmponents.Blazor` | .NET 8+ | [.NET (Blazor)](/frameworks/blazor) |
 
 ## Layered or unlayered?
@@ -112,11 +116,11 @@ before `eo`, or load the unlayered build:
 ::: code-group
 
 ```js [Bundler]
-import '@eomponents/core/css/unlayered';
+import "@eoussama/eomponents/css/unlayered";
 ```
 
 ```scss [Sass]
-@use '@eomponents/core' with ($layer: false);
+@use '@eoussama/eomponents' with ($layer: false);
 ```
 
 :::
@@ -131,5 +135,5 @@ With Tailwind CSS 4, declare the order once so utilities still beat components:
 
 EOmponents targets browsers from 2024 onwards. It relies on cascade layers,
 `color-mix()`, `:has()`, registered custom properties and the native
-`<dialog>`. Relative colour syntax, `interpolate-size` and `::details-content`
+`<dialog>`. Relative color syntax, `interpolate-size` and `::details-content`
 are used as progressive enhancements with fallbacks.

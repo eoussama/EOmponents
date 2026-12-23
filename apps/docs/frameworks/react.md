@@ -1,21 +1,23 @@
 # React
 
 ```sh
-npm install @eomponents/react @eomponents/core
+npm install @eoussama/eomponents-react @eoussama/eomponents
 ```
 
 Load the stylesheet once, then import components.
 
 ```tsx
-import '@eomponents/core/css';
-import { Button, Field } from '@eomponents/react';
+import { Button, Field } from "@eoussama/eomponents-react";
+import "@eoussama/eomponents/css";
+
+
 
 export function SignIn() {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
 
   return (
     <form>
-      <Field label="Email" type="email" color="blue" value={email} onChange={(e) => setEmail(e.target.value)} />
+      <Field label="Email" type="email" color="blue" value={email} onChange={e => setEmail(e.target.value)} />
       <Button color="blue" type="submit">Sign in</Button>
     </form>
   );
@@ -32,7 +34,7 @@ the directive may print a notice that it was ignored; that is harmless.
   it renders (`onClick`, `disabled`, `aria-*`, `className`, `style`…) and
   forwards its `ref` to it.
 - **`color`** takes a palette name (`"blue"`, `"danger"`), which becomes a
-  class, or any CSS colour (`"#0d9488"`), which becomes `--eo-accent`.
+  class, or any CSS color (`"#0d9488"`), which becomes `--eo-accent`.
 - **Controlled or not.** Form components are plain inputs: use `value` /
   `onChange` or `defaultValue`, as you would without the library.
 - **`Button` defaults to `type="button"`**, so it never submits a form by
@@ -61,23 +63,33 @@ Components render one element each. For another element, use the class builder
 — it is what the components use internally.
 
 ```tsx
-import { classes } from '@eomponents/react';
-import Link from 'next/link';
+import { classes } from "@eoussama/eomponents-react";
+import Link from "next/link";
 
-<Link className={classes.btn({ color: 'blue', size: 'lg' })} href="/docs">
+
+
+<Link className={classes.btn({ color: "blue", size: "lg" })} href="/docs">
   Read the docs
-</Link>
+</Link>;
 ```
 
 ## Theme
 
 ```tsx
-import { useTheme } from '@eomponents/react';
+import { useTheme } from "@eoussama/eomponents-react";
+
+
 
 function ThemeToggle() {
   const { resolved, toggle } = useTheme();
 
-  return <Button onClick={toggle}>{resolved === 'dark' ? 'Light' : 'Dark'} mode</Button>;
+  return (
+    <Button onClick={toggle}>
+      {resolved === "dark" ? "Light" : "Dark"}
+      {" "}
+      mode
+    </Button>
+  );
 }
 ```
 
@@ -91,12 +103,14 @@ The runtime API is re-exported: `configure`, `setTheme`, `setToken`, `setColor`,
 `rememberTheme`, `setPrefix`, `classes`, `cx`.
 
 ```tsx
-import { configure } from '@eomponents/react';
+import { configure } from "@eoussama/eomponents-react";
 
-configure({ theme: 'auto', tokens: { radius: '8px' } });
+
+
+configure({ theme: "auto", tokens: { radius: "8px" } });
 ```
 
 ## TypeScript
 
-Props are exported for every component: `ButtonProps`, `FieldProps`,
-`DialogProps`… along with `EoColor`, `EoSize` and `EoTheme`.
+Props are exported for every component: `IButtonProps`, `IFieldProps`,
+`IDialogProps`… along with `TEoColor`, `TEoSize` and `TEoTheme`.

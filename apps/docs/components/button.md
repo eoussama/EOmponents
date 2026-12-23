@@ -17,14 +17,16 @@ pressed.
 ::: code-group
 
 ```tsx [React]
-import { Button } from '@eomponents/react';
+import { Button } from "@eoussama/eomponents-react";
 
-<Button color="blue" onClick={save}>Save</Button>
+
+
+<Button color="blue" onClick={save}>Save</Button>;
 ```
 
 ```vue [Vue]
 <script setup>
-import { EoButton } from '@eomponents/vue';
+import { EoButton } from '@eoussama/eomponents-vue';
 </script>
 
 <template>
@@ -34,7 +36,7 @@ import { EoButton } from '@eomponents/vue';
 
 ```svelte [Svelte]
 <script>
-  import { Button } from '@eomponents/svelte';
+  import { Button } from '@eoussama/eomponents-svelte';
 </script>
 
 <Button color="blue" onclick={save}>Save</Button>
@@ -61,8 +63,8 @@ import { EoButton } from '@eomponents/vue';
 
 | Modifier | Look |
 | --- | --- |
-| *(none)* | Coloured face, coloured edge. |
-| `--invert` | Neutral face, coloured label. |
+| *(none)* | Colored face, colored edge. |
+| `--invert` | Neutral face, colored label. |
 | `--ghost` | No face until hovered. |
 | `--flat` | Keeps the face, drops the edge. |
 
@@ -102,7 +104,7 @@ States are driven by the attributes that already carry the meaning:
 
 ## Piano
 
-`.eo-piano` fuses buttons into one bar of keys. Colour the piano to colour every
+`.eo-piano` fuses buttons into one bar of keys. Color the piano to color every
 key; a key can still pick its own.
 
 ```html demo
@@ -133,7 +135,7 @@ key; a key can still pick its own.
   <Button>Left</Button>
   <Button aria-pressed>Center</Button>
   <Button>Right</Button>
-</Piano>
+</Piano>;
 ```
 
 ```vue [Vue]
@@ -177,13 +179,13 @@ Modifiers: `--vertical`, `--block`. Give the group `role="group"` and a label.
 
 | Custom property | Default | |
 | --- | --- | --- |
-| `--eo-accent` | `--eo-neutral` | Face colour. |
+| `--eo-accent` | `--eo-neutral` | Face color. |
 | `--eo-btn-depth` | `--eo-key-depth` | Height of the edge. |
 | `--eo-radius` | `3px` | Corner radius. |
 
 | Component prop | Values |
 | --- | --- |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `variant` | `solid` · `invert` · `ghost` · `flat` |
 | `size` | `sm` · `md` · `lg` |
 | `block`, `icon`, `loading` | boolean |

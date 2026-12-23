@@ -43,7 +43,7 @@ Add steps in Sass (`$spacing: (7: 6rem)`) and the helpers follow: `.eo-mt-7`.
 
 ## Palette
 
-For each colour: `color-<name>` and `on-<name>`.
+For each color: `color-<name>` and `on-<name>`.
 
 | Token | Default |
 | --- | --- |
@@ -76,6 +76,7 @@ These change with [`data-eo-theme`](/guide/themes).
 | `text-muted` | `#5f6b75` | `#a3b0ba` |
 | `border` | `#d5d9dc` | `#364552` |
 | `neutral` | `#dcdcdc` | `#3a4a58` |
+| `key-light` | `transparent` | `rgb(255 255 255 / 0.16)` |
 | `on-neutral` | *derived* | *derived* |
 | `ink-l` | `0.45` | `0.86` |
 | `focus` | `#2f6fa8` | `#7db6e6` |
@@ -91,10 +92,11 @@ Set on the element (or an ancestor) to adjust a single instance.
 
 | Property | Component | |
 | --- | --- | --- |
-| `--eo-accent` | all | The accent colour. Not inherited. |
+| `--eo-accent` | all | The accent color. Not inherited. |
 | `--eo-on-accent` | all | Text on the accent; derived when unset. |
 | `--eo-btn-depth` | button | Height of the edge. |
 | `--eo-field-edge` | field | Width of the thick edge. |
+| `--eo-field-inset` | field | Space between the edge and the text. |
 | `--eo-switch-w`, `--eo-switch-h` | switch | Track size. |
 | `--eo-range-fill` | range | Filled part of the track, as a percentage. |
 | `--eo-gap` | row, stack, cluster | Space between children. |

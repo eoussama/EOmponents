@@ -1,11 +1,12 @@
 # JavaScript API
 
 ```js
-import { configure, setTheme, tabs, classes } from '@eomponents/core';
+import { classes, configure, setTheme, tabs } from "@eoussama/eomponents";
 ```
 
-The runtime is optional, has no dependencies and is safe to import on the
-server: functions that need a document do nothing without one. Every framework
+The runtime is optional, depends only on
+[`@eoussama/core`](https://www.npmjs.com/package/@eoussama/core) and is safe to
+import on the server: functions that need a document do nothing without one. Every framework
 package re-exports the common parts.
 
 With a script tag, the same API is on the `EOmponents` global.
@@ -18,12 +19,12 @@ Applies a configuration and returns a function that undoes it.
 
 ```ts
 const restore = configure({
-  prefix: 'eo',                        // only if you changed $prefix in Sass
-  theme: 'dark',
-  colors: { blue: '#2563eb' },
-  tokens: { radius: '8px' },
-  spacing: { 3: '1.25rem' },
-  target: document.documentElement,    // default
+  prefix: "eo", // only if you changed $prefix in Sass
+  theme: "dark",
+  colors: { blue: "#2563eb" },
+  tokens: { radius: "8px" },
+  spacing: { 3: "1.25rem" },
+  target: document.documentElement, // default
 });
 ```
 
@@ -49,12 +50,12 @@ const restore = configure({
 
 `setTheme()` also dispatches a bubbling `eo:themechange` event.
 
-## Behaviours
+## Behaviors
 
 ### `autoInit(root = document)`
 
 Wires up everything driven by markup. Call it again, with the inserted element,
-after adding markup later. Importing `@eomponents/core/auto` — or using the
+after adding markup later. Importing `@eoussama/eomponents/auto` — or using the
 script tag — calls it once when the page is ready.
 
 | Markup | Effect |
@@ -70,13 +71,13 @@ script tag — calls it once when the page is ready.
 
 ```ts
 const controller = tabs(element, {
-  selected: 0,                 // initial tab
-  activation: 'auto',          // or 'manual'
+  selected: 0, // initial tab
+  activation: "auto", // or 'manual'
   onChange: ({ index, tab, panel }) => {},
-  observe: true,               // pick up added / removed tabs
+  observe: true, // pick up added / removed tabs
 });
 
-controller.selected;           // current index
+controller.selected; // current index
 controller.select(2, { focus: true });
 controller.refresh();
 controller.destroy();
@@ -95,9 +96,12 @@ const controller = dialog(element, {
 });
 
 controller.open();
-controller.close('saved');
+controller.close("saved");
 controller.destroy();
 ```
+
+`syncDialog(element, open, returnValue?)` only opens the dialog as a modal or
+closes it, and does nothing when it already is in that state.
 
 ### Range
 
@@ -111,11 +115,11 @@ controller.destroy();
 The functions the framework packages are built on. Use them in any template.
 
 ```js
-classes.btn({ color: 'blue', size: 'lg', variant: 'invert' });
+classes.btn({ color: "blue", size: "lg", variant: "invert" });
 // "eo-btn eo-btn--invert eo-btn--lg eo-blue"
 
-classes.cig({ round: true });        // "eo-cig eo-cig--round"
-classes.fieldInput();                // "eo-field__input"
+classes.cig({ round: true }); // "eo-cig eo-cig--round"
+classes.fieldInput(); // "eo-field__input"
 ```
 
 There is one per component and part: `btn`, `piano`, `cig`, `field`,
@@ -130,16 +134,21 @@ There is one per component and part: `btn`, `piano`, `cig`, `field`,
 | Function | |
 | --- | --- |
 | `cx(...values)` | Joins class names; accepts strings, arrays and `{ name: condition }`. |
-| `accentClass(color)` | `'eo-blue'` for a palette name, `''` for a CSS colour. |
-| `accentStyle(color)` | `{ '--eo-accent': …, '--eo-on-accent': … }` for a CSS colour, `undefined` for a palette name. |
+| `accentClass(color)` | `'eo-blue'` for a palette name, `''` for a CSS color. |
+| `accentStyle(color)` | `{ '--eo-accent': …, '--eo-on-accent': … }` for a CSS color, `undefined` for a palette name. |
 | `accentCss(color)` | The same as a declaration string. |
 
 A `color` is treated as a palette name when it is a plain word (`blue`,
-`brand-2`) and as a CSS colour otherwise (`#0d9488`, `rgb(…)`, `var(--x)`). To
-use a CSS named colour that is not in your palette, write it another way —
+`brand-2`) and as a CSS color otherwise (`#0d9488`, `rgb(…)`, `var(--x)`). To
+use a CSS named color that is not in your palette, write it another way —
 `#663399` rather than `rebeccapurple` — or set `--eo-accent` yourself.
 
-## Colour utilities
+`accentStyle()` sets `--eo-on-accent` for hex, `rgb()`, `hsl()`, `hwb()`, `oklch()`
+and `color(srgb …)`. For other formats and for `var(--x)` it sets only `--eo-accent`,
+and the stylesheet derives the text color in browsers that support
+[relative colors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_colors/Relative_colors).
+
+## Color utilities
 
 | Function | |
 | --- | --- |

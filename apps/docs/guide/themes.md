@@ -35,11 +35,13 @@ The attribute works on any element, and themes nest.
 ## Switching at runtime
 
 ```js
-import { setTheme, toggleTheme, rememberTheme } from '@eomponents/core';
+import { rememberTheme, setTheme, toggleTheme } from "@eoussama/eomponents";
 
-setTheme('dark');      // or 'light', 'auto', a custom theme, null to reset
-toggleTheme();         // light ⇄ dark
-rememberTheme();       // restore from localStorage now, save on every change
+
+
+setTheme("dark"); // or 'light', 'auto', a custom theme, null to reset
+toggleTheme(); // light ⇄ dark
+rememberTheme(); // restore from localStorage now, save on every change
 ```
 
 Without writing JavaScript, a toggle is one attribute away (with the runtime
@@ -60,18 +62,18 @@ paints, or set `data-eo-theme` on the server.
 ## Following the system by default
 
 ```scss
-@use '@eomponents/core' with ($theme: 'auto');
+@use '@eoussama/eomponents' with ($theme: 'auto');
 ```
 
 Pages without the attribute then follow `prefers-color-scheme`.
 
 ## Your own theme
 
-Declare it in Sass. Tokens you leave out keep their value from the theme below
-in the cascade, so start from the closest built-in one.
+Declare it in Sass, and list only what you change. Tokens you leave out come from
+the built-in theme with the same `scheme`: `dark` when it says so, else `light`.
 
 ```scss
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $themes: (
     ocean: (
       scheme: dark,            // sets `color-scheme`
@@ -82,7 +84,7 @@ in the cascade, so start from the closest built-in one.
       text-muted: #8fc4d0,
       border: #135468,
       neutral: #135468,
-      ink-l: 0.86,             // coloured text must be light on this theme
+      ink-l: 0.86,             // colored text must be light on this theme
       focus: #5bc0de,
       link: #5bc0de,
     ),
@@ -106,9 +108,10 @@ Built-in themes can be adjusted the same way: `$themes: (dark: (surface: #000))`
 | `--eo-text` | Text. |
 | `--eo-text-muted` | Secondary text, hints. |
 | `--eo-border` | Borders and dividers. |
-| `--eo-neutral` | Face of uncoloured buttons and cigs. |
-| `--eo-ink-l` | OKLCH lightness (0 – 1) of coloured text on surfaces: field labels, alert titles, inverted buttons. Low for light themes, high for dark ones. |
+| `--eo-neutral` | Face of uncolored buttons and cigs. |
+| `--eo-key-light` | Highlight along the top of buttons and keys. |
+| `--eo-ink-l` | OKLCH lightness (0 – 1) of colored text on surfaces: field labels, alert titles, inverted buttons. Low for light themes, high for dark ones. |
 | `--eo-focus` | Focus ring. |
-| `--eo-shadow` | Shadow colour. |
+| `--eo-shadow` | Shadow color. |
 | `--eo-backdrop` | Dialog backdrop. |
 | `--eo-link`, `--eo-link-visited`, `--eo-link-hover` | Links. |

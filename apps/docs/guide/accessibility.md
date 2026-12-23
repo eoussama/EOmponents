@@ -17,24 +17,24 @@ The runtime implements the WAI-ARIA tabs pattern: roles, `aria-selected`,
 `aria-controls`, roving `tabindex`, arrow keys, <kbd>Home</kbd> and
 <kbd>End</kbd>, with disabled tabs skipped.
 
-## Colour contrast
+## Color contrast
 
-- Text on every colour of the default palette passes WCAG AA (4.5:1). This is
+- Text on every color of the default palette passes WCAG AA (4.5:1). This is
   checked by the test suite.
-- Every component was audited with axe against every palette colour, in both
+- Every component was audited with axe against every palette color, in both
   built-in themes, with no contrast failures.
 - Text on arbitrary accents uses the same formula at runtime.
-- Coloured text on surfaces — field labels, alert titles, inverted buttons,
+- Colored text on surfaces — field labels, alert titles, inverted buttons,
   selected tabs — keeps the accent's hue but takes its lightness from the theme
-  (`--eo-ink-l`), so it stays readable for every colour, in light and dark.
-- Links are underlined: inside a paragraph, colour alone does not mark a link.
-- Unchecked controls use the muted text colour for their border, not the
-  accent, so they stay visible whatever colour you pick.
+  (`--eo-ink-l`), so it stays readable for every color, in light and dark.
+- Links are underlined: inside a paragraph, color alone does not mark a link.
+- Unchecked controls use the muted text color for their border, not the
+  accent, so they stay visible whatever color you pick.
 
 ## Focus
 
 Every interactive component shows a visible ring on keyboard focus
-(`:focus-visible`), 2px wide and offset from the element. Its colour is
+(`:focus-visible`), 2px wide and offset from the element. Its color is
 `--eo-focus`; its size `--eo-focus-width` and `--eo-focus-offset`.
 
 ## Motion
@@ -43,10 +43,10 @@ Transitions and animations collapse under `prefers-reduced-motion: reduce`.
 Loading indicators slow down instead of stopping, so they still read as
 activity.
 
-## Forced colours
+## Forced colors
 
-In Windows high-contrast mode, buttons gain a border and check marks switch to
-system colours, since backgrounds are discarded there.
+In Windows high-contrast mode, buttons gain a border, and check marks and the
+selected tab switch to system colors, since backgrounds are discarded there.
 
 ## Your part
 

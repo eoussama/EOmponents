@@ -4,9 +4,10 @@ layout: home
 hero:
   name: EOmponents
   text: Vivid lightweight stylesheet.
-  tagline: Flat colours, chunky keys, and nothing you have to fight. Extensible through SCSS, configurable at runtime, at home in every framework.
+  tagline: Flat colors, chunky keys, and nothing you have to fight. Extensible through SCSS, configurable at runtime, at home in every framework.
   image:
-    src: /logo.svg
+    light: /logo.svg
+    dark: /logo-dark.svg
     alt: EOmponents
   actions:
     - theme: brand
@@ -17,7 +18,7 @@ hero:
       link: /components/button
     - theme: alt
       text: GitHub
-      link: https://github.com/eoussama/EOmponents
+      link: https://github.com/eoussama/eomponents
 
 features:
   - icon: 🎨
@@ -27,7 +28,7 @@ features:
     linkText: Extending with SCSS
   - icon: 🎛️
     title: Configurable at runtime
-    details: Every value is a CSS custom property. Change a colour, the radius or the whole theme from CSS or with <code>configure()</code> — hover, edge and text colours follow.
+    details: Every value is a CSS custom property. Change a color, the radius or the whole theme from CSS or with <code>configure()</code> — hover, edge and text colors follow.
     link: /guide/runtime
     linkText: Runtime configuration
   - icon: 🧩
@@ -37,12 +38,12 @@ features:
     linkText: Framework packages
   - icon: ♿
     title: Native first
-    details: Real <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, checkboxes and selects. Keyboard and screen-reader behaviour comes from the platform; only tabs need JavaScript.
+    details: Real <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, checkboxes and selects. Keyboard and screen-reader behavior comes from the platform; only tabs need JavaScript.
     link: /guide/accessibility
     linkText: Accessibility
   - icon: 🌗
     title: Light, dark and your own
-    details: Themes are sets of tokens selected by one attribute, on the page or on any subtree. Text on every palette colour passes WCAG AA.
+    details: Themes are sets of tokens selected by one attribute, on the page or on any subtree. Text on every palette color passes WCAG AA.
     link: /guide/themes
     linkText: Themes
   - icon: 🪶
@@ -69,15 +70,15 @@ features:
 ::: code-group
 
 ```sh [npm]
-npm install @eomponents/core
+npm install @eoussama/eomponents
 ```
 
 ```sh [pnpm]
-pnpm add @eomponents/core
+pnpm add @eoussama/eomponents
 ```
 
 ```html [CDN]
-<link rel="stylesheet" href="https://unpkg.com/@eomponents/core/dist/css/eomponents.min.css" />
+<link rel="stylesheet" href="https://unpkg.com/@eoussama/eomponents/dist/css/eomponents.min.css" />
 ```
 
 :::

@@ -1,7 +1,7 @@
 # Sass API
 
 ```scss
-@use '@eomponents/core/scss/api' as eo;
+@use '@eoussama/eomponents/scss/api' as eo;
 ```
 
 Loading the API emits no CSS. The examples assume the default prefix.
@@ -13,8 +13,8 @@ Loading the API emits no CSS. The examples assume the default prefix.
 | Function | Returns | |
 | --- | --- | --- |
 | `eo.token($name, $fallback: null)` | `var(--eo-<name>)` | Any [token](/reference/tokens). |
-| `eo.palette($name)` | `var(--eo-color-<name>)` | Errors on unknown colours. |
-| `eo.on($name)` | `var(--eo-on-<name>)` | Text for that colour. |
+| `eo.palette($name)` | `var(--eo-color-<name>)` | Errors on unknown colors. |
+| `eo.on($name)` | `var(--eo-on-<name>)` | Text for that color. |
 | `eo.space($step)` | `var(--eo-space-<step>)` | Errors on unknown steps. |
 | `eo.prop($name)` | `--eo-<name>` | A property name, for declarations. |
 | `eo.sel($name)` | `.eo-<name>` | A class selector. |
@@ -29,7 +29,7 @@ Loading the API emits no CSS. The examples assume the default prefix.
 }
 ```
 
-### Mixing colours at runtime
+### Mixing colors at runtime
 
 These wrap `color-mix()`, so they work on custom properties.
 
@@ -46,14 +46,14 @@ border-color: eo.mix(eo.token(a), eo.token(surface), 50%);
 
 ### Contrast at build time
 
-For literal colours known to Sass.
+For literal colors known to Sass.
 
 | Function | |
 | --- | --- |
 | `eo.on-color($color)` | The ink to place on `$color`. |
 | `eo.contrast($a, $b)` | WCAG contrast ratio. |
 | `eo.luminance($color)` | WCAG relative luminance. |
-| `eo.on-color-runtime($color)` | The same ink as a CSS expression (relative colour syntax) — use inside `on-color-supports`. |
+| `eo.on-color-runtime($color)` | The same ink as a CSS expression (relative color syntax) — use inside `on-color-supports`. |
 
 ## Mixins
 
@@ -70,8 +70,8 @@ For literal colours known to Sass.
 
 | Mixin | |
 | --- | --- |
-| `eo.accent($fallback, $on-fallback)` | Resolves the element's accent into `--eo-a` and `--eo-on-a`. `$fallback` (default: the neutral colour) is used when no accent is set. |
-| `eo.set-accent($color)` | Sets the accent from a palette name, alias or colour. |
+| `eo.accent($fallback, $on-fallback)` | Resolves the element's accent into `--eo-a` and `--eo-on-a`. `$fallback` (default: the neutral color) is used when no accent is set. Pass `false` as `$on-fallback` when nothing is painted on the accent. |
+| `eo.set-accent($color)` | Sets the accent from a palette name, alias or color. |
 | `eo.on-color-supports { … }` | Content for browsers that can derive contrast live. |
 
 ```scss
@@ -92,7 +92,10 @@ For literal colours known to Sass.
 | Mixin | |
 | --- | --- |
 | `eo.key($color, $depth)` | The solid edge under an element. |
-| `eo.ink($property, $color)` | Sets `$property` to a readable coloured ink derived from `$color` — for coloured text on a surface. |
+| `eo.key-pressed($color, $depth)` | The same key, pressed down onto its edge. |
+| `eo.key-motion` | Transitions for a key, minimal under `prefers-reduced-motion`. |
+| `eo.spinner($color)` | A spinning ring that fills the element. |
+| `eo.ink($property, $color)` | Sets `$property` to a readable colored ink derived from `$color` — for colored text on a surface. |
 | `eo.depth($level)` | Soft shadow, `0` – `5`. |
 | `eo.focus-ring($color)` | The focus outline, unconditionally. |
 | `eo.focusable($color)` | The focus outline on `:focus-visible`. |
@@ -109,7 +112,7 @@ for loops.
 | Variable | |
 | --- | --- |
 | `eo.$prefix`, `eo.$layer`, `eo.$theme` | As configured. |
-| `eo.$palette` | Map of colour names to colours. |
+| `eo.$palette` | Map of color names to colors. |
 | `eo.$aliases` | Map of alias to palette name. |
 | `eo.$all-tokens`, `eo.$all-spacing`, `eo.$all-breakpoints`, `eo.$all-themes` | Maps. |
 | `eo.$modules` | Every module name. |
@@ -117,9 +120,9 @@ for loops.
 
 ```scss
 @use 'sass:map';
-@use '@eomponents/core/scss/api' as eo;
+@use '@eoussama/eomponents/scss/api' as eo;
 
-// A ring utility for every palette colour.
+// A ring utility for every palette color.
 @each $name in map.keys(eo.$palette) {
   .ring-#{$name} {
     box-shadow: 0 0 0 3px eo.palette($name);

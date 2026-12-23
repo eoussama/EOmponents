@@ -11,9 +11,9 @@ implements the WAI-ARIA tabs pattern over plain markup.
     <button class="eo-tabs__tab" role="tab">Svelte</button>
     <button class="eo-tabs__tab" role="tab" disabled>Soon</button>
   </div>
-  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eomponents/react</code></div>
-  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eomponents/vue</code></div>
-  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eomponents/svelte</code></div>
+  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eoussama/eomponents-react</code></div>
+  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eoussama/eomponents-vue</code></div>
+  <div class="eo-tabs__panel" role="tabpanel"><code class="eo-code">npm i @eoussama/eomponents-svelte</code></div>
   <div class="eo-tabs__panel" role="tabpanel">Nothing here yet.</div>
 </div>
 ```
@@ -21,16 +21,18 @@ implements the WAI-ARIA tabs pattern over plain markup.
 ::: code-group
 
 ```tsx [React]
-import { Tab, TabList, TabPanel, Tabs } from '@eomponents/react';
+import { Tab, TabList, TabPanel, Tabs } from "@eoussama/eomponents-react";
+
+
 
 <Tabs color="blue" value={index} onChange={setIndex}>
   <TabList aria-label="Install">
     <Tab>React</Tab>
     <Tab>Vue</Tab>
   </TabList>
-  <TabPanel>npm i @eomponents/react</TabPanel>
-  <TabPanel>npm i @eomponents/vue</TabPanel>
-</Tabs>
+  <TabPanel>npm i @eoussama/eomponents-react</TabPanel>
+  <TabPanel>npm i @eoussama/eomponents-vue</TabPanel>
+</Tabs>;
 ```
 
 ```vue [Vue]
@@ -39,8 +41,8 @@ import { Tab, TabList, TabPanel, Tabs } from '@eomponents/react';
     <EoTab>React</EoTab>
     <EoTab>Vue</EoTab>
   </EoTabList>
-  <EoTabPanel>npm i @eomponents/react</EoTabPanel>
-  <EoTabPanel>npm i @eomponents/vue</EoTabPanel>
+  <EoTabPanel>npm i @eoussama/eomponents-react</EoTabPanel>
+  <EoTabPanel>npm i @eoussama/eomponents-vue</EoTabPanel>
 </EoTabs>
 ```
 
@@ -50,8 +52,8 @@ import { Tab, TabList, TabPanel, Tabs } from '@eomponents/react';
     <Tab>React</Tab>
     <Tab>Vue</Tab>
   </TabList>
-  <TabPanel>npm i @eomponents/react</TabPanel>
-  <TabPanel>npm i @eomponents/vue</TabPanel>
+  <TabPanel>npm i @eoussama/eomponents-react</TabPanel>
+  <TabPanel>npm i @eoussama/eomponents-vue</TabPanel>
 </Tabs>
 ```
 
@@ -61,8 +63,8 @@ import { Tab, TabList, TabPanel, Tabs } from '@eomponents/react';
     <button eoTab>React</button>
     <button eoTab>Vue</button>
   </div>
-  <div eoTabPanel>npm i @eomponents/react</div>
-  <div eoTabPanel>npm i @eomponents/vue</div>
+  <div eoTabPanel>npm i @eoussama/eomponents-react</div>
+  <div eoTabPanel>npm i @eoussama/eomponents-vue</div>
 </div>
 ```
 
@@ -75,11 +77,13 @@ Tabs and panels are matched **by order**: the second tab shows the second panel.
 Add `data-eo-tabs` (and load the runtime), or call `tabs(element)` yourself:
 
 ```js
-import { tabs } from '@eomponents/core';
+import { tabs } from "@eoussama/eomponents";
 
-const controller = tabs(document.querySelector('.eo-tabs'), {
+
+
+const controller = tabs(document.querySelector(".eo-tabs"), {
   selected: 1,
-  activation: 'manual',
+  activation: "manual",
   onChange: ({ index }) => console.log(index),
 });
 

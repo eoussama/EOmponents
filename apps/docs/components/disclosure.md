@@ -14,11 +14,13 @@ Collapsible content on native `<details>`. No JavaScript.
 ::: code-group
 
 ```tsx [React]
-import { Disclosure } from '@eomponents/react';
+import { Disclosure } from "@eoussama/eomponents-react";
+
+
 
 <Disclosure summary="Is it configurable at runtime?" color="blue">
   Yes. Every value is a CSS custom property.
-</Disclosure>
+</Disclosure>;
 ```
 
 ```vue [Vue]
@@ -70,7 +72,7 @@ elsewhere it simply snaps.
 
 | Class | |
 | --- | --- |
-| `.eo-disclosure` | On `<details>`. The accent colours the edge. |
+| `.eo-disclosure` | On `<details>`. The accent colors the edge. |
 | `.eo-disclosure__body` | Wrapper for the content after `<summary>`. |
 | `.eo-accordion` | Stacks disclosures. |
 
@@ -78,5 +80,5 @@ elsewhere it simply snaps.
 | --- | --- |
 | `summary` | The always-visible heading. |
 | `open` | Two-way bindable. |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `name` | Passed through; same name = mutually exclusive. |

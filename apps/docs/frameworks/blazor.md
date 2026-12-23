@@ -91,4 +91,4 @@ through JS interop.
 ## Other .NET stacks
 
 MVC, Razor Pages and anything else that outputs HTML only need the CSS file
-from `@eomponents/core/dist/css` — copy it into `wwwroot` or use a CDN.
+from `@eoussama/eomponents/dist/css` — copy it into `wwwroot` or use a CDN.

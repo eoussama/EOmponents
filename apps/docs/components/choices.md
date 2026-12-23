@@ -17,11 +17,13 @@ untouched, and no JavaScript is involved.
 ::: code-group
 
 ```tsx [React]
-import { Checkbox } from '@eomponents/react';
+import { Checkbox } from "@eoussama/eomponents-react";
 
-<Checkbox color="blue" checked={remember} onChange={(e) => setRemember(e.target.checked)}>
+
+
+<Checkbox color="blue" checked={remember} onChange={e => setRemember(e.target.checked)}>
   Remember me
-</Checkbox>
+</Checkbox>;
 ```
 
 ```vue [Vue]
@@ -58,8 +60,10 @@ handles the disabled look. The "mixed" state is the input's own
 ::: code-group
 
 ```tsx [React]
-<Radio name="plan" value="free" checked={plan === 'free'} onChange={() => setPlan('free')}>Free</Radio>
-<Radio name="plan" value="pro" checked={plan === 'pro'} onChange={() => setPlan('pro')}>Pro</Radio>
+<>
+  <Radio name="plan" value="free" checked={plan === "free"} onChange={() => setPlan("free")}>Free</Radio>
+  <Radio name="plan" value="pro" checked={plan === "pro"} onChange={() => setPlan("pro")}>Pro</Radio>
+</>;
 ```
 
 ```vue [Vue]
@@ -97,7 +101,7 @@ on/off setting rather than a choice to submit.
 ::: code-group
 
 ```tsx [React]
-<Switch color="green" checked={wifi} onChange={(e) => setWifi(e.target.checked)}>Wi-Fi</Switch>
+<Switch color="green" checked={wifi} onChange={e => setWifi(e.target.checked)}>Wi-Fi</Switch>;
 ```
 
 ```vue [Vue]

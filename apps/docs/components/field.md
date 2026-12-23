@@ -15,7 +15,9 @@ A text control with a floating label — in pure CSS.
 ::: code-group
 
 ```tsx [React]
-import { Field } from '@eomponents/react';
+import { Field } from "@eoussama/eomponents-react";
+
+
 
 <Field
   label="Email"
@@ -23,8 +25,8 @@ import { Field } from '@eomponents/react';
   hint="We never share it."
   color="blue"
   value={email}
-  onChange={(event) => setEmail(event.target.value)}
-/>
+  onChange={event => setEmail(event.target.value)}
+/>;
 ```
 
 ```vue [Vue]
@@ -115,12 +117,14 @@ that assistive technology needs and the style follows. In the components, pass
 ::: code-group
 
 ```tsx [React]
-<Field label="Country" as="select" defaultValue="ma">
-  <option value="ma">Morocco</option>
-  <option value="jp">Japan</option>
-</Field>
+<>
+  <Field label="Country" as="select" defaultValue="ma">
+    <option value="ma">Morocco</option>
+    <option value="jp">Japan</option>
+  </Field>
 
-<Field label="Message" as="textarea" rows={4} />
+  <Field label="Message" as="textarea" rows={4} />
+</>;
 ```
 
 ```vue [Vue]
@@ -170,6 +174,6 @@ that assistive technology needs and the style follows. In the components, pass
 | --- | --- |
 | `label` | Required. The control's accessible name. |
 | `hint`, `error` | Text under the control. |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `block` | boolean |
 | `as` | `input` · `textarea` · `select` *(Angular: project the element you want)* |

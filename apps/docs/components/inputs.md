@@ -13,9 +13,11 @@
 ::: code-group
 
 ```tsx [React]
-import { Range } from '@eomponents/react';
+import { Range } from "@eoussama/eomponents-react";
 
-<Range color="blue" min={0} max={100} value={volume} onChange={(e) => setVolume(+e.target.value)} aria-label="Volume" />
+
+
+<Range color="blue" min={0} max={100} value={volume} onChange={e => setVolume(+e.target.value)} aria-label="Volume" />;
 ```
 
 ```vue [Vue]
@@ -45,7 +47,7 @@ system's, which is what you want on a phone.
 ```html demo
 <div class="eo-cluster">
   <select class="eo-select" aria-label="Fruit"><option>Banana</option><option>Fig</option><option>Mango</option></select>
-  <select class="eo-select eo-blue" aria-label="Colour"><option>Blue</option><option>Aqua</option></select>
+  <select class="eo-select eo-blue" aria-label="Color"><option>Blue</option><option>Aqua</option></select>
   <select class="eo-select eo-select--sm" aria-label="Small"><option>Small</option></select>
   <select class="eo-select" aria-label="Disabled" disabled><option>Disabled</option></select>
 </div>
@@ -54,10 +56,10 @@ system's, which is what you want on a phone.
 ::: code-group
 
 ```tsx [React]
-<Select value={fruit} onChange={(e) => setFruit(e.target.value)} aria-label="Fruit">
+<Select value={fruit} onChange={e => setFruit(e.target.value)} aria-label="Fruit">
   <option value="banana">Banana</option>
   <option value="fig">Fig</option>
-</Select>
+</Select>;
 ```
 
 ```vue [Vue]
@@ -98,7 +100,7 @@ Modifiers: `--sm`, `--lg`, `--block`. For a select with a floating label, use a
 ::: code-group
 
 ```tsx [React]
-<FileInput color="violet" multiple onChange={(e) => setFiles(e.target.files)} aria-label="Photos" />
+<FileInput color="violet" multiple onChange={e => setFiles(e.target.files)} aria-label="Photos" />;
 ```
 
 ```vue [Vue]

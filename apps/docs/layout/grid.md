@@ -2,7 +2,7 @@
 
 ## Container
 
-`.eo-container` centres content and pads the sides, up to `--eo-container`
+`.eo-container` centers content and pads the sides, up to `--eo-container`
 (1200px). `--narrow` is for reading widths, `--fluid` removes the cap.
 
 ## Grid
@@ -77,7 +77,7 @@ Two small layouts cover most spacing needs.
 | Class | |
 | --- | --- |
 | `.eo-stack` | Children in a column, evenly spaced. |
-| `.eo-cluster` | Children in a row that wraps, vertically centred. `--center`, `--end`, `--between` justify. |
+| `.eo-cluster` | Children in a row that wraps, vertically centered. `--center`, `--end`, `--between` justify. |
 | `.eo-center` | Centres a single child both ways. |
 
 ## Gaps

@@ -1,8 +1,8 @@
-# Colours & accents
+# Colors & accents
 
 ## The palette
 
-Twelve colours, each available as a custom property, a readable text colour and
+Twelve colors, each available as a custom property, a readable text color and
 an accent class.
 
 <div class="eo-docs-swatches vp-raw">
@@ -20,18 +20,18 @@ an accent class.
   <div class="eo-docs-swatch eo-bg-brown">brown<code>#904d24</code></div>
 </div>
 
-For a colour named `blue` you get:
+For a color named `blue` you get:
 
 | | |
 | --- | --- |
-| `--eo-color-blue` | The colour. |
+| `--eo-color-blue` | The color. |
 | `--eo-on-blue` | Text that is readable on it (WCAG AA for the whole default palette). |
 | `.eo-blue` | Accent class understood by every component. |
 | `.eo-txt-blue`, `.eo-bg-blue` | [Helpers](/layout/helpers) for one-off text and backgrounds. |
 
 ## Semantic aliases
 
-Aliases point at palette colours, so intent survives a rebrand.
+Aliases point at palette colors, so intent survives a rebrand.
 
 <div class="eo-docs-swatches vp-raw">
   <div class="eo-docs-swatch eo-bg-primary">primary<code>→ blue</code></div>
@@ -42,7 +42,7 @@ Aliases point at palette colours, so intent survives a rebrand.
 </div>
 
 ```scss
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $semantic: (primary: violet),
 );
 ```
@@ -63,10 +63,10 @@ from it. An accent class sets it:
 </div>
 ```
 
-### Any colour
+### Any color
 
 The accent is the custom property `--eo-accent`, so it is not limited to the
-palette. Text and edge colours are worked out in the browser.
+palette. Text and edge colors are worked out in the browser.
 
 ```html demo
 <div class="eo-cluster">
@@ -82,8 +82,8 @@ a class, anything else becomes `--eo-accent`.
 
 ### Accents do not leak
 
-The accent is registered as a non-inherited property. Colouring a card does not
-recolour the buttons inside it:
+The accent is registered as a non-inherited property. Coloring a card does not
+recolor the buttons inside it:
 
 ```html demo
 <article class="eo-card eo-orange" style="max-width: 22rem">
@@ -100,12 +100,12 @@ passes its accent down to its keys.
 
 ## Readable text, automatically
 
-`--eo-on-<colour>` is a deep, slightly tinted ink on light colours and an
-almost-white one on dark colours. The switch happens at an OKLCH lightness of
+`--eo-on-<color>` is a deep, slightly tinted ink on light colors and an
+almost-white one on dark colors. The switch happens at an OKLCH lightness of
 0.58 (`$contrast-threshold` in Sass).
 
 - At **build time**, Sass computes it for the palette — this is the fallback.
-- At **runtime**, browsers with relative colour syntax recompute it live, so
+- At **runtime**, browsers with relative color syntax recompute it live, so
   changing `--eo-color-blue` in plain CSS keeps contrast right.
 - From **JavaScript**, `setColor()` and `configure()` apply the same formula.
 
@@ -114,7 +114,7 @@ almost-white one on dark colours. The switch happens at an OKLCH lightness of
 ::: code-group
 
 ```scss [Sass (build time)]
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $colors: (
     blue: #2563eb,      // change
     brand: #6b21a8,     // add → .eo-brand, --eo-color-brand
@@ -124,9 +124,11 @@ almost-white one on dark colours. The switch happens at an OKLCH lightness of
 ```
 
 ```js [JavaScript (runtime)]
-import { configure } from '@eomponents/core';
+import { configure } from "@eoussama/eomponents";
 
-configure({ colors: { blue: '#2563eb' } });
+
+
+configure({ colors: { blue: "#2563eb" } });
 ```
 
 ```css [CSS (runtime)]

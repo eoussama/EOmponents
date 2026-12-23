@@ -18,7 +18,9 @@ A surface that groups related content.
 ::: code-group
 
 ```tsx [React]
-import { Button, Card, CardBody, CardFooter, CardHeader } from '@eomponents/react';
+import { Button, Card, CardBody, CardFooter, CardHeader } from "@eoussama/eomponents-react";
+
+
 
 <Card color="blue">
   <CardHeader>Card title</CardHeader>
@@ -27,7 +29,7 @@ import { Button, Card, CardBody, CardFooter, CardHeader } from '@eomponents/reac
     <Button variant="ghost">Cancel</Button>
     <Button color="blue">Continue</Button>
   </CardFooter>
-</Card>
+</Card>;
 ```
 
 ```vue [Vue]

@@ -8,16 +8,16 @@
       <tr><th>Package</th><th>Framework</th><th>Binding</th></tr>
     </thead>
     <tbody>
-      <tr><td>@eomponents/react</td><td>React 18+</td><td>props &amp; callbacks</td></tr>
-      <tr><td>@eomponents/vue</td><td>Vue 3.5+</td><td><code class="eo-code">v-model</code></td></tr>
-      <tr><td>@eomponents/svelte</td><td>Svelte 5</td><td><code class="eo-code">bind:</code></td></tr>
-      <tr><td>@eomponents/angular</td><td>Angular 22+</td><td>signals &amp; forms</td></tr>
+      <tr><td>@eoussama/eomponents-react</td><td>React 18+</td><td>props &amp; callbacks</td></tr>
+      <tr><td>@eoussama/eomponents-vue</td><td>Vue 3.5+</td><td><code class="eo-code">v-model</code></td></tr>
+      <tr><td>@eoussama/eomponents-svelte</td><td>Svelte 5</td><td><code class="eo-code">bind:</code></td></tr>
+      <tr><td>@eoussama/eomponents-angular</td><td>Angular 22+</td><td>signals &amp; forms</td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-The accent colours the header; without one it is a quiet grey.
+The accent colors the header; without one it is a quiet gray.
 
 ## Modifiers
 

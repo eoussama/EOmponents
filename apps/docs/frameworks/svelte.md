@@ -1,13 +1,13 @@
 # Svelte
 
 ```sh
-npm install @eomponents/svelte @eomponents/core
+npm install @eoussama/eomponents-svelte @eoussama/eomponents
 ```
 
 ```svelte
 <script lang="ts">
-  import '@eomponents/core/css';
-  import { Button, Field } from '@eomponents/svelte';
+  import '@eoussama/eomponents/css';
+  import { Button, Field } from '@eoussama/eomponents-svelte';
 
   let email = $state('');
 </script>
@@ -26,7 +26,7 @@ snippets.
 - **`bind:` where it makes sense** — see the table below.
 - **Attributes pass through** to the element that matters, including event
   handlers (`onclick`, `oninput`…) and `class`.
-- **`color`** takes a palette name (a class) or any CSS colour (`--eo-accent`).
+- **`color`** takes a palette name (a class) or any CSS color (`--eo-accent`).
 - **`Button` defaults to `type="button"`.**
 - **Named content is a snippet**: `footer` on cards and dialogs, `actions` on a
   landleg.
@@ -56,7 +56,7 @@ snippets.
 
 ```svelte
 <script>
-  import { classes } from '@eomponents/svelte';
+  import { classes } from '@eoussama/eomponents-svelte';
 </script>
 
 <a class={classes.btn({ color: 'blue', size: 'lg' })} href="/docs">Read the docs</a>
@@ -66,7 +66,7 @@ snippets.
 
 ```svelte
 <script>
-  import { Button, useTheme } from '@eomponents/svelte';
+  import { Button, useTheme } from '@eoussama/eomponents-svelte';
 
   const theme = useTheme();
 </script>
@@ -81,9 +81,11 @@ and templates and effects update when the theme changes.
 ## Runtime configuration
 
 ```ts
-import { configure } from '@eomponents/svelte';
+import { configure } from "@eoussama/eomponents-svelte";
 
-configure({ theme: 'auto', tokens: { radius: '8px' } });
+
+
+configure({ theme: "auto", tokens: { radius: "8px" } });
 ```
 
 Also re-exported: `setTheme`, `setToken`, `setColor`, `rememberTheme`,

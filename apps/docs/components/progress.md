@@ -16,9 +16,11 @@ along things are.
 ::: code-group
 
 ```tsx [React]
-import { Progress } from '@eomponents/react';
+import { Progress } from "@eoussama/eomponents-react";
 
-<Progress color="green" value={64} max={100} aria-label="Upload" />
+
+
+<Progress color="green" value={64} max={100} aria-label="Upload" />;
 ```
 
 ```vue [Vue]
@@ -37,7 +39,7 @@ import { Progress } from '@eomponents/react';
 
 ## Spinner
 
-Sizes with `font-size`; takes the accent or, without one, the colour of the text
+Sizes with `font-size`; takes the accent or, without one, the color of the text
 around it.
 
 ```html demo
@@ -45,7 +47,7 @@ around it.
   <span class="eo-spinner eo-spinner--sm" role="status" aria-label="Loading"></span>
   <span class="eo-spinner" role="status" aria-label="Loading"></span>
   <span class="eo-spinner eo-spinner--lg eo-blue" role="status" aria-label="Loading"></span>
-  <span class="eo-txt-red"><span class="eo-spinner" role="status" aria-label="Loading"></span> Inherits the text colour</span>
+  <span class="eo-txt-red"><span class="eo-spinner" role="status" aria-label="Loading"></span> Inherits the text color</span>
   <button class="eo-btn eo-blue" aria-busy="true">Saving</button>
 </div>
 ```
@@ -53,9 +55,11 @@ around it.
 ::: code-group
 
 ```tsx [React]
-import { Spinner } from '@eomponents/react';
+import { Spinner } from "@eoussama/eomponents-react";
 
-<Spinner color="blue" size="lg" label="Loading results" />
+
+
+<Spinner color="blue" size="lg" label="Loading results" />;
 ```
 
 ```vue [Vue]

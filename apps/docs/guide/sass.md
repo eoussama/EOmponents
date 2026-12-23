@@ -9,7 +9,7 @@ Requires Dart Sass 1.79 or newer (2.x included).
 ## Configure
 
 ```scss
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $prefix: 'ui',
   $colors: (brand: #6b21a8, brown: null),
   $semantic: (primary: brand),
@@ -26,7 +26,7 @@ removes a key.
 | `$prefix` | `'eo'` | Prefix of classes (`.eo-btn`), custom properties (`--eo-radius`) and data attributes (`data-eo-theme`). |
 | `$layer` | `'eo'` | Name of the cascade layer. `false` emits unlayered CSS. |
 | `$theme` | `'light'` | Theme used when no `data-eo-theme` is present: `light`, `dark`, `auto` or one of yours. |
-| `$colors` | `()` | Palette changes. Each colour gets a property, a text colour, an accent class and helpers. |
+| `$colors` | `()` | Palette changes. Each color gets a property, a text color, an accent class and helpers. |
 | `$semantic` | `()` | Aliases: `(primary: blue)`. |
 | `$tokens` | `()` | Design tokens — see [Design tokens](/reference/tokens). |
 | `$themes` | `()` | New themes, or changes to `light` / `dark` — see [Themes](/guide/themes#your-own-theme). |
@@ -34,7 +34,7 @@ removes a key.
 | `$breakpoints` | `()` | `sm`, `md`, `lg`, `xl` — used by the grid and by `up()` / `down()`. |
 | `$include` | `null` | Emit only these modules. `null` means all. |
 | `$exclude` | `()` | Leave these modules out. |
-| `$contrast-threshold` | `0.58` | OKLCH lightness below which text on a colour turns light. |
+| `$contrast-threshold` | `0.58` | OKLCH lightness below which text on a color turns light. |
 
 ::: warning Changed the prefix?
 Tell the runtime once, before rendering: `setPrefix('ui')` (or
@@ -47,7 +47,7 @@ Every part of the library is a module that can be left out.
 
 ```scss
 // Just the tokens, buttons and fields.
-@use '@eomponents/core' with (
+@use '@eoussama/eomponents' with (
   $include: (root, btn, field),
 );
 ```
@@ -63,11 +63,11 @@ Every part of the library is a module that can be left out.
 
 ## Use the API in your own styles
 
-Load `@eomponents/core/scss/api` wherever you write component styles. It emits
+Load `@eoussama/eomponents/scss/api` wherever you write component styles. It emits
 no CSS, so it is safe to load in every file.
 
 ```scss
-@use '@eomponents/core/scss/api' as eo;
+@use '@eoussama/eomponents/scss/api' as eo;
 
 .price-tag {
   padding: eo.space(1) eo.space(2);
@@ -90,7 +90,7 @@ one partial and load that everywhere instead:
 
 ```scss
 // styles/_eo.scss — the single source of configuration
-@forward '@eomponents/core/scss/api' with (
+@forward '@eoussama/eomponents/scss/api' with (
   $prefix: 'ui',
   $tokens: (radius: 8px),
 );
@@ -99,7 +99,7 @@ one partial and load that everywhere instead:
 ```scss
 // styles/main.scss — emits the library, configured
 @use 'eo';
-@use '@eomponents/core';
+@use '@eoussama/eomponents';
 ```
 
 ```scss
@@ -115,10 +115,10 @@ one partial and load that everywhere instead:
 ## Write a component the EOmponents way
 
 `component()` puts your rule in the library's component layer with the right
-prefix; `accent()` gives it colour support for free.
+prefix; `accent()` gives it color support for free.
 
 ```scss
-@use '@eomponents/core/scss/api' as eo;
+@use '@eoussama/eomponents/scss/api' as eo;
 
 @include eo.component(chip) {
   // --eo-a is the accent (or the neutral face), --eo-on-a the text for it.
@@ -149,5 +149,5 @@ The full list of functions and mixins is in the [Sass API reference](/reference/
 ## Importing single files
 
 Each module is also reachable on its own, for example
-`@use '@eomponents/core/scss/components/btn'`. Load `tokens/root` first: every
+`@use '@eoussama/eomponents/scss/components/btn'`. Load `tokens/root` first: every
 component depends on the custom properties it emits.

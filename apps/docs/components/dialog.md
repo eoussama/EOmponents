@@ -24,27 +24,36 @@ the backdrop and making the rest of the page inert all come from the browser.
 ::: code-group
 
 ```tsx [React]
-import { Button, Dialog } from '@eomponents/react';
+import { Button, Dialog } from "@eoussama/eomponents-react";
+import { useState } from "react";
 
-const [open, setOpen] = useState(false);
 
-<Button color="red" onClick={() => setOpen(true)}>Delete project…</Button>
 
-<Dialog
-  open={open}
-  onClose={() => setOpen(false)}
-  title="Delete project?"
-  color="red"
-  dismissOnBackdrop
-  footer={
+export function DeleteProject({ remove }) {
+  const [open, setOpen] = useState(false);
+
+  return (
     <>
-      <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
-      <Button color="red" onClick={remove}>Delete</Button>
+      <Button color="red" onClick={() => setOpen(true)}>Delete project…</Button>
+
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Delete project?"
+        color="red"
+        dismissOnBackdrop
+        footer={(
+          <>
+            <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button color="red" onClick={remove}>Delete</Button>
+          </>
+        )}
+      >
+        This removes the project and everything in it. It cannot be undone.
+      </Dialog>
     </>
-  }
->
-  This removes the project and everything in it. It cannot be undone.
-</Dialog>
+  );
+}
 ```
 
 ```vue [Vue]
@@ -98,10 +107,10 @@ const [open, setOpen] = useState(false);
 **From script**, it is just the platform:
 
 ```js
-const dialog = document.querySelector('#confirm');
+const dialog = document.querySelector("#confirm");
 
 dialog.showModal();
-dialog.addEventListener('close', () => console.log(dialog.returnValue));
+dialog.addEventListener("close", () => console.log(dialog.returnValue));
 ```
 
 A `<form method="dialog">` inside closes the dialog on submit and reports which

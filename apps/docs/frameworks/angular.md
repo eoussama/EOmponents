@@ -1,24 +1,28 @@
 # Angular
 
 ```sh
-npm install @eomponents/angular @eomponents/core
+npm install @eoussama/eomponents-angular @eoussama/eomponents
 ```
 
 Add the stylesheet to the `styles` of your build target in `angular.json`:
 
 ```json
-"styles": ["node_modules/@eomponents/core/dist/css/eomponents.css", "src/styles.css"]
+{
+  "styles": ["node_modules/@eoussama/eomponents/dist/css/eomponents.css", "src/styles.css"]
+}
 ```
 
 Then import what a component uses — or everything at once.
 
 ```ts
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { EOMPONENTS } from '@eomponents/angular';
+import { Component, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { EOMPONENTS } from "@eoussama/eomponents-angular";
+
+
 
 @Component({
-  selector: 'app-sign-in',
+  selector: "app-sign-in",
   imports: [EOMPONENTS, FormsModule],
   template: `
     <form>
@@ -30,7 +34,7 @@ import { EOMPONENTS } from '@eomponents/angular';
   `,
 })
 export class SignIn {
-  email = '';
+  email = "";
 }
 ```
 
@@ -96,7 +100,9 @@ Decide when with your form state:
 ## Theme
 
 ```ts
-import { EoThemeService } from '@eomponents/angular';
+import { EoThemeService } from "@eoussama/eomponents-angular";
+
+
 
 @Component({
   imports: [EOMPONENTS],
@@ -112,14 +118,16 @@ export class ThemeToggle {
 ## Configure at start-up
 
 ```ts
-import { provideEOmponents } from '@eomponents/angular';
+import { provideEOmponents } from "@eoussama/eomponents-angular";
+
+
 
 bootstrapApplication(App, {
   providers: [
     provideEOmponents({
-      theme: 'auto',
+      theme: "auto",
       rememberTheme: true,
-      tokens: { radius: '8px' },
+      tokens: { radius: "8px" },
     }),
   ],
 });

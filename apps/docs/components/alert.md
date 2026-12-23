@@ -6,7 +6,7 @@ A callout for messages that should stand out from the page.
 <div class="eo-stack">
   <div class="eo-alert">
     <p class="eo-alert__title">Heads up</p>
-    A neutral callout with no colour.
+    A neutral callout with no color.
   </div>
   <div class="eo-alert eo-success" role="status">
     <p class="eo-alert__title">Saved</p>
@@ -22,11 +22,13 @@ A callout for messages that should stand out from the page.
 ::: code-group
 
 ```tsx [React]
-import { Alert } from '@eomponents/react';
+import { Alert } from "@eoussama/eomponents-react";
+
+
 
 <Alert color="danger" title="Payment failed" role="alert">
   Check the card number and try again.
-</Alert>
+</Alert>;
 ```
 
 ```vue [Vue]
@@ -82,6 +84,6 @@ content changes — render the container first, then fill it.
 
 | Component prop | Values |
 | --- | --- |
-| `color` | palette name, alias or CSS colour |
+| `color` | palette name, alias or CSS color |
 | `variant` | `soft` · `solid` |
 | `title` | text |

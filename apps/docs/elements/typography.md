@@ -16,7 +16,7 @@ Wrap class-less HTML — Markdown output, CMS content — in `.eo-prose`.
     <li>Extensible through SCSS</li>
     <li>Configurable at runtime</li>
   </ul>
-  <pre>npm install @eomponents/core</pre>
+  <pre>npm install @eoussama/eomponents</pre>
 </article>
 ```
 
@@ -30,13 +30,13 @@ keep their own look.
   <p style="margin: 0">
     A <a class="eo-link" href="#element-classes">link</a>,
     a <mark class="eo-mark">highlight</mark>,
-    a <mark class="eo-mark eo-aqua">coloured one</mark>
+    a <mark class="eo-mark eo-aqua">colored one</mark>
     and some <code class="eo-code">inline code</code>.
   </p>
   <p style="margin: 0">
     <kbd class="eo-kbd">Ctrl</kbd> + <kbd class="eo-kbd eo-blue">K</kbd> &nbsp; <kbd class="eo-kbd eo-red">Esc</kbd>
   </p>
-  <blockquote class="eo-quote eo-violet">Coloured quotes take the accent.</blockquote>
+  <blockquote class="eo-quote eo-violet">Colored quotes take the accent.</blockquote>
   <pre class="eo-code eo-code--block">const answer = 42;</pre>
 </div>
 ```
@@ -54,7 +54,7 @@ keep their own look.
 ```html demo
 <div class="eo-row eo-row--auto">
   <ul class="eo-list eo-blue">
-    <li>Coloured markers</li>
+    <li>Colored markers</li>
     <li>Take the accent</li>
   </ul>
   <ul class="eo-list eo-list--check eo-green">
