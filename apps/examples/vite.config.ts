@@ -1,7 +1,9 @@
-import { svelte } from '@sveltejs/vite-plugin-svelte';
-import vue from '@vitejs/plugin-vue';
-import { resolve } from 'node:path';
-import { defineConfig } from 'vite';
+import { resolve } from "node:path";
+import { svelte } from "@sveltejs/vite-plugin-svelte";
+import vue from "@vitejs/plugin-vue";
+import { defineConfig } from "vite";
+
+
 
 const page = (name: string): string => resolve(import.meta.dirname, `${name}.html`);
 
@@ -10,11 +12,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        index: page('index'),
-        react: page('react'),
-        vue: page('vue'),
-        svelte: page('svelte'),
-        angular: page('angular'),
+        index: page("index"),
+        react: page("react"),
+        vue: page("vue"),
+        svelte: page("svelte"),
+        angular: page("angular"),
       },
     },
   },

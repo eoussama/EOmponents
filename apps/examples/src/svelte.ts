@@ -1,6 +1,8 @@
-import '@eomponents/core/css';
+import { mount } from "svelte";
 
-import { mount } from 'svelte';
-import App from './SvelteApp.svelte';
+import App from "./SvelteApp.svelte";
+import "@eoussama/eomponents/css";
 
-mount(App, { target: document.getElementById('app')! });
+
+
+mount(App, { target: document.getElementById("app")! });

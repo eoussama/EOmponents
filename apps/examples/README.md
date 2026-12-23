@@ -5,7 +5,7 @@ toggle — built once with each framework package.
 
 ```sh
 pnpm build                               # at the repository root, once
-pnpm --filter @eomponents/examples dev   # http://localhost:5173
+pnpm --filter @eoussama/eomponents-examples dev   # http://localhost:5173
 ```
 
 | Page | Source |
@@ -21,7 +21,7 @@ a real Angular application is compiled ahead of time by the Angular CLI.
 ## End-to-end test
 
 ```sh
-pnpm --filter @eomponents/examples e2e
+pnpm --filter @eoussama/eomponents-examples e2e
 ```
 
 `e2e.mjs` builds the pages, opens each one in your installed Chrome and checks

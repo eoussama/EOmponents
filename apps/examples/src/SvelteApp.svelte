@@ -10,9 +10,11 @@
     TabPanel,
     Tabs,
     useTheme,
-  } from '@eomponents/svelte';
+  } from "@eoussama/eomponents-svelte";
 
-  let name = $state('');
+
+
+  let name = $state("");
   let agree = $state(false);
   let volume = $state(40);
   let tab = $state(0);

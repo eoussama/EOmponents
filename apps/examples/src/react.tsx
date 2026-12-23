@@ -1,5 +1,3 @@
-import '@eomponents/core/css';
-
 import {
   Button,
   Checkbox,
@@ -11,12 +9,16 @@ import {
   TabPanel,
   Tabs,
   useTheme,
-} from '@eomponents/react';
-import { useState } from 'react';
-import { createRoot } from 'react-dom/client';
+} from "@eoussama/eomponents-react";
+
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+import "@eoussama/eomponents/css";
+
+
 
 function App() {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [agree, setAgree] = useState(false);
   const [volume, setVolume] = useState(40);
   const [tab, setTab] = useState(0);
@@ -27,11 +29,11 @@ function App() {
     <main className="eo-container eo-stack eo-p-4">
       <h1>React</h1>
 
-      <Field id="name" label="Name" color="blue" value={name} onChange={(event) => setName(event.target.value)} />
-      <Checkbox id="agree" color="green" checked={agree} onChange={(event) => setAgree(event.target.checked)}>
+      <Field id="name" label="Name" color="blue" value={name} onChange={event => setName(event.target.value)} />
+      <Checkbox id="agree" color="green" checked={agree} onChange={event => setAgree(event.target.checked)}>
         I agree
       </Checkbox>
-      <Range id="volume" color="blue" aria-label="Volume" value={volume} onChange={(event) => setVolume(Number(event.target.value))} />
+      <Range id="volume" color="blue" aria-label="Volume" value={volume} onChange={event => setVolume(Number(event.target.value))} />
 
       <Tabs color="violet" value={tab} onChange={setTab}>
         <TabList aria-label="Sections">
@@ -59,11 +61,11 @@ function App() {
         title="Delete project?"
         color="red"
         dismissOnBackdrop
-        footer={
+        footer={(
           <Button id="cancel" variant="ghost" onClick={() => setOpen(false)}>
             Cancel
           </Button>
-        }
+        )}
       >
         This cannot be undone.
       </Dialog>
@@ -73,4 +75,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('app')!).render(<App />);
+createRoot(document.getElementById("app")!).render(<App />);

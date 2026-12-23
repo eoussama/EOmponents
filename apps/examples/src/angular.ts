@@ -1,15 +1,19 @@
+/* eslint-disable perfectionist/sort-imports -- the compiler must load before the Angular packages it compiles */
+
 // The JIT compiler keeps this example free of the Angular CLI; a real
 // application is compiled ahead of time and does not need this import.
-import '@angular/compiler';
-import '@eomponents/core/css';
+import "@angular/compiler";
 
-import { Component, inject, provideZonelessChangeDetection, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { bootstrapApplication } from '@angular/platform-browser';
-import { EOMPONENTS, EoThemeService } from '@eomponents/angular';
+import { Component, inject, provideZonelessChangeDetection, signal } from "@angular/core";
+import { FormsModule } from "@angular/forms";
+import { bootstrapApplication } from "@angular/platform-browser";
+import { EOMPONENTS, EoThemeService } from "@eoussama/eomponents-angular";
+import "@eoussama/eomponents/css";
+
+
 
 @Component({
-  selector: 'app-root',
+  selector: "app-root",
   imports: [EOMPONENTS, FormsModule],
   template: `
     <main class="eo-container eo-stack eo-p-4">
@@ -54,7 +58,7 @@ import { EOMPONENTS, EoThemeService } from '@eomponents/angular';
 class App {
   protected readonly theme = inject(EoThemeService);
 
-  protected readonly name = signal('');
+  protected readonly name = signal("");
   protected readonly agree = signal(false);
   protected readonly volume = signal(40);
   protected readonly tab = signal(0);

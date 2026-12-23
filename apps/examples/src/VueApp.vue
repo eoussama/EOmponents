@@ -10,10 +10,12 @@ import {
   EoTabPanel,
   EoTabs,
   useTheme,
-} from '@eomponents/vue';
-import { ref } from 'vue';
+} from "@eoussama/eomponents-vue";
+import { ref } from "vue";
 
-const name = ref('');
+
+
+const name = ref("");
 const agree = ref(false);
 const volume = ref(40);
 const tab = ref(0);
@@ -26,7 +28,9 @@ const { theme, toggle } = useTheme();
     <h1>Vue</h1>
 
     <EoField id="name" v-model="name" label="Name" color="blue" />
-    <EoCheckbox id="agree" v-model="agree" color="green">I agree</EoCheckbox>
+    <EoCheckbox id="agree" v-model="agree" color="green">
+      I agree
+    </EoCheckbox>
     <EoRange id="volume" v-model="volume" color="blue" aria-label="Volume" />
 
     <EoTabs v-model="tab" color="violet">
@@ -41,14 +45,20 @@ const { theme, toggle } = useTheme();
     </EoTabs>
 
     <div class="eo-cluster">
-      <EoButton id="open" color="red" @click="open = true">Open dialog</EoButton>
-      <EoButton id="theme" @click="toggle">Toggle theme</EoButton>
+      <EoButton id="open" color="red" @click="open = true">
+        Open dialog
+      </EoButton>
+      <EoButton id="theme" @click="toggle">
+        Toggle theme
+      </EoButton>
     </div>
 
     <EoDialog v-model:open="open" title="Delete project?" color="red" dismiss-on-backdrop>
       This cannot be undone.
       <template #footer>
-        <EoButton id="cancel" variant="ghost" @click="open = false">Cancel</EoButton>
+        <EoButton id="cancel" variant="ghost" @click="open = false">
+          Cancel
+        </EoButton>
       </template>
     </EoDialog>
 
