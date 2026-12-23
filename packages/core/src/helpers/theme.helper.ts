@@ -1,0 +1,174 @@
+import type { TNullable } from "@eoussama/core";
+import type { IThemeChangeDetail, TEoTheme } from "../types";
+
+import { isDefined, isFunction, isNil, tryCatchSync } from "@eoussama/core";
+
+import { THEME_EVENT } from "../constants";
+import { data } from "./prefix.helper";
+import { resolveRoot } from "./root.helper";
+
+
+
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+/**
+ * @description
+ * Watches the color scheme of the operating system.
+ *
+ * @returns The media query, or `null` where there is none.
+ */
+function darkMedia(): TNullable<MediaQueryList> {
+  return isFunction(globalThis.matchMedia) ? globalThis.matchMedia(DARK_QUERY) : null;
+}
+
+/**
+ * @description
+ * The theme set on `target`.
+ *
+ * @param target - The element to read, the root element by default.
+ * @returns The value of the theme attribute, or `null` if there is none.
+ */
+export function getTheme(target?: TNullable<Element>): TNullable<TEoTheme> {
+  return resolveRoot(target)?.getAttribute(data("theme")) ?? null;
+}
+
+/**
+ * @description
+ * The theme actually painted: `auto` becomes `light` or `dark`.
+ *
+ * @param target - The element to read, the root element by default.
+ * @returns The name of the painted theme.
+ */
+export function resolveTheme(target?: TNullable<Element>): string {
+  const theme = getTheme(target);
+
+  if (theme === "auto") {
+    return darkMedia()?.matches ? "dark" : "light";
+  }
+
+  return theme ?? "light";
+}
+
+/**
+ * @description
+ * Applies a theme to `target`.
+ *
+ * @param theme - The theme, or `null` to remove the attribute and fall back to the stylesheet's default.
+ * @param target - The element to change, the root element by default.
+ */
+export function setTheme(theme: TNullable<TEoTheme>, target?: TNullable<Element>): void {
+  const el = resolveRoot(target);
+
+  if (!el) {
+    return;
+  }
+
+  if (isNil(theme)) {
+    el.removeAttribute(data("theme"));
+  }
+  else {
+    el.setAttribute(data("theme"), theme);
+  }
+
+  el.dispatchEvent(
+    new CustomEvent<IThemeChangeDetail>(THEME_EVENT, {
+      bubbles: true,
+      detail: { theme, resolved: resolveTheme(el) },
+    }),
+  );
+}
+
+/**
+ * @description
+ * Switches between light and dark.
+ *
+ * @param target - The element to change, the root element by default.
+ * @returns The theme that was applied.
+ */
+export function toggleTheme(target?: TNullable<Element>): "light" | "dark" {
+  const next = resolveTheme(target) === "dark" ? "light" : "dark";
+
+  setTheme(next, target);
+
+  return next;
+}
+
+/**
+ * @description
+ * Calls `listener` whenever the painted theme of `target` changes: through
+ * `setTheme()`, a direct attribute change, or the operating system switching
+ * while the theme is `auto`.
+ *
+ * @param listener - Receives the theme and what it resolves to.
+ * @param target - The element to watch, the root element by default.
+ * @returns A function that stops listening.
+ */
+export function onThemeChange(
+  listener: (detail: IThemeChangeDetail) => void,
+  target?: TNullable<Element>,
+): () => void {
+  const el = resolveRoot(target);
+
+  if (!el) {
+    return () => {};
+  }
+
+  const read = (): IThemeChangeDetail => ({ theme: getTheme(el), resolved: resolveTheme(el) });
+  let last = read();
+  const notify = (): void => {
+    const detail = read();
+
+    if (detail.theme === last.theme && detail.resolved === last.resolved) {
+      return;
+    }
+
+    last = detail;
+    listener(detail);
+  };
+
+  const observer = isFunction(globalThis.MutationObserver) ? new MutationObserver(notify) : null;
+  const media = darkMedia();
+
+  observer?.observe(el, { attributes: true, attributeFilter: [data("theme")] });
+  media?.addEventListener?.("change", notify);
+
+  return () => {
+    observer?.disconnect();
+    media?.removeEventListener?.("change", notify);
+  };
+}
+
+/**
+ * @description
+ * Restores the theme saved in `localStorage` (if any) and keeps saving it
+ * whenever it changes. Call it as early as possible to avoid a flash.
+ *
+ * @param key - The storage key.
+ * @param target - The element to restore, the root element by default.
+ * @returns A function that stops saving.
+ */
+export function rememberTheme(key = "eo-theme", target?: TNullable<Element>): () => void {
+  const el = resolveRoot(target);
+
+  if (!el) {
+    return () => {};
+  }
+
+  // Storage can throw when it is blocked or full. The theme is then simply not remembered.
+  const [, saved] = tryCatchSync(() => globalThis.localStorage.getItem(key));
+
+  if (saved) {
+    el.setAttribute(data("theme"), saved);
+  }
+
+  return onThemeChange(({ theme }) => {
+    tryCatchSync(() => {
+      if (isDefined(theme)) {
+        globalThis.localStorage.setItem(key, theme);
+      }
+      else {
+        globalThis.localStorage.removeItem(key);
+      }
+    });
+  }, el);
+}

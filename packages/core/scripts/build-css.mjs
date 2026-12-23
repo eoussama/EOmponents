@@ -3,15 +3,20 @@
 //   node scripts/build-css.mjs           one-off build
 //   node scripts/build-css.mjs --watch   rebuild on change
 
-import { mkdir, readFile, watch, writeFile } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { transform } from 'lightningcss';
-import * as sass from 'sass';
+import { Buffer } from "node:buffer";
+import { watch } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { transform } from "lightningcss";
+import * as sass from "sass";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = join(root, 'dist', 'css');
-const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const outDir = join(root, "dist", "css");
+const pkg = JSON.parse(await readFile(join(root, "package.json"), "utf8"));
 
 const banner = `/*!
  * EOmponents v${pkg.version}
@@ -22,11 +27,11 @@ const banner = `/*!
 `;
 
 const entries = [
-  { source: 'scss/eomponents.scss', name: 'eomponents' },
-  { source: 'scss/eomponents.unlayered.scss', name: 'eomponents.unlayered' },
+  { source: "scss/eomponents.scss", name: "eomponents" },
+  { source: "scss/eomponents.unlayered.scss", name: "eomponents.unlayered" },
 ];
 
-const kb = (text) => `${(Buffer.byteLength(text) / 1024).toFixed(1)} kB`;
+const kb = text => `${(Buffer.byteLength(text) / 1024).toFixed(1)} kB`;
 
 async function build() {
   await mkdir(outDir, { recursive: true });
@@ -34,7 +39,7 @@ async function build() {
   for (const { source, name } of entries) {
     const started = performance.now();
     const { css, sourceMap } = sass.compile(join(root, source), {
-      style: 'expanded',
+      style: "expanded",
       sourceMap: true,
       sourceMapIncludeSources: true,
     });
@@ -52,6 +57,7 @@ async function build() {
     await writeFile(join(outDir, `${name}.min.css`), minified);
 
     const ms = Math.round(performance.now() - started);
+
     console.log(
       `${relative(root, join(outDir, name))}.css  ${kb(expanded)}  →  .min.css ${kb(minified)}  (${ms} ms)`,
     );
@@ -60,13 +66,14 @@ async function build() {
 
 await build();
 
-if (process.argv.includes('--watch')) {
-  console.log('Watching scss/ …');
+if (process.argv.includes("--watch")) {
+  console.log("Watching scss/ …");
   let timer;
-  for await (const _event of watch(join(root, 'scss'), { recursive: true })) {
+
+  watch(join(root, "scss"), { recursive: true }, () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      build().catch((error) => console.error(error.message ?? error));
+      build().catch(error => console.error(error.message ?? error));
     }, 60);
-  }
+  });
 }

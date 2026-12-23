@@ -1,8 +1,6 @@
-// Script-tag build: exposes `window.EOmponents` and initialises the page.
-//
-//   <script src="https://unpkg.com/@eomponents/core"></script>
-//   <script>EOmponents.configure({ theme: 'dark' })</script>
+// Script-tag build: exposes `window.EOmponents` and initializes the page.
+import "./auto";
 
-import './auto-entry';
 
-export * from './index';
+
+export * from "./index";
