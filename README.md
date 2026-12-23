@@ -10,6 +10,8 @@
 <p align="center">
     <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>
     <a href="https://github.com/eoussama/eomponents/actions/workflows/ci.yml" target="_blank"><img alt="CI status" src="https://github.com/eoussama/eomponents/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://github.com/eoussama/eomponents/actions/workflows/publish.yml" target="_blank"><img alt="Publish status" src="https://github.com/eoussama/eomponents/actions/workflows/publish.yml/badge.svg" /></a>
+    <a href="https://github.com/eoussama/eomponents/actions/workflows/doc.yml" target="_blank"><img alt="Documentation status" src="https://github.com/eoussama/eomponents/actions/workflows/doc.yml/badge.svg" /></a>
     <a href="https://www.npmjs.com/package/@eoussama/eomponents" target="_blank"><img alt="npm version" src="https://img.shields.io/npm/v/%40eoussama%2Feomponents" /></a>
     <img alt="Code size" src="https://img.shields.io/github/languages/code-size/eoussama/eomponents" />
 </p>
@@ -95,14 +97,14 @@ configure({ theme: "auto", colors: { blue: "#2563eb" }, tokens: { radius: "8px" 
 
 ## Packages
 
-| Package                                            | Description                                                                          |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [`@eoussama/eomponents`](packages/core)            | The SCSS source, the compiled CSS and the optional runtime.                          |
-| [`@eoussama/eomponents-react`](packages/react)     | Components for React 18 and later.                                                   |
-| [`@eoussama/eomponents-vue`](packages/vue)         | Components for Vue 3.5 and later.                                                    |
-| [`@eoussama/eomponents-svelte`](packages/svelte)   | Components for Svelte 5.                                                             |
-| [`@eoussama/eomponents-angular`](packages/angular) | Directives and components for Angular 22 and later.                                  |
-| [`EOmponents.Blazor`](packages/blazor)             | A Razor class library. Written but **not compiled yet**, and not published.          |
+| Package                                            | Version                                                                                                                                     | Description                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`@eoussama/eomponents`](packages/core)            | [![npm version](https://img.shields.io/npm/v/%40eoussama%2Feomponents)](https://www.npmjs.com/package/@eoussama/eomponents)                 | The SCSS source, the compiled CSS and the optional runtime. |
+| [`@eoussama/eomponents-react`](packages/react)     | [![npm version](https://img.shields.io/npm/v/%40eoussama%2Feomponents-react)](https://www.npmjs.com/package/@eoussama/eomponents-react)     | Components for React 18 and later.                          |
+| [`@eoussama/eomponents-vue`](packages/vue)         | [![npm version](https://img.shields.io/npm/v/%40eoussama%2Feomponents-vue)](https://www.npmjs.com/package/@eoussama/eomponents-vue)         | Components for Vue 3.5 and later.                           |
+| [`@eoussama/eomponents-svelte`](packages/svelte)   | [![npm version](https://img.shields.io/npm/v/%40eoussama%2Feomponents-svelte)](https://www.npmjs.com/package/@eoussama/eomponents-svelte)   | Components for Svelte 5.                                    |
+| [`@eoussama/eomponents-angular`](packages/angular) | [![npm version](https://img.shields.io/npm/v/%40eoussama%2Feomponents-angular)](https://www.npmjs.com/package/@eoussama/eomponents-angular) | Directives and components for Angular 22 and later.         |
+| [`EOmponents.Blazor`](packages/blazor)             | [![NuGet version](https://img.shields.io/nuget/v/EOmponents.Blazor)](https://www.nuget.org/packages/EOmponents.Blazor)                      | Components for Blazor on .NET 10 and later.                 |
 
 `@eoussama/eomponents` owns the look, the class names and the few behaviors that need a script. The framework packages are thin: they call the same class builders and the same behaviors, so markup and accessibility are identical everywhere, and a fix in the core reaches all of them.
 
