@@ -1,0 +1,71 @@
+import type { Meta, StoryObj } from '@storybook/html-vite';
+import { html } from './shared';
+
+const meta: Meta = {
+  title: 'Elements/Typography & tables',
+  parameters: { controls: { disable: true } },
+};
+
+export default meta;
+type Story = StoryObj;
+
+export const Prose: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: 'Wrap class-less HTML (Markdown output, CMS content) in `.eo-prose` and every element picks up the same look as its class.',
+      },
+    },
+  },
+  render: () => html`
+    <article class="eo-prose" style="max-width: 40rem">
+      <h2>Vivid by default</h2>
+      <p>Plain HTML inside <code>.eo-prose</code> is styled: a <a href="#">link</a>, a <mark>highlight</mark>, and a shortcut like <kbd>Ctrl</kbd> + <kbd>K</kbd>.</p>
+      <blockquote>Flat, bright, and a little bit loud.</blockquote>
+      <ul>
+        <li>Extensible through SCSS</li>
+        <li>Configurable at runtime</li>
+      </ul>
+      <pre>npm install @eomponents/core</pre>
+      <hr />
+      <p>Tables too:</p>
+      <table>
+        <thead><tr><th>Token</th><th>Default</th></tr></thead>
+        <tbody><tr><td>radius</td><td>3px</td></tr><tr><td>key-depth</td><td>3px</td></tr></tbody>
+      </table>
+    </article>`,
+};
+
+export const Classes: Story = {
+  name: 'Element classes',
+  render: () => html`
+    <div class="eo-stack" style="max-width: 40rem">
+      <p style="margin: 0">A <a class="eo-link" href="#">link</a>, a <mark class="eo-mark">highlight</mark>, a <mark class="eo-mark eo-aqua">coloured one</mark>, some <code class="eo-code">inline code</code>.</p>
+      <p style="margin: 0"><kbd class="eo-kbd">Ctrl</kbd> + <kbd class="eo-kbd eo-blue">K</kbd> &nbsp; <kbd class="eo-kbd eo-red">Esc</kbd></p>
+      <blockquote class="eo-quote eo-violet">Coloured quotes take the accent.</blockquote>
+      <ul class="eo-list eo-list--check eo-green">
+        <li>Accessible by default</li>
+        <li>No JavaScript required</li>
+      </ul>
+      <hr class="eo-hr" />
+      <hr class="eo-hr eo-hr--fade eo-orange" />
+      <hr class="eo-hr eo-hr--fade-left eo-blue" />
+      <hr class="eo-hr eo-hr--fade-right eo-pink" />
+    </div>`,
+};
+
+export const Table: Story = {
+  render: () => html`
+    <div class="eo-table-wrap">
+      <table class="eo-table eo-table--striped eo-table--hover eo-blue">
+        <caption>Framework packages</caption>
+        <thead><tr><th>Package</th><th>Framework</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code class="eo-code">@eomponents/react</code></td><td>React 18+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eomponents/vue</code></td><td>Vue 3.5+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eomponents/svelte</code></td><td>Svelte 5</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eomponents/angular</code></td><td>Angular 22</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+        </tbody>
+      </table>
+    </div>`,
+};

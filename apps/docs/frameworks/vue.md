@@ -1,0 +1,111 @@
+# Vue
+
+```sh
+npm install @eomponents/vue @eomponents/core
+```
+
+```vue
+<script setup lang="ts">
+import '@eomponents/core/css';
+import { EoButton, EoField } from '@eomponents/vue';
+import { ref } from 'vue';
+
+const email = ref('');
+</script>
+
+<template>
+  <form>
+    <EoField v-model="email" label="Email" type="email" color="blue" />
+    <EoButton color="blue" type="submit">Sign in</EoButton>
+  </form>
+</template>
+```
+
+Requires Vue 3.5 or newer.
+
+## Global registration
+
+Prefer not to import each component? Register them all:
+
+```ts
+import { EOmponents } from '@eomponents/vue';
+import { createApp } from 'vue';
+
+createApp(App).use(EOmponents).mount('#app');
+```
+
+Individual imports tree-shake better.
+
+## Conventions
+
+- **`v-model` everywhere it makes sense** — see the table below.
+- **Attributes fall through** to the element that matters: the `<input>` inside
+  a field or a checkbox, the root element elsewhere. `name`, `disabled`,
+  `aria-*` and listeners all land where you expect.
+- **`color`** takes a palette name (a class) or any CSS colour (`--eo-accent`).
+- **`EoButton` defaults to `type="button"`.**
+
+## Components
+
+| Component | Binding | Slots |
+| --- | --- | --- |
+| `EoButton`, `EoPiano` | | default |
+| `EoCig` | | default |
+| `EoField` | `v-model` | default (options, for `as="select"`) |
+| `EoCheckbox`, `EoSwitch` | `v-model` (boolean) | default (label) |
+| `EoRadio` | `v-model` + `value` | default (label) |
+| `EoRange` | `v-model` (number) | |
+| `EoSelect` | `v-model` | default (options) |
+| `EoFileInput` | | |
+| `EoAlert` | | default, `title` |
+| `EoCard` | | default, `header`, `footer` |
+| `EoLandleg` | | default, `title`, `subtitle`, `actions` |
+| `EoDialog` | `v-model:open`, `@close` | default, `title`, `footer` |
+| `EoDisclosure`, `EoAccordion` | `v-model:open` | default, `summary` |
+| `EoTabs`, `EoTabList`, `EoTab`, `EoTabPanel` | `v-model` (index) | default |
+| `EoProgress`, `EoSpinner` | | |
+
+## Links that look like buttons
+
+```vue
+<script setup>
+import { classes } from '@eomponents/vue';
+</script>
+
+<template>
+  <RouterLink :class="classes.btn({ color: 'blue', size: 'lg' })" to="/docs">Read the docs</RouterLink>
+</template>
+```
+
+## Theme
+
+```vue
+<script setup>
+import { EoButton, useTheme } from '@eomponents/vue';
+
+const { resolved, toggle } = useTheme();
+</script>
+
+<template>
+  <EoButton @click="toggle">{{ resolved === 'dark' ? 'Light' : 'Dark' }} mode</EoButton>
+</template>
+```
+
+`useTheme()` returns `{ theme, resolved, setTheme, toggle }`; `theme` and
+`resolved` are read-only refs.
+
+## Runtime configuration
+
+```ts
+import { configure } from '@eomponents/vue';
+
+configure({ theme: 'auto', tokens: { radius: '8px' } });
+```
+
+Also re-exported: `setTheme`, `setToken`, `setColor`, `rememberTheme`,
+`setPrefix`, `classes`, `cx`.
+
+## Nuxt
+
+Add the stylesheet to `css` in `nuxt.config`, and call `configure()` or
+`rememberTheme()` from a client-only plugin: they touch `document`.

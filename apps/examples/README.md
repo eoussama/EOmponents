@@ -1,0 +1,30 @@
+# Examples
+
+The same small form — a field, a checkbox, a range, tabs, a dialog and a theme
+toggle — built once with each framework package.
+
+```sh
+pnpm build                               # at the repository root, once
+pnpm --filter @eomponents/examples dev   # http://localhost:5173
+```
+
+| Page | Source |
+| --- | --- |
+| `/react.html` | `src/react.tsx` |
+| `/vue.html` | `src/VueApp.vue` |
+| `/svelte.html` | `src/SvelteApp.svelte` |
+| `/angular.html` | `src/angular.ts` |
+
+The Angular page uses the JIT compiler so it can live in a plain Vite project;
+a real Angular application is compiled ahead of time by the Angular CLI.
+
+## End-to-end test
+
+```sh
+pnpm --filter @eomponents/examples e2e
+```
+
+`e2e.mjs` builds the pages, opens each one in your installed Chrome and checks
+that all four behave the same: bindings, the range fill, tab keyboard
+navigation, the native modal dialog (Esc, button, backdrop) and the theme.
+Set `CHROME_PATH` to use another Chromium.

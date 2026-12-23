@@ -1,0 +1,32 @@
+import type { StorybookConfig } from '@storybook/html-vite';
+
+const config: StorybookConfig = {
+  framework: '@storybook/html-vite',
+  stories: ['../stories/**/*.mdx', '../stories/**/*.stories.ts'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-a11y', '@storybook/addon-themes'],
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Foundations',
+        ['Colours', 'Tokens', 'Themes'],
+        'Components',
+        [
+          'Button',
+          'Cig',
+          'Field',
+          'Checkbox, radio & switch',
+          'Range, select & file',
+          'Alert, card & landleg',
+          'Dialog, disclosure & tabs',
+          'Progress & spinner',
+        ],
+        'Elements',
+        'Layout',
+      ],
+    },
+  ],
+  core: { disableTelemetry: true },
+};
+
+export default config;
