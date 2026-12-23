@@ -1,0 +1,34 @@
+// Blockquote — `.eo-quote`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin quote {
+  @include eo.accent(eo.token(text-muted));
+
+  margin: eo.space(4) 0;
+  padding-inline-start: eo.space(3);
+  font-style: italic;
+  @include eo.ink(color, eo.token(a));
+  border-inline-start: 4px solid eo.token(a);
+
+  &::before {
+    content: open-quote;
+  }
+
+  &::after {
+    content: close-quote;
+  }
+
+  &::before,
+  &::after {
+    font-size: 1.4em;
+    line-height: 0;
+    vertical-align: -0.15em;
+  }
+}
+
+@if config.enabled(quote) {
+  @include eo.component(quote) {
+    @include quote;
+  }
+}

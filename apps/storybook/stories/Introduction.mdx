@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# EOmponents
+
+**Vivid lightweight stylesheet.** Flat colours, chunky keys, and nothing you have to fight.
+
+This Storybook renders the plain HTML + CSS of `@eomponents/core`. Every story's
+**Docs** tab shows the exact markup, so anything here can be copied into a page
+that only loads the stylesheet. The framework packages (`@eomponents/react`,
+`/vue`, `/svelte`, `/angular`) produce this same markup.
+
+## What to look at
+
+- **Foundations** — the palette, the design tokens (try changing them live) and themes.
+- **Components** — buttons, fields, choices, dialogs, tabs and friends.
+- **Elements** — typography helpers for prose, tables, code and keys.
+- **Layout** — container, grid and flow utilities.
+
+## Try it
+
+- Use the **paintbrush** in the toolbar to switch between light, dark and system themes.
+- Open the **Controls** panel to change a component's colour, size or variant.
+- Open the **Accessibility** panel to run axe on the story.
+
+## How it is built
+
+- **Extensible through SCSS** — `@use "@eomponents/core" with ($prefix: "ui", $colors: (brand: #6b21a8))`.
+- **Configurable at runtime** — every value is a CSS custom property: `configure({ tokens: { radius: '8px' } })`.
+- **Native first** — `<dialog>`, `<details>`, real checkboxes and selects. JavaScript is only needed for tabs.

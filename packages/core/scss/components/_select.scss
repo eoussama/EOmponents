@@ -1,0 +1,55 @@
+// =============================================================================
+// Select — `.eo-select`, a native <select> dressed as a key.
+// (Inside a field, use `<select class="eo-field__input">` instead.)
+//
+// Modifiers: --sm, --lg, --block
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(select) {
+  @include eo.component(select) {
+    @include eo.accent(eo.token(border), eo.token(text));
+
+    max-width: 100%;
+    padding: 0.5em 2.2em 0.5em 0.75em;
+    font: inherit;
+    line-height: 1.25;
+    color: eo.token(text);
+    appearance: none;
+    cursor: pointer;
+    background-color: eo.token(surface);
+    border: eo.token(border-width) solid eo.token(a);
+    border-bottom-width: eo.token(key-depth);
+    border-radius: eo.token(radius);
+    @include eo.select-arrow;
+    @include eo.motion(border-color, background-color);
+    @include eo.focusable;
+
+    &:dir(rtl) {
+      padding: 0.5em 0.75em 0.5em 2.2em;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: eo.token(surface-2);
+    }
+
+    &:disabled {
+      @include eo.disabled;
+    }
+
+    &--sm {
+      font-size: 0.8125em;
+    }
+
+    &--lg {
+      font-size: 1.125em;
+    }
+
+    &--block {
+      display: block;
+      width: 100%;
+    }
+  }
+}

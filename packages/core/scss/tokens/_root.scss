@@ -1,0 +1,155 @@
+// =============================================================================
+// Tokens — custom properties, themes and accent classes
+//
+// Everything the components read lives here as a CSS custom property, which is
+// what makes the library configurable at runtime: change a property on `:root`
+// (or any subtree) and every component follows.
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../config";
+@use "../abstracts" as eo;
+
+$-p: config.$prefix;
+
+@mixin -theme($name) {
+  $theme: map.get(config.$all-themes, $name);
+
+  @each $token, $value in $theme {
+    @if $token == scheme {
+      color-scheme: $value;
+    } @else {
+      #{eo.prop($token)}: #{$value};
+    }
+  }
+
+  @if map.has-key($theme, neutral) and meta.type-of(map.get($theme, neutral)) == color {
+    #{eo.prop(on-neutral)}: #{eo.on-color(map.get($theme, neutral))};
+  }
+}
+
+@if config.enabled(root) {
+  // The accent is deliberately *not* inherited: `.eo-blue` on a card tints the
+  // card, not every button inside it.
+  @property #{eo.prop(accent)} {
+    syntax: "*";
+    inherits: false;
+  }
+
+  @property #{eo.prop(on-accent)} {
+    syntax: "*";
+    inherits: false;
+  }
+
+  @if config.$layer {
+    $l: config.$layer;
+    @layer #{$l}.tokens, #{$l}.base, #{$l}.layout, #{$l}.components, #{$l}.helpers;
+  }
+
+  @include eo.layer(tokens) {
+    :root,
+    :host {
+      // Palette
+      @each $name, $value in config.$palette {
+        #{eo.prop("color-#{$name}")}: #{$value};
+        #{eo.prop("on-#{$name}")}: #{eo.on-color($value)};
+      }
+
+      // Semantic aliases
+      @each $alias, $target in config.$aliases {
+        #{eo.prop("color-#{$alias}")}: #{eo.palette($target)};
+        #{eo.prop("on-#{$alias}")}: #{eo.on($target)};
+      }
+
+      // Design tokens
+      @each $name, $value in config.$all-tokens {
+        #{eo.prop($name)}: #{meta.inspect($value)};
+      }
+
+      // Spacing scale
+      @each $step, $value in config.$all-spacing {
+        #{eo.prop("space-#{$step}")}: #{$value};
+      }
+
+      // Default theme
+      @if config.$theme == "auto" {
+        @include -theme(light);
+      } @else {
+        @include -theme(config.$theme);
+      }
+    }
+
+    // Browsers with relative colour syntax derive text-on-colour live, so
+    // overriding `--eo-color-*` in plain CSS keeps contrast correct.
+    @include eo.on-color-supports {
+      :root,
+      :host {
+        @each $name, $value in config.$palette {
+          #{eo.prop("on-#{$name}")}: #{eo.on-color-runtime(eo.palette($name))};
+        }
+        #{eo.prop(on-neutral)}: #{eo.on-color-runtime(eo.token(neutral))};
+      }
+
+      [#{eo.data(theme)}] {
+        #{eo.prop(on-neutral)}: #{eo.on-color-runtime(eo.token(neutral))};
+      }
+    }
+
+    // Named themes, usable on the root element or on any subtree.
+    @each $name, $theme in config.$all-themes {
+      [#{eo.data(theme)}="#{$name}"] {
+        @include -theme($name);
+      }
+    }
+
+    [#{eo.data(theme)}="auto"] {
+      @include -theme(light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      @if config.$theme == "auto" {
+        :root:not([#{eo.data(theme)}]),
+        :host(:not([#{eo.data(theme)}])) {
+          @include -theme(dark);
+        }
+      }
+
+      [#{eo.data(theme)}="auto"] {
+        @include -theme(dark);
+      }
+    }
+
+    // A themed subtree repaints its own text so nested themes are readable.
+    [#{eo.data(theme)}] {
+      color: eo.token(text);
+    }
+
+    @keyframes #{$-p}-spin {
+      to {
+        rotate: 360deg;
+      }
+    }
+
+    // Components assume border-box sizing; this keeps them right even when the
+    // optional `base` module is left out. Zero specificity, trivially overridden.
+    :where([class^="#{$-p}-"], [class*=" #{$-p}-"]) {
+      &,
+      &::before,
+      &::after {
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  // Accent classes live in the last layer so they always win over a
+  // component's own default accent.
+  @include eo.layer(helpers) {
+    @each $name, $value in map.merge(config.$palette, config.$aliases) {
+      #{eo.sel($name)} {
+        #{eo.prop(accent)}: #{eo.palette($name)};
+        #{eo.prop(on-accent)}: #{eo.on($name)};
+      }
+    }
+  }
+}

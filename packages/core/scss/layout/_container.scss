@@ -1,0 +1,27 @@
+// Container — `.eo-container`, `--fluid`, `--narrow`; `.eo-content`
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(container) {
+  @include eo.layer(layout) {
+    #{eo.sel(container)} {
+      width: 100%;
+      max-width: eo.token(container);
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 5vw, 3rem);
+
+      &--fluid {
+        max-width: none;
+      }
+
+      &--narrow {
+        max-width: 46rem;
+      }
+    }
+
+    // Offsets content from its own border.
+    #{eo.sel(content)} {
+      padding: eo.space(4);
+    }
+  }
+}

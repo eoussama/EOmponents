@@ -1,0 +1,55 @@
+// Spacing helpers — `.eo-m-3`, `.eo-mt-2`, `.eo-px-4`, `.eo-gap-2`, `.eo-mx-auto`
+@use "../config";
+@use "../abstracts" as eo;
+
+$-sides: (
+  "": (
+    "",
+  ),
+  "t": (
+    "-top",
+  ),
+  "r": (
+    "-right",
+  ),
+  "b": (
+    "-bottom",
+  ),
+  "l": (
+    "-left",
+  ),
+  "x": (
+    "-left",
+    "-right",
+  ),
+  "y": (
+    "-top",
+    "-bottom",
+  ),
+);
+
+@if config.enabled(spacing) {
+  @include eo.layer(helpers) {
+    @each $step, $value in config.$all-spacing {
+      @each $property, $short in (margin: m, padding: p) {
+        @each $side, $suffixes in $-sides {
+          #{eo.sel("#{$short}#{$side}-#{$step}")} {
+            @each $suffix in $suffixes {
+              #{$property}#{$suffix}: eo.space($step) !important;
+            }
+          }
+        }
+      }
+
+      #{eo.sel("gap-#{$step}")} {
+        #{eo.prop(gap)}: #{eo.space($step)};
+
+        gap: eo.space($step) !important;
+      }
+    }
+
+    #{eo.sel("mx-auto")} {
+      margin-inline: auto !important;
+    }
+  }
+}

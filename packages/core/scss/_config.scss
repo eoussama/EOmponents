@@ -1,0 +1,286 @@
+// =============================================================================
+// EOmponents — configuration
+//
+// Every variable marked `!default` can be set when the library is loaded:
+//
+//   @use "@eomponents/core" with (
+//     $prefix: "ui",
+//     $colors: (brand: #6b21a8, brown: null),
+//     $semantic: (primary: brand),
+//     $tokens: (radius: 8px),
+//     $exclude: (landleg, table),
+//   );
+//
+// Maps are *merged* over the defaults, so you only list what you change.
+// Setting a key to `null` removes it.
+// =============================================================================
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+
+/// Prefix for every class (`.eo-btn`), custom property (`--eo-radius`) and data
+/// attribute (`data-eo-theme`).
+$prefix: "eo" !default;
+
+/// Name of the cascade layer the library is emitted into. Sub-layers are
+/// `<layer>.tokens`, `.base`, `.layout`, `.components` and `.helpers`.
+/// Set to `false` to emit plain, unlayered CSS.
+$layer: "eo" !default;
+
+/// Theme used when no `data-<prefix>-theme` attribute is present.
+/// `light`, `dark`, `auto` (follow the operating system) or any key of `$themes`.
+$theme: "light" !default;
+
+/// Palette overrides. Each colour generates `--eo-color-<name>`, `--eo-on-<name>`
+/// and the `.eo-<name>` accent class.
+$colors: () !default;
+
+/// Semantic aliases: `<alias>: <palette key>`. Generates `.eo-<alias>`.
+$semantic: () !default;
+
+/// Design-token overrides (radius, fonts, motion...). See `$all-tokens` below.
+$tokens: () !default;
+
+/// Theme overrides / additions: `<theme name>: (<token>: <value>, ...)`.
+/// Every theme is reachable at runtime through `data-<prefix>-theme="<name>"`.
+$themes: () !default;
+
+/// Spacing scale overrides, used by `--eo-space-<n>` and the spacing helpers.
+$spacing: () !default;
+
+/// Breakpoint overrides, used by the grid and the `up()` / `down()` mixins.
+$breakpoints: () !default;
+
+/// Modules to emit. `null` means "everything". Module names are listed in
+/// `$modules` at the bottom of this file.
+$include: null !default;
+
+/// Modules to leave out.
+$exclude: () !default;
+
+/// Lightness (OKLCH, 0–1) below which text placed on a colour turns light.
+$contrast-threshold: 0.58 !default;
+
+// -----------------------------------------------------------------------------
+// Defaults
+// -----------------------------------------------------------------------------
+
+$-colors: (
+  light: #f5f5f5,
+  dark: #1f2931,
+  gray: #808080,
+  blue: #428bca,
+  aqua: #5bc0de,
+  green: #5cb85c,
+  yellow: #f8b806,
+  orange: #ff5100,
+  red: #e73232,
+  pink: #f25bc3,
+  violet: #773aac,
+  brown: #904d24,
+);
+
+$-semantic: (
+  primary: blue,
+  info: aqua,
+  success: green,
+  warning: yellow,
+  danger: red,
+);
+
+$-tokens: (
+  font: (
+    "Roboto",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Arial,
+    sans-serif,
+  ),
+  font-mono: (
+    ui-monospace,
+    "SF Mono",
+    "Cascadia Code",
+    Menlo,
+    Consolas,
+    monospace,
+  ),
+  font-size: 1rem,
+  line-height: 1.6,
+  radius: 3px,
+  radius-lg: 10px,
+  radius-pill: 999px,
+  border-width: 1px,
+  // Height of the solid edge under buttons and keys.
+  key-depth: 3px,
+  focus-width: 2px,
+  focus-offset: 2px,
+  duration: 0.2s,
+  duration-slow: 0.5s,
+  ease: cubic-bezier(0.2, 0.8, 0.2, 1),
+  container: 1200px,
+);
+
+$-themes: (
+  light: (
+    scheme: light,
+    surface: #ffffff,
+    surface-2: #f5f5f5,
+    surface-3: #e8e8e8,
+    text: #1f2931,
+    text-muted: #5f6b75,
+    border: #d5d9dc,
+    neutral: #dcdcdc,
+    // OKLCH lightness of coloured text placed on surfaces (labels, titles…).
+    ink-l: 0.45,
+    shadow: rgb(31 41 49 / 0.18),
+    backdrop: rgb(31 41 49 / 0.55),
+    link: #2f6fa8,
+    focus: #2f6fa8,
+    link-visited: #773aac,
+    link-hover: #1c7f9c,
+  ),
+  dark: (
+    scheme: dark,
+    surface: #141a20,
+    surface-2: #1f2931,
+    surface-3: #2a3742,
+    text: #f5f5f5,
+    text-muted: #a3b0ba,
+    border: #364552,
+    neutral: #3a4a58,
+    ink-l: 0.86,
+    shadow: rgb(0 0 0 / 0.5),
+    backdrop: rgb(0 0 0 / 0.65),
+    link: #7db6e6,
+    focus: #7db6e6,
+    link-visited: #c49cec,
+    link-hover: #8fdcf3,
+  ),
+);
+
+$-spacing: (
+  0: 0,
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 2.5rem,
+  6: 4rem,
+);
+
+$-breakpoints: (
+  sm: 480px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);
+
+// -----------------------------------------------------------------------------
+// Resolved values (read-only, use these from your own Sass)
+// -----------------------------------------------------------------------------
+
+@function -compact($map) {
+  $result: ();
+  @each $key, $value in $map {
+    @if $value != null {
+      $result: map.set($result, $key, $value);
+    }
+  }
+  @return $result;
+}
+
+/// The final palette.
+$palette: -compact(map.merge($-colors, $colors));
+
+/// The final semantic aliases (only those pointing at an existing colour).
+$aliases: ();
+@each $alias, $target in -compact(map.merge($-semantic, $semantic)) {
+  @if map.has-key($palette, $target) {
+    $aliases: map.set($aliases, $alias, $target);
+  } @else {
+    @warn 'EOmponents: semantic colour "#{$alias}" points at unknown palette key "#{$target}" and was skipped.';
+  }
+}
+
+/// The final design tokens.
+$all-tokens: -compact(map.merge($-tokens, $tokens));
+
+/// The final themes.
+$all-themes: -compact(map.deep-merge($-themes, $themes));
+
+/// The final spacing scale.
+$all-spacing: -compact(map.merge($-spacing, $spacing));
+
+/// The final breakpoints.
+$all-breakpoints: -compact(map.merge($-breakpoints, $breakpoints));
+
+/// Every module the library can emit, in output order.
+$modules: (
+  // tokens
+  root,
+  // base
+  base,
+  prose,
+  // layout
+  container,
+  grid,
+  flow,
+  // elements
+  link,
+  hr,
+  kbd,
+  quote,
+  code,
+  mark,
+  list,
+  table,
+  // components
+  btn,
+  piano,
+  cig,
+  field,
+  check,
+  switch,
+  range,
+  select,
+  file,
+  alert,
+  card,
+  landleg,
+  dialog,
+  disclosure,
+  tabs,
+  progress,
+  spinner,
+  // helpers
+  spacing,
+  text,
+  color,
+  depth,
+  a11y
+);
+
+/// Whether a module should be emitted under the current configuration.
+@function enabled($module) {
+  @if list.index($exclude, $module) {
+    @return false;
+  }
+  @if $include == null {
+    @return true;
+  }
+  @return list.index($include, $module) != null;
+}
+
+@if not map.has-key($all-themes, light) or not map.has-key($all-themes, dark) {
+  @error "EOmponents: the `light` and `dark` themes cannot be removed.";
+}
+
+@if $theme != "auto" and not map.has-key($all-themes, $theme) {
+  @error 'EOmponents: $theme "#{$theme}" is not one of #{map.keys($all-themes)} or "auto".';
+}
+
+@if meta.type-of($prefix) != "string" or $prefix == "" {
+  @error "EOmponents: $prefix must be a non-empty string.";
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@eomponents/blazor",
+  "version": "2.0.0-alpha.0",
+  "private": true,
+  "description": "Blazor (Razor class library) components for EOmponents. The .NET project lives next to this file; this manifest only syncs the stylesheet into wwwroot.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/sync-assets.mjs"
+  },
+  "devDependencies": {
+    "@eomponents/core": "workspace:*"
+  }
+}

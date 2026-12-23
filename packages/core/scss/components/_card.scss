@@ -1,0 +1,63 @@
+// =============================================================================
+// Card — `.eo-card`
+//
+// Parts: __media, __header, __body, __footer
+// Accent: draws a coloured bar along the top edge.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(card) {
+  @include eo.component(card) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: eo.token(text);
+    background-color: eo.token(surface);
+    border: eo.token(border-width) solid eo.token(border);
+    border-radius: eo.token(radius-lg);
+    box-shadow:
+      inset 0 4px 0 var(#{eo.prop(accent)}, transparent),
+      0 2px 4px eo.token(shadow);
+
+    &__media {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    &__header {
+      margin: 0;
+      padding: eo.space(3) eo.space(3) 0;
+      font-size: 1.125em;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    &__body {
+      flex: 1;
+      padding: eo.space(3);
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    &__footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: eo.space(2);
+      align-items: center;
+      justify-content: flex-end;
+      // Extra room below so button edges do not touch the border.
+      padding: eo.space(2) eo.space(3) calc(#{eo.space(2)} + #{eo.token(key-depth)});
+      background-color: eo.token(surface-2);
+      border-block-start: eo.token(border-width) solid eo.token(border);
+    }
+  }
+}

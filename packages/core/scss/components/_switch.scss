@@ -1,0 +1,71 @@
+// =============================================================================
+// Switch — `.eo-switch`
+//
+//   <label class="eo-check">
+//     <input type="checkbox" role="switch" class="eo-switch eo-green" /> Wi-Fi
+//   </label>
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(switch) {
+  @include eo.component(switch) {
+    @include eo.accent(eo.token(text), eo.token(surface));
+
+    #{eo.prop(switch-h)}: 1.35em;
+    #{eo.prop(switch-w)}: 2.4em;
+    #{eo.prop(switch-thumb)}: calc(#{eo.token(switch-h)} - 8px);
+
+    position: relative;
+    flex: none;
+    width: eo.token(switch-w);
+    height: eo.token(switch-h);
+    margin: 0;
+    font: inherit;
+    vertical-align: -0.25em;
+    appearance: none;
+    cursor: pointer;
+    background-color: eo.token(surface-3);
+    border: 2px solid eo.token(text-muted);
+    border-radius: eo.token(radius-pill);
+    @include eo.motion(background-color, border-color);
+    @include eo.focusable;
+
+    &::before {
+      position: absolute;
+      inset-block-start: 2px;
+      inset-inline-start: 2px;
+      width: eo.token(switch-thumb);
+      height: eo.token(switch-thumb);
+      content: "";
+      background-color: eo.token(text-muted);
+      border-radius: 50%;
+      @include eo.motion(inset-inline-start, background-color);
+    }
+
+    &:hover:not(:disabled) {
+      border-color: eo.token(a);
+    }
+
+    &:checked {
+      background-color: eo.token(a);
+      border-color: eo.token(a);
+
+      &::before {
+        inset-inline-start: calc(100% - #{eo.token(switch-thumb)} - 2px);
+        background-color: eo.token(on-a);
+      }
+    }
+
+    &:disabled {
+      @include eo.disabled;
+    }
+
+    @media (forced-colors: active) {
+      &::before {
+        background-color: CanvasText;
+      }
+    }
+  }
+}

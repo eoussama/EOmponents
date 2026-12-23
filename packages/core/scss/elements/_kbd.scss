@@ -1,0 +1,26 @@
+// Keyboard key — `.eo-kbd`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin kbd {
+  // Inverted against the theme: a dark key on light pages, a light key on dark ones.
+  @include eo.accent(eo.token(text), eo.token(surface));
+
+  display: inline-block;
+  padding: 0.25em 0.6em;
+  font-family: eo.token(font-mono);
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.4;
+  color: eo.token(on-a);
+  background-color: eo.token(a);
+  border-radius: eo.token(radius);
+  user-select: none;
+  @include eo.key(eo.token(a), 2px);
+}
+
+@if config.enabled(kbd) {
+  @include eo.component(kbd) {
+    @include kbd;
+  }
+}

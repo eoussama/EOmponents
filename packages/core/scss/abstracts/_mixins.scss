@@ -1,0 +1,199 @@
+// =============================================================================
+// EOmponents — mixins
+// =============================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../config";
+@use "functions" as fn;
+
+/// Wraps content in one of the library's cascade sub-layers
+/// (`tokens`, `base`, `layout`, `components`, `helpers`). A no-op when layers
+/// are disabled.
+@mixin layer($name) {
+  @if config.$layer {
+    @layer #{config.$layer}.#{$name} {
+      @content;
+    }
+  } @else {
+    @content;
+  }
+}
+
+/// Declares your own component inside the library's component layer:
+///
+///   @include eo.component(chip) { padding: eo.space(1) eo.space(2); }
+///
+/// produces `.eo-chip { ... }`.
+@mixin component($name) {
+  @include layer(components) {
+    #{fn.sel($name)} {
+      @content;
+    }
+  }
+}
+
+/// Resolves the accent of the current element into two private properties:
+/// `--eo-a` (the colour) and `--eo-on-a` (text placed on it).
+///
+/// `$fallback` / `$on-fallback` are used when the element carries no accent.
+@mixin accent($fallback: fn.token(neutral), $on-fallback: null) {
+  #{fn.prop(a)}: var(#{fn.prop(accent)}, #{$fallback});
+
+  @if $on-fallback {
+    #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, #{$on-fallback});
+  } @else {
+    #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, #{fn.token(on-neutral)});
+
+    @include on-color-supports {
+      #{fn.prop(on-a)}: var(#{fn.prop(on-accent)}, #{fn.on-color-runtime(fn.token(a))});
+    }
+  }
+}
+
+/// Sets the accent of an element from a palette key, a semantic alias or any
+/// CSS colour: `@include eo.set-accent(blue)` / `eo.set-accent(#ff00aa)`.
+@mixin set-accent($color) {
+  @if map.has-key(config.$palette, $color) or map.has-key(config.$aliases, $color) {
+    #{fn.prop(accent)}: #{fn.palette($color)};
+    #{fn.prop(on-accent)}: #{fn.on($color)};
+  } @else if meta.type-of($color) == color {
+    #{fn.prop(accent)}: #{$color};
+    #{fn.prop(on-accent)}: #{fn.on-color($color)};
+  } @else {
+    #{fn.prop(accent)}: #{$color};
+  }
+}
+
+/// Content only applied by browsers able to derive contrast colours live
+/// (relative colour syntax).
+@mixin on-color-supports {
+  @supports (color: oklch(from red l c h)) {
+    @content;
+  }
+}
+
+/// Sets `$property` to a readable, coloured ink derived from `$color` — for
+/// coloured text sitting on a surface (labels, titles, inverted buttons).
+/// Keeps the hue, takes its lightness from the theme (`--eo-ink-l`), so the
+/// result has enough contrast whatever colour comes in.
+@mixin ink($property, $color) {
+  #{$property}: #{fn.mix($color, fn.token(text), 60%)};
+
+  @include on-color-supports {
+    #{$property}: oklch(from #{$color} #{fn.token(ink-l)} min(c, 0.16) h);
+  }
+}
+
+/// The visible focus indicator shared by every interactive component.
+@mixin focus-ring($color: fn.token(focus)) {
+  outline: fn.token(focus-width) solid #{$color};
+  outline-offset: fn.token(focus-offset);
+}
+
+/// Applies `focus-ring` on keyboard focus.
+@mixin focusable($color: fn.token(focus)) {
+  &:focus-visible {
+    @include focus-ring($color);
+  }
+}
+
+/// The signature EOmponents "key" look: a solid edge under the element that
+/// compresses when pressed.
+///
+/// `$color` is the face colour, `$depth` the height of the edge.
+@mixin key($color, $depth: fn.token(key-depth)) {
+  box-shadow: 0 #{$depth} 0 #{fn.shade($color, 24%)};
+}
+
+/// Soft elevation: `@include eo.depth(2)`.
+@mixin depth($level) {
+  @if $level == 0 {
+    box-shadow: none;
+  } @else {
+    box-shadow: 0 #{$level * 1px} #{$level * 2px} #{fn.token(shadow)};
+  }
+}
+
+/// Styles from a breakpoint upwards: `@include eo.up(md) { ... }`.
+@mixin up($breakpoint) {
+  @media (min-width: #{-breakpoint($breakpoint)}) {
+    @content;
+  }
+}
+
+/// Styles below a breakpoint: `@include eo.down(md) { ... }`.
+@mixin down($breakpoint) {
+  @media (max-width: #{-breakpoint($breakpoint) - 0.02px}) {
+    @content;
+  }
+}
+
+/// Transitions that respect `prefers-reduced-motion`.
+@mixin motion($properties...) {
+  transition-property: $properties;
+  transition-duration: fn.token(duration);
+  transition-timing-function: fn.token(ease);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.01ms;
+  }
+}
+
+/// Visually hides content while keeping it available to assistive technology.
+@mixin sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/// Shared "disabled" treatment.
+@mixin disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: saturate(0.4);
+}
+
+@function -breakpoint($breakpoint) {
+  @if meta.type-of($breakpoint) == number {
+    @return $breakpoint;
+  }
+  @if not map.has-key(config.$all-breakpoints, $breakpoint) {
+    @error 'EOmponents: unknown breakpoint "#{$breakpoint}". Known: #{map.keys(config.$all-breakpoints)}.';
+  }
+  @return map.get(config.$all-breakpoints, $breakpoint);
+}
+
+/// A pure-CSS dropdown chevron drawn in `currentColor`, for `<select>`.
+@mixin select-arrow {
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-repeat: no-repeat;
+  background-position:
+    calc(100% - 1.05em) 50%,
+    calc(100% - 0.7em) 50%;
+  background-size: 0.35em 0.35em;
+
+  &:dir(rtl) {
+    background-position:
+      0.7em 50%,
+      1.05em 50%;
+  }
+}
+
+/// The colour used for invalid / destructive states. Survives a palette that
+/// renamed or removed `red`.
+@function -danger() {
+  @return var(#{fn.prop(color-danger)}, var(#{fn.prop(color-red)}, #e73232));
+}
+
+@mixin danger-accent {
+  #{fn.prop(accent)}: #{-danger()};
+}

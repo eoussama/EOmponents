@@ -1,0 +1,42 @@
+// =============================================================================
+// Base — document defaults (optional)
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(base) {
+  @include eo.layer(base) {
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box;
+    }
+
+    :where(html) {
+      font-family: eo.token(font);
+      font-size: eo.token(font-size);
+      line-height: eo.token(line-height);
+      color: eo.token(text);
+      background-color: eo.token(surface);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    :where(body) {
+      margin: 0;
+    }
+
+    :where(code, kbd, pre, samp) {
+      font-family: eo.token(font-mono);
+    }
+
+    :where(:focus-visible) {
+      @include eo.focus-ring;
+    }
+
+    ::selection {
+      background-color: eo.mix(eo.token(focus), transparent, 65%);
+    }
+  }
+}

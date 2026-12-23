@@ -1,0 +1,54 @@
+{
+  "name": "@eomponents/react",
+  "version": "2.0.0-alpha.0",
+  "description": "React components for EOmponents.",
+  "license": "Apache-2.0",
+  "author": "Oussama Essamadi",
+  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "directory": "packages/react"
+  },
+  "keywords": ["eomponents", "react", "components", "css"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@eomponents/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

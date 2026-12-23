@@ -1,0 +1,30 @@
+// Colour helpers — `.eo-txt-<colour>`, `.eo-bg-<colour>`
+// (`.eo-bg-*` also sets a readable text colour.)
+@use "sass:map";
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(color) {
+  @include eo.layer(helpers) {
+    @each $name, $value in map.merge(config.$palette, config.$aliases) {
+      #{eo.sel("txt-#{$name}")} {
+        color: eo.palette($name) !important;
+      }
+
+      #{eo.sel("bg-#{$name}")} {
+        color: eo.on($name) !important;
+        background-color: eo.palette($name) !important;
+      }
+    }
+
+    #{eo.sel(bg-surface)} {
+      color: eo.token(text) !important;
+      background-color: eo.token(surface) !important;
+    }
+
+    #{eo.sel(bg-surface-2)} {
+      color: eo.token(text) !important;
+      background-color: eo.token(surface-2) !important;
+    }
+  }
+}

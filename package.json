@@ -1,33 +1,30 @@
 {
   "name": "eomponents",
-  "version": "1.0.0",
-  "description": "A flat and responsive CSS stylesheet.",
-  "main": "src/less/main.less",
-  "scripts": {
-    "build": "node ./node_modules/less/bin/lessc ./src/less/eomponents.less ./dist/css/eomponents.css",
-    "build:w": "node ./node_modules/less-watch-compiler/dist/less-watch-compiler.js ./src/less ./dist/css eomponents.less",
-    "js": "cp -r ./src/js ./dist/js",
-    "prod": "npm run build && npm run js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/EOussama/EOmponents.git"
-  },
-  "keywords": [
-    "EOmponents",
-    "CSS",
-    "flat",
-    "framework",
-    "responsive"
-  ],
+  "version": "2.0.0-alpha.0",
+  "private": true,
+  "description": "Vivid lightweight stylesheet, with first-class framework bindings.",
+  "license": "Apache-2.0",
   "author": "Oussama Essamadi",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/EOussama/EOmponents/issues"
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20.19.0"
   },
-  "homepage": "https://github.com/EOussama/EOmponents#readme",
+  "scripts": {
+    "build": "pnpm --filter @eomponents/core build && pnpm --filter \"./packages/*\" --filter \"!@eomponents/core\" build",
+    "build:core": "pnpm --filter @eomponents/core build",
+    "test": "pnpm -r --workspace-concurrency=1 test",
+    "typecheck": "pnpm -r typecheck",
+    "storybook": "pnpm --filter @eomponents/storybook dev",
+    "storybook:build": "pnpm --filter @eomponents/storybook build",
+    "docs": "pnpm --filter @eomponents/docs dev",
+    "docs:build": "pnpm --filter @eomponents/docs build",
+    "verify": "pnpm build && pnpm test && pnpm storybook:build && pnpm docs:build",
+    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/blazor/wwwroot','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache','apps/docs/.vitepress/theme/generated'])fs.rmSync(d,{recursive:true,force:true})\"",
+    "e2e": "pnpm --filter @eomponents/examples e2e",
+    "examples": "pnpm --filter @eomponents/examples dev"
+  },
   "devDependencies": {
-    "less": "^3.8.1",
-    "less-watch-compiler": "^1.13.0"
+    "typescript": "~6.0.0"
   }
 }

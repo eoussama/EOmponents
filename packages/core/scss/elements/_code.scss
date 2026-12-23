@@ -1,0 +1,32 @@
+// Inline code and code blocks — `.eo-code`, `.eo-code--block`
+@use "../config";
+@use "../abstracts" as eo;
+
+@mixin code {
+  padding: 0.15em 0.4em;
+  font-family: eo.token(font-mono);
+  font-size: 0.875em;
+  color: eo.token(text);
+  background-color: eo.token(surface-2);
+  border: eo.token(border-width) solid eo.token(border);
+  border-radius: eo.token(radius);
+}
+
+@mixin code-block {
+  display: block;
+  padding: eo.space(3);
+  overflow-x: auto;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+}
+
+@if config.enabled(code) {
+  @include eo.component(code) {
+    @include code;
+
+    &--block {
+      @include code-block;
+    }
+  }
+}

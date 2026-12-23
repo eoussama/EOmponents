@@ -1,0 +1,84 @@
+// =============================================================================
+// Piano — `.eo-piano`, a row of buttons fused into one bar of keys.
+//
+// Modifiers: --vertical, --block
+// Accent:    set on the piano to colour every key, or on a single key.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(piano) {
+  @include eo.component(piano) {
+    // Re-export the (non-inherited) accent so the keys can pick it up.
+    #{eo.prop(group-accent)}: var(#{eo.prop(accent)});
+    #{eo.prop(group-on-accent)}: var(#{eo.prop(on-accent)});
+
+    display: inline-flex;
+    vertical-align: middle;
+    isolation: isolate;
+
+    > #{eo.sel(btn)} {
+      flex: 0 1 auto;
+      border-radius: 0;
+
+      &:not(:first-child) {
+        border-inline-start: 1px solid eo.shade(eo.token(btn-bg), 14%);
+      }
+
+      &:first-child {
+        border-start-start-radius: eo.token(radius);
+        border-end-start-radius: eo.token(radius);
+      }
+
+      &:last-child {
+        border-start-end-radius: eo.token(radius);
+        border-end-end-radius: eo.token(radius);
+      }
+
+      &:focus-visible {
+        z-index: 1;
+      }
+    }
+
+    &--block {
+      display: flex;
+
+      > #{eo.sel(btn)} {
+        flex: 1 1 0;
+      }
+    }
+
+    &--vertical {
+      flex-direction: column;
+
+      > #{eo.sel(btn)} {
+        &:not(:first-child) {
+          border-inline-start: 0;
+          border-block-start: 1px solid eo.shade(eo.token(btn-bg), 14%);
+        }
+
+        &:first-child {
+          border-radius: eo.token(radius) eo.token(radius) 0 0;
+        }
+
+        &:last-child {
+          border-radius: 0 0 eo.token(radius) eo.token(radius);
+        }
+
+        // Only the bottom key shows its edge.
+        &:not(:last-child) {
+          #{eo.prop(btn-depth)}: 0px;
+        }
+      }
+    }
+  }
+
+  @include eo.layer(components) {
+    // Zero specificity: a key's own `.eo-<colour>` class always wins.
+    :where(#{eo.sel(piano)}) > :where(#{eo.sel(btn)}) {
+      #{eo.prop(accent)}: var(#{eo.prop(group-accent)});
+      #{eo.prop(on-accent)}: var(#{eo.prop(group-on-accent)});
+    }
+  }
+}

@@ -1,0 +1,67 @@
+@namespace EOmponents.Blazor
+
+<div class="@(Eo.Join(Eo.Block("field", Color, ("block", Block), ("invalid", HasError)), Class)" style="@Eo.Accent(Color))">
+    <div class="@(Eo.Element("field", "box"))">
+        <input @attributes="Attributes"
+               id="@ControlId"
+               type="@Type"
+               class="@(Eo.Element("field", "input"))"
+               placeholder="@Placeholder"
+               value="@Value"
+               aria-invalid="@(HasError ? "true" : null)"
+               aria-describedby="@(Message is null ? null : MessageId)"
+               @oninput="OnInput" />
+        <label class="@(Eo.Element("field", "label"))" for="@ControlId">@Label</label>
+    </div>
+    @if (Message is not null)
+    {
+        <p id="@MessageId" class="@(Eo.Element("field", HasError ? "error" : "hint"))">@Message</p>
+    }
+</div>
+
+@code {
+    private readonly string generatedId = $"eo-field-{Guid.NewGuid():N}"[..17];
+
+    /// <summary>The floating label. It is the control's accessible name.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+
+    /// <summary>Helper text shown under the control.</summary>
+    [Parameter] public string? Hint { get; set; }
+
+    /// <summary>Error message. Marks the control invalid and replaces the hint.</summary>
+    [Parameter] public string? Error { get; set; }
+
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary>Stretch to the container's width.</summary>
+    [Parameter] public bool Block { get; set; }
+
+    [Parameter] public string Type { get; set; } = "text";
+
+    [Parameter] public string? Id { get; set; }
+
+    /// <summary>Defaults to a single space, which is what lets the label float.</summary>
+    [Parameter] public string Placeholder { get; set; } = " ";
+
+    /// <summary>Extra classes for the wrapper.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    [Parameter] public string? Value { get; set; }
+
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+
+    /// <summary>Unmatched attributes go to the <c>&lt;input&gt;</c>.</summary>
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+
+    private string ControlId => Id ?? generatedId;
+    private string MessageId => $"{ControlId}-message";
+    private bool HasError => !string.IsNullOrEmpty(Error);
+    private string? Message => HasError ? Error : string.IsNullOrEmpty(Hint) ? null : Hint;
+
+    private async Task OnInput(ChangeEventArgs args)
+    {
+        Value = args.Value?.ToString();
+        await ValueChanged.InvokeAsync(Value);
+    }
+}

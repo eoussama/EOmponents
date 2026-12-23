@@ -1,0 +1,39 @@
+@namespace EOmponents.Blazor
+
+<button @attributes="Attributes"
+        type="@Type"
+        class="@(Eo.Join(Eo.Block("btn", Color, ("invert", Variant == "invert"), ("ghost", Variant == "ghost"), ("flat", Variant == "flat"), ("sm", Size == "sm"), ("lg", Size == "lg"), ("block", Block), ("icon", Icon)), Eo.ClassOf(Attributes)))"
+        style="@(Eo.StyleOf(Color, Attributes))"
+        aria-busy="@(Loading ? "true" : null)"
+        @onclick="OnClick">
+    @ChildContent
+</button>
+
+@code {
+    /// <summary>A palette name, a semantic alias or any CSS colour.</summary>
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary><c>solid</c> (default), <c>invert</c>, <c>ghost</c> or <c>flat</c>.</summary>
+    [Parameter] public string? Variant { get; set; }
+
+    /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>
+    [Parameter] public string? Size { get; set; }
+
+    /// <summary>Stretch to the container's width.</summary>
+    [Parameter] public bool Block { get; set; }
+
+    /// <summary>Square, for a single icon.</summary>
+    [Parameter] public bool Icon { get; set; }
+
+    /// <summary>Shows a spinner and blocks interaction while keeping the button's size.</summary>
+    [Parameter] public bool Loading { get; set; }
+
+    [Parameter] public string Type { get; set; } = "button";
+
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

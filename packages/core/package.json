@@ -1,0 +1,109 @@
+{
+  "name": "@eomponents/core",
+  "version": "2.0.0-alpha.0",
+  "description": "Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime.",
+  "license": "Apache-2.0",
+  "author": "Oussama Essamadi",
+  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/eoussama/EOmponents/issues"
+  },
+  "keywords": [
+    "eomponents",
+    "css",
+    "scss",
+    "sass",
+    "stylesheet",
+    "components",
+    "design-tokens",
+    "theming"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "**/*.scss",
+    "./dist/auto.*",
+    "./dist/eomponents.global.js",
+    "./src/auto-entry.ts",
+    "./src/global.ts"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/css/eomponents.css",
+  "sass": "./scss/_index.scss",
+  "unpkg": "./dist/eomponents.global.js",
+  "jsdelivr": "./dist/eomponents.global.js",
+  "exports": {
+    ".": {
+      "sass": "./scss/_index.scss",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "import": "./dist/auto.js",
+      "require": "./dist/auto.cjs"
+    },
+    "./css": {
+      "types": "./css.d.ts",
+      "default": "./dist/css/eomponents.css"
+    },
+    "./css/min": {
+      "types": "./css.d.ts",
+      "default": "./dist/css/eomponents.min.css"
+    },
+    "./css/unlayered": {
+      "types": "./css.d.ts",
+      "default": "./dist/css/eomponents.unlayered.css"
+    },
+    "./css/unlayered/min": {
+      "types": "./css.d.ts",
+      "default": "./dist/css/eomponents.unlayered.min.css"
+    },
+    "./dist/*": "./dist/*",
+    "./scss": {
+      "sass": "./scss/_index.scss"
+    },
+    "./scss/api": {
+      "sass": "./scss/_api.scss"
+    },
+    "./scss/*": {
+      "sass": "./scss/*"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "scss",
+    "css.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "pnpm build:css && pnpm build:js",
+    "build:css": "node scripts/build-css.mjs",
+    "build:js": "tsup",
+    "dev": "node scripts/build-css.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.3.0",
+    "lightningcss": "^1.33.0",
+    "sass": "^2.3.0",
+    "sass-1": "npm:sass@^1.109.0",
+    "tsup": "^9.0.0",
+    "typescript": "~6.0.0",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

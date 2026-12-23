@@ -1,0 +1,11 @@
+/* Storybook paints its own canvas; follow the EOmponents theme instead. */
+html,
+body,
+.docs-story {
+  color: var(--eo-text);
+  background-color: var(--eo-surface);
+}
+
+body {
+  font-family: var(--eo-font);
+}

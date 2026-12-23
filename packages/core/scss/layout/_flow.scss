@@ -1,0 +1,38 @@
+// Flow — `.eo-stack` (vertical), `.eo-cluster` (horizontal, wrapping),
+// `.eo-center`. Spacing follows `--eo-gap` or an `.eo-gap-<n>` helper.
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(flow) {
+  @include eo.layer(layout) {
+    #{eo.sel(stack)} {
+      display: flex;
+      flex-direction: column;
+      gap: var(#{eo.prop(gap)}, #{eo.space(3)});
+    }
+
+    #{eo.sel(cluster)} {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(#{eo.prop(gap)}, #{eo.space(2)});
+      align-items: center;
+
+      &--end {
+        justify-content: flex-end;
+      }
+
+      &--between {
+        justify-content: space-between;
+      }
+
+      &--center {
+        justify-content: center;
+      }
+    }
+
+    #{eo.sel(center)} {
+      display: grid;
+      place-items: center;
+    }
+  }
+}

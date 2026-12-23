@@ -1,0 +1,85 @@
+// =============================================================================
+// Landleg — `.eo-landleg`, the big landing banner (hero).
+//
+// Modifiers: --sm, --lg, --full, --linear, --radial, --start
+// Parts:     __title, __subtitle, __actions
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(landleg) {
+  @include eo.component(landleg) {
+    @include eo.accent(eo.token(surface-2));
+
+    display: flex;
+    flex-direction: column;
+    gap: eo.space(3);
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: eo.space(5) clamp(1.25rem, 8vw, 9.5rem);
+    overflow: hidden;
+    color: eo.token(on-a);
+    text-align: center;
+    background-color: eo.token(a);
+    @include eo.depth(1);
+
+    &--sm {
+      min-height: 200px;
+    }
+
+    &--lg {
+      min-height: 600px;
+    }
+
+    &--full {
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    &--start {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    &--linear {
+      background-image: linear-gradient(
+        to bottom right,
+        eo.token(a),
+        eo.tint(eo.token(a), 24%)
+      );
+    }
+
+    &--radial {
+      background-image: radial-gradient(eo.tint(eo.token(a), 24%), eo.token(a) 80%);
+    }
+
+    &__title {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: inherit;
+      text-wrap: balance;
+    }
+
+    &__subtitle {
+      max-width: 60ch;
+      margin: 0;
+      font-size: clamp(1rem, 2.2vw, 1.375rem);
+      font-weight: 300;
+      line-height: 1.5;
+      color: inherit;
+      text-wrap: balance;
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: eo.space(2);
+      justify-content: center;
+      margin-block-start: eo.space(2);
+    }
+  }
+}

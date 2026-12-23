@@ -1,0 +1,51 @@
+// =============================================================================
+// Alert — `.eo-alert`
+//
+// Modifiers: --solid
+// Parts:     __title
+// Remember the role: `role="alert"` for urgent messages, `role="status"` for
+// polite ones, none for static callouts.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(alert) {
+  @include eo.component(alert) {
+    @include eo.accent(eo.token(text-muted));
+
+    padding: eo.space(3);
+    color: eo.token(text);
+    background-color: eo.mix(eo.token(a), eo.token(surface), 86%);
+    border: eo.token(border-width) solid eo.mix(eo.token(a), eo.token(surface), 50%);
+    border-inline-start: 6px solid eo.token(a);
+    border-radius: eo.token(radius);
+    border-end-end-radius: eo.token(radius-lg);
+
+    > :first-child {
+      margin-block-start: 0;
+    }
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+
+    &__title {
+      margin: 0 0 eo.space(1);
+      font-size: 1em;
+      font-weight: 700;
+      line-height: 1.3;
+      @include eo.ink(color, eo.token(a));
+    }
+
+    &--solid {
+      color: eo.token(on-a);
+      background-color: eo.token(a);
+      border-color: eo.shade(eo.token(a), 24%);
+    }
+
+    &--solid &__title {
+      color: inherit;
+    }
+  }
+}

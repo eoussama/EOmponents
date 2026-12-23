@@ -1,0 +1,9 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+onlyBuiltDependencies:
+  - esbuild
+  - "@parcel/watcher"
+  - lmdb
+  - msgpackr-extract

@@ -1,0 +1,78 @@
+// Text helpers — `.eo-txt-*`
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(text) {
+  @include eo.layer(helpers) {
+    @each $align in (left, center, right, justify, start, end) {
+      #{eo.sel("txt-#{$align}")} {
+        text-align: $align !important;
+      }
+    }
+
+    #{eo.sel(txt-bold)} {
+      font-weight: 700 !important;
+    }
+
+    #{eo.sel(txt-light)} {
+      font-weight: 300 !important;
+    }
+
+    #{eo.sel(txt-italic)} {
+      font-style: italic !important;
+    }
+
+    #{eo.sel(txt-underline)} {
+      text-decoration: underline !important;
+    }
+
+    #{eo.sel(txt-strikethrough)} {
+      text-decoration: line-through !important;
+    }
+
+    #{eo.sel(txt-overline)} {
+      text-decoration: overline !important;
+    }
+
+    @each $transform in (capitalize, lowercase, uppercase) {
+      #{eo.sel("txt-#{$transform}")} {
+        text-transform: $transform !important;
+      }
+    }
+
+    #{eo.sel(txt-shadow)} {
+      text-shadow: 1px 2px 3px rgb(0 0 0 / 0.4) !important;
+    }
+
+    #{eo.sel(txt-muted)} {
+      color: eo.token(text-muted) !important;
+    }
+
+    #{eo.sel(txt-mono)} {
+      font-family: eo.token(font-mono) !important;
+    }
+
+    #{eo.sel(txt-sm)} {
+      font-size: 0.875em !important;
+    }
+
+    #{eo.sel(txt-lg)} {
+      font-size: 1.25em !important;
+    }
+
+    #{eo.sel(txt-truncate)} {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      white-space: nowrap !important;
+    }
+
+    #{eo.sel(txt-reset)} {
+      font-style: normal !important;
+      font-weight: 400 !important;
+      text-align: start !important;
+      text-decoration: none !important;
+      text-shadow: none !important;
+      text-transform: none !important;
+    }
+  }
+}

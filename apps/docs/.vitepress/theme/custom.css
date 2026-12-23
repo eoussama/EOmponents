@@ -1,0 +1,124 @@
+/* ---------------------------------------------------------------------------
+   VitePress, dressed in the EOmponents palette.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --vp-c-brand-1: #2f6fa8;
+  --vp-c-brand-2: #428bca;
+  --vp-c-brand-3: #428bca;
+  --vp-c-brand-soft: rgb(66 139 202 / 0.14);
+  --vp-font-family-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #428bca 20%, #773aac 60%, #f25bc3);
+  --vp-home-hero-image-background-image: linear-gradient(135deg, #f8b806 30%, #ff5100);
+  --vp-home-hero-image-filter: blur(56px);
+
+  --vp-button-brand-bg: #428bca;
+  --vp-button-brand-hover-bg: #5a9bd3;
+  --vp-button-brand-active-bg: #3577b3;
+  --vp-button-brand-text: #02172a;
+  --vp-button-brand-hover-text: #02172a;
+  --vp-button-brand-active-text: #02172a;
+}
+
+.dark {
+  --vp-c-brand-1: #7db6e6;
+  --vp-c-brand-2: #5a9bd3;
+  --vp-c-brand-3: #428bca;
+  --vp-c-bg: #141a20;
+  --vp-c-bg-alt: #10151a;
+  --vp-c-bg-soft: #1f2931;
+  --vp-c-bg-elv: #1f2931;
+}
+
+/* The chunky key, on the home page's buttons too. */
+.VPButton.brand,
+.VPButton.alt {
+  border: 0;
+  border-radius: 3px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--vp-button-brand-bg), black 24%);
+  transition:
+    background-color 0.2s,
+    box-shadow 0.06s linear,
+    translate 0.06s linear;
+}
+
+.VPButton.alt {
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--vp-button-alt-bg), black 18%);
+}
+
+.VPButton.brand:active,
+.VPButton.alt:active {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--vp-button-brand-bg), black 24%);
+  translate: 0 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Live previews
+   --------------------------------------------------------------------------- */
+
+.eo-demo {
+  margin: 16px 0;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.eo-demo__preview {
+  padding: 24px;
+  font-family: var(--eo-font);
+  font-size: 16px;
+  line-height: var(--eo-line-height);
+  color: var(--eo-text);
+  background-color: var(--eo-surface);
+  background-image: radial-gradient(var(--eo-border) 1px, transparent 1px);
+  background-position: -1px -1px;
+  background-size: 16px 16px;
+  overflow-x: auto;
+}
+
+.eo-demo__preview--flush {
+  padding: 0;
+  background-image: none;
+}
+
+.vp-doc .eo-demo > div[class*='language-'] {
+  margin: 0;
+  border-top: 1px solid var(--vp-c-divider);
+  border-radius: 0;
+}
+
+@media (max-width: 639px) {
+  .vp-doc .eo-demo {
+    margin-inline: -24px;
+    border-inline: 0;
+    border-radius: 0;
+  }
+
+  .vp-doc .eo-demo > div[class*='language-'] {
+    margin: 0;
+  }
+}
+
+/* Swatches used on the colour pages. */
+.eo-docs-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 12px;
+}
+
+.eo-docs-swatch {
+  padding: 14px;
+  min-height: 5rem;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+
+.eo-docs-swatch code {
+  display: block;
+  font-size: 12px;
+  opacity: 0.85;
+}

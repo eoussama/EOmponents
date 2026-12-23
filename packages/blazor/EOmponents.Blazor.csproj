@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EOmponents.Blazor</RootNamespace>
+
+    <PackageId>EOmponents.Blazor</PackageId>
+    <Version>2.0.0-alpha.0</Version>
+    <Authors>Oussama Essamadi</Authors>
+    <Description>Blazor components for EOmponents, the vivid lightweight stylesheet.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/eoussama/EOmponents</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/eoussama/EOmponents</RepositoryUrl>
+    <PackageTags>blazor;css;components;eomponents</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- The stylesheet is produced by the JavaScript build and copied into wwwroot. -->
+  <Target Name="CheckEOmponentsAssets" BeforeTargets="BeforeBuild">
+    <Error
+      Condition="!Exists('$(MSBuildProjectDirectory)/wwwroot/eomponents.css')"
+      Text="wwwroot/eomponents.css is missing. Run `pnpm install &amp;&amp; pnpm build` at the repository root first: it compiles the stylesheet and copies it here." />
+  </Target>
+
+</Project>

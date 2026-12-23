@@ -1,0 +1,20 @@
+@namespace EOmponents.Blazor
+
+<span @attributes="Attributes"
+      role="status"
+      aria-label="@Label"
+      class="@(Eo.Join(Eo.Block("spinner", Color, ("sm", Size == "sm"), ("lg", Size == "lg")), Eo.ClassOf(Attributes)))"
+      style="@(Eo.StyleOf(Color, Attributes))"></span>
+
+@code {
+    [Parameter] public string? Color { get; set; }
+
+    /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>
+    [Parameter] public string? Size { get; set; }
+
+    /// <summary>Announced by screen readers.</summary>
+    [Parameter] public string Label { get; set; } = "Loading";
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+}

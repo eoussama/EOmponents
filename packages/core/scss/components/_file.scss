@@ -1,0 +1,52 @@
+// =============================================================================
+// File input — `.eo-file`
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(file) {
+  @include eo.component(file) {
+    @include eo.accent;
+
+    max-width: 100%;
+    // Room for the button's edge, which would otherwise be clipped.
+    padding-block-end: eo.token(key-depth);
+    font: inherit;
+    color: eo.token(text-muted);
+    cursor: pointer;
+    border-radius: eo.token(radius);
+    @include eo.focusable;
+
+    &::file-selector-button {
+      margin-inline-end: 0.75em;
+      padding: 0.5em 0.8em;
+      font: inherit;
+      font-weight: 700;
+      line-height: 1.25;
+      color: eo.token(on-a);
+      cursor: pointer;
+      background-color: eo.token(a);
+      border: 0;
+      border-radius: eo.token(radius);
+      box-shadow: 0 eo.token(key-depth) 0 eo.shade(eo.token(a), 24%);
+      transition:
+        background-color eo.token(duration) eo.token(ease),
+        box-shadow 0.06s linear,
+        translate 0.06s linear;
+    }
+
+    &:hover:not(:disabled)::file-selector-button {
+      background-color: eo.tint(eo.token(a), 14%);
+    }
+
+    &:active:not(:disabled)::file-selector-button {
+      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
+      translate: 0 calc(#{eo.token(key-depth)} - 1px);
+    }
+
+    &:disabled {
+      @include eo.disabled;
+    }
+  }
+}

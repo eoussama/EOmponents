@@ -1,0 +1,155 @@
+// =============================================================================
+// Field — `.eo-field`, a text control with a floating label.
+//
+//   <div class="eo-field">
+//     <div class="eo-field__box">
+//       <input class="eo-field__input" id="email" placeholder=" " />
+//       <label class="eo-field__label" for="email">Email</label>
+//     </div>
+//     <p class="eo-field__hint">Optional helper text.</p>
+//   </div>
+//
+// Works with <input>, <textarea> and <select>. The label floats on its own:
+// give the control `placeholder=" "` and it rests inside until focus or input.
+//
+// Modifiers: --block, --invalid
+// States:    :disabled, [aria-invalid="true"]
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(field) {
+  @include eo.component(field) {
+    @include eo.accent(eo.token(border), eo.token(text));
+
+    #{eo.prop(field-accent)}: #{eo.token(a)};
+    #{eo.prop(field-edge)}: 6px;
+
+    display: inline-flex;
+    flex-direction: column;
+    gap: eo.space(1);
+    min-width: 12rem;
+    text-align: start;
+    vertical-align: top;
+
+    &:focus-within {
+      #{eo.prop(field-accent)}: var(#{eo.prop(accent)}, #{eo.token(focus)});
+      #{eo.prop(field-edge)}: 14px;
+    }
+
+    &--invalid,
+    &:has([aria-invalid="true"]) {
+      @include eo.danger-accent;
+    }
+
+    &--block {
+      display: flex;
+      width: 100%;
+    }
+
+    &__box {
+      position: relative;
+      display: flex;
+      color: eo.token(text);
+      cursor: text;
+      background-color: eo.token(surface);
+      border: eo.token(border-width) solid eo.token(field-accent);
+      border-inline-start-width: eo.token(field-edge);
+      border-radius: eo.token(radius);
+      border-end-end-radius: eo.token(radius-lg);
+      @include eo.depth(1);
+      @include eo.motion(border-color, border-inline-start-width, background-color);
+
+      &:has(:focus-visible) {
+        @include eo.focus-ring(eo.token(field-accent));
+      }
+
+      &:has(:disabled) {
+        @include eo.disabled;
+
+        background-color: eo.token(surface-2);
+      }
+    }
+
+    &__input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      padding: 1.35em 0.75em 0.45em;
+      font: inherit;
+      line-height: eo.token(line-height);
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: inherit;
+      outline: 0;
+
+      // The placeholder only appears once the label has moved out of the way.
+      &::placeholder {
+        color: transparent;
+        @include eo.motion(color);
+      }
+
+      &:focus::placeholder {
+        color: eo.token(text-muted);
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &:is(textarea) {
+        min-height: 5.5em;
+        resize: vertical;
+      }
+
+      &:is(select) {
+        padding-inline-end: 2.2em;
+        appearance: none;
+        cursor: pointer;
+        @include eo.select-arrow;
+      }
+    }
+
+    &__label {
+      position: absolute;
+      inset-block-start: 0.35em;
+      inset-inline: 0.75em;
+      overflow: hidden;
+      font-size: 0.75em;
+      font-weight: 700;
+      line-height: 1.4;
+      @include eo.ink(color, eo.token(field-accent));
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      @include eo.motion(inset-block-start, font-size, color);
+    }
+
+    // Resting position: only when the control is empty, unfocused and has a
+    // placeholder to detect emptiness with.
+    &__input:placeholder-shown:not(:focus) ~ &__label {
+      inset-block-start: 0.9em;
+      font-size: 1em;
+      font-weight: 400;
+      line-height: eo.token(line-height);
+      color: eo.token(text-muted);
+    }
+
+    &__hint,
+    &__error {
+      margin: 0;
+      padding-inline-start: calc(#{eo.token(field-edge)} + 0.75em);
+      font-size: 0.8em;
+      line-height: 1.4;
+      color: eo.token(text-muted);
+      @include eo.motion(padding-inline-start);
+    }
+
+    &__error {
+      font-weight: 700;
+      @include eo.ink(color, eo.token(field-accent));
+    }
+  }
+}

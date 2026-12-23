@@ -1,0 +1,36 @@
+// =============================================================================
+// Spinner — `.eo-spinner`. Sizes with `font-size`, colours with the accent or
+// the surrounding text colour. Give it `role="status"` and a label.
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+$-p: config.$prefix;
+
+@if config.enabled(spinner) {
+  @include eo.component(spinner) {
+    #{eo.prop(a)}: var(#{eo.prop(accent)}, currentColor);
+
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    border: 0.15em solid eo.mix(eo.token(a), transparent, 75%);
+    border-block-start-color: eo.token(a);
+    border-radius: 50%;
+    animation: #{$-p}-spin 0.7s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 2s;
+    }
+
+    &--sm {
+      font-size: 0.75em;
+    }
+
+    &--lg {
+      font-size: 2em;
+    }
+  }
+}

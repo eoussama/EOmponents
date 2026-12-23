@@ -1,0 +1,47 @@
+// =============================================================================
+// Cig — `.eo-cig`, a small label / badge / tag.
+//
+// Modifiers: --round, --invert, --sm, --lg
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(cig) {
+  @include eo.component(cig) {
+    @include eo.accent;
+
+    display: inline-flex;
+    gap: 0.35em;
+    align-items: center;
+    padding: 0.3em 0.6em;
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: eo.token(on-a);
+    white-space: nowrap;
+    vertical-align: middle;
+    background-color: eo.token(a);
+    border: eo.token(border-width) solid transparent;
+    border-radius: calc(#{eo.token(radius)} + 2px);
+
+    &--round {
+      padding-inline: 0.75em;
+      border-radius: eo.token(radius-pill);
+    }
+
+    &--invert {
+      @include eo.ink(color, var(#{eo.prop(accent)}, #{eo.token(text)}));
+      background-color: eo.mix(eo.token(a), eo.token(surface), 82%);
+      border-color: eo.mix(eo.token(a), eo.token(surface), 45%);
+    }
+
+    &--sm {
+      font-size: 0.65em;
+    }
+
+    &--lg {
+      font-size: 1em;
+    }
+  }
+}

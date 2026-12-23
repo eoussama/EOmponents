@@ -1,0 +1,111 @@
+// =============================================================================
+// Disclosure — `.eo-disclosure`, on native <details>/<summary>.
+//
+//   <details class="eo-disclosure">
+//     <summary>Question</summary>
+//     <div class="eo-disclosure__body">Answer</div>
+//   </details>
+//
+// Wrap several in `.eo-accordion`; give them the same `name` attribute to make
+// them mutually exclusive (handled by the browser).
+// =============================================================================
+
+@use "../config";
+@use "../abstracts" as eo;
+
+@if config.enabled(disclosure) {
+  @include eo.component(disclosure) {
+    @include eo.accent(eo.token(border), eo.token(text));
+
+    color: eo.token(text);
+    background-color: eo.token(surface);
+    border: eo.token(border-width) solid eo.token(border);
+    border-inline-start: 6px solid eo.token(a);
+    border-radius: eo.token(radius);
+    border-end-end-radius: eo.token(radius-lg);
+    @include eo.motion(border-color);
+
+    > summary {
+      display: flex;
+      gap: eo.space(3);
+      align-items: center;
+      justify-content: space-between;
+      padding: eo.space(2) eo.space(3);
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+      user-select: none;
+      border-radius: inherit;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        @include eo.focus-ring;
+
+        outline-offset: -2px;
+      }
+
+      // Chevron
+      &::after {
+        flex: none;
+        width: 0.5em;
+        height: 0.5em;
+        margin-inline-end: 0.2em;
+        content: "";
+        border: solid currentColor;
+        border-width: 0 0.15em 0.15em 0;
+        rotate: 45deg;
+        translate: 0 -20%;
+        @include eo.motion(rotate, translate);
+      }
+    }
+
+    &[open] > summary::after {
+      rotate: 225deg;
+      translate: 0 20%;
+    }
+
+    &__body {
+      padding: 0 eo.space(3) eo.space(3);
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+    }
+
+    // Animated open/close where the browser can interpolate to `auto`.
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size eo.token(duration) eo.token(ease),
+          content-visibility eo.token(duration) allow-discrete;
+      }
+
+      &[open]::details-content {
+        block-size: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        &::details-content {
+          transition: none;
+        }
+      }
+    }
+  }
+
+  @include eo.component(accordion) {
+    display: flex;
+    flex-direction: column;
+    gap: eo.space(1);
+  }
+}
