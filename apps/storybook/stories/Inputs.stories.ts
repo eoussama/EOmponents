@@ -1,20 +1,22 @@
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { html } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Components/Range, select & file',
+  title: "Components/Range, select & file",
   parameters: { controls: { disable: true } },
 };
 
 export default meta;
-type Story = StoryObj;
+type TStory = StoryObj;
 
-export const Range: Story = {
+export const Range: TStory = {
   parameters: {
     docs: {
       description: {
         story:
-          'The filled part of the track follows `--eo-range-fill`. `autoInit()` (or a framework component) keeps it in sync; without JavaScript the slider still works, just without the fill.',
+          "The filled part of the track follows `--eo-range-fill`. `autoInit()` (or a framework component) keeps it in sync; without JavaScript the slider still works, just without the fill.",
       },
     },
   },
@@ -27,18 +29,18 @@ export const Range: Story = {
     </div>`,
 };
 
-export const Select: Story = {
+export const Select: TStory = {
   render: () => html`
     <div class="eo-cluster">
       <select class="eo-select" aria-label="Fruit"><option>Banana</option><option>Fig</option><option>Mango</option></select>
-      <select class="eo-select eo-blue" aria-label="Colour"><option>Blue</option><option>Aqua</option></select>
+      <select class="eo-select eo-blue" aria-label="Color"><option>Blue</option><option>Aqua</option></select>
       <select class="eo-select eo-select--sm" aria-label="Small"><option>Small</option></select>
       <select class="eo-select eo-select--lg" aria-label="Large"><option>Large</option></select>
       <select class="eo-select" aria-label="Disabled" disabled><option>Disabled</option></select>
     </div>`,
 };
 
-export const File: Story = {
+export const File: TStory = {
   render: () => html`
     <div class="eo-stack">
       <input type="file" class="eo-file" aria-label="Attachment" />

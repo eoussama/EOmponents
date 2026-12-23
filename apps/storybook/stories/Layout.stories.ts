@@ -1,57 +1,60 @@
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { html } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Layout/Grid & flow',
+  title: "Layout/Grid & flow",
   parameters: { controls: { disable: true } },
 };
 
 export default meta;
-type Story = StoryObj;
+type TStory = StoryObj;
 
-const cell = (text: string, extra = ''): string =>
-  `<div class="eo-col ${extra} eo-bg-surface-2" style="padding: var(--eo-space-3); border-radius: var(--eo-radius)">${text}</div>`;
+function cell(text: string, extra = ""): string {
+  return `<div class="eo-col ${extra} eo-bg-surface-2" style="padding: var(--eo-space-3); border-radius: var(--eo-radius)">${text}</div>`;
+}
 
-export const Grid: Story = {
+export const Grid: TStory = {
   parameters: {
     docs: {
       description: {
         story:
-          'Twelve columns on CSS grid. `.eo-col` is full width, `.eo-col-<n>` spans *n* columns, `.eo-col-<breakpoint>-<n>` does so from that breakpoint up (`sm` 480, `md` 768, `lg` 1024, `xl` 1280).',
+          "Twelve columns on CSS grid. `.eo-col` is full width, `.eo-col-<n>` spans *n* columns, `.eo-col-<breakpoint>-<n>` does so from that breakpoint up (`sm` 480, `md` 768, `lg` 1024, `xl` 1280).",
       },
     },
   },
   render: () => html`
     <div class="eo-row">
-      ${cell('.eo-col-md-8', 'eo-col-md-8')}
-      ${cell('.eo-col-md-4', 'eo-col-md-4')}
-      ${cell('.eo-col-sm-6 .eo-col-lg-3', 'eo-col-sm-6 eo-col-lg-3')}
-      ${cell('.eo-col-sm-6 .eo-col-lg-3', 'eo-col-sm-6 eo-col-lg-3')}
-      ${cell('.eo-col-sm-6 .eo-col-lg-3', 'eo-col-sm-6 eo-col-lg-3')}
-      ${cell('.eo-col-sm-6 .eo-col-lg-3', 'eo-col-sm-6 eo-col-lg-3')}
+      ${cell(".eo-col-md-8", "eo-col-md-8")}
+      ${cell(".eo-col-md-4", "eo-col-md-4")}
+      ${cell(".eo-col-sm-6 .eo-col-lg-3", "eo-col-sm-6 eo-col-lg-3")}
+      ${cell(".eo-col-sm-6 .eo-col-lg-3", "eo-col-sm-6 eo-col-lg-3")}
+      ${cell(".eo-col-sm-6 .eo-col-lg-3", "eo-col-sm-6 eo-col-lg-3")}
+      ${cell(".eo-col-sm-6 .eo-col-lg-3", "eo-col-sm-6 eo-col-lg-3")}
     </div>`,
 };
 
-export const AutoGrid: Story = {
-  name: 'Auto grid',
+export const AutoGrid: TStory = {
+  name: "Auto grid",
   parameters: {
     docs: {
       description: {
-        story: '`.eo-row--auto` needs no column classes: children share the row and wrap once narrower than `--eo-col-min` (14rem by default).',
+        story: "`.eo-row--auto` needs no column classes: children share the row and wrap once narrower than `--eo-col-min` (14rem by default).",
       },
     },
   },
   render: () => html`
     <div class="eo-row eo-row--auto" style="--eo-col-min: 10rem">
-      ${['One', 'Two', 'Three', 'Four', 'Five'].map((text) => cell(text)).join('\n      ')}
+      ${["One", "Two", "Three", "Four", "Five"].map(text => cell(text)).join("\n      ")}
     </div>`,
 };
 
-export const Flow: Story = {
+export const Flow: TStory = {
   parameters: {
     docs: {
       description: {
-        story: '`.eo-stack` spaces children vertically, `.eo-cluster` horizontally with wrapping. Both follow `--eo-gap` or an `.eo-gap-<n>` helper.',
+        story: "`.eo-stack` spaces children vertically, `.eo-cluster` horizontally with wrapping. Both follow `--eo-gap` or an `.eo-gap-<n>` helper.",
       },
     },
   },

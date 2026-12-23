@@ -1,19 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { html } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Elements/Typography & tables',
+  title: "Elements/Typography & tables",
   parameters: { controls: { disable: true } },
 };
 
 export default meta;
-type Story = StoryObj;
+type TStory = StoryObj;
 
-export const Prose: Story = {
+export const Prose: TStory = {
   parameters: {
     docs: {
       description: {
-        story: 'Wrap class-less HTML (Markdown output, CMS content) in `.eo-prose` and every element picks up the same look as its class.',
+        story: "Wrap class-less HTML (Markdown output, CMS content) in `.eo-prose` and every element picks up the same look as its class.",
       },
     },
   },
@@ -26,7 +28,7 @@ export const Prose: Story = {
         <li>Extensible through SCSS</li>
         <li>Configurable at runtime</li>
       </ul>
-      <pre>npm install @eomponents/core</pre>
+      <pre>npm install @eoussama/eomponents</pre>
       <hr />
       <p>Tables too:</p>
       <table>
@@ -36,13 +38,13 @@ export const Prose: Story = {
     </article>`,
 };
 
-export const Classes: Story = {
-  name: 'Element classes',
+export const Classes: TStory = {
+  name: "Element classes",
   render: () => html`
     <div class="eo-stack" style="max-width: 40rem">
-      <p style="margin: 0">A <a class="eo-link" href="#">link</a>, a <mark class="eo-mark">highlight</mark>, a <mark class="eo-mark eo-aqua">coloured one</mark>, some <code class="eo-code">inline code</code>.</p>
+      <p style="margin: 0">A <a class="eo-link" href="#">link</a>, a <mark class="eo-mark">highlight</mark>, a <mark class="eo-mark eo-aqua">colored one</mark>, some <code class="eo-code">inline code</code>.</p>
       <p style="margin: 0"><kbd class="eo-kbd">Ctrl</kbd> + <kbd class="eo-kbd eo-blue">K</kbd> &nbsp; <kbd class="eo-kbd eo-red">Esc</kbd></p>
-      <blockquote class="eo-quote eo-violet">Coloured quotes take the accent.</blockquote>
+      <blockquote class="eo-quote eo-violet">Colored quotes take the accent.</blockquote>
       <ul class="eo-list eo-list--check eo-green">
         <li>Accessible by default</li>
         <li>No JavaScript required</li>
@@ -54,17 +56,17 @@ export const Classes: Story = {
     </div>`,
 };
 
-export const Table: Story = {
+export const Table: TStory = {
   render: () => html`
     <div class="eo-table-wrap">
       <table class="eo-table eo-table--striped eo-table--hover eo-blue">
         <caption>Framework packages</caption>
         <thead><tr><th>Package</th><th>Framework</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td><code class="eo-code">@eomponents/react</code></td><td>React 18+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
-          <tr><td><code class="eo-code">@eomponents/vue</code></td><td>Vue 3.5+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
-          <tr><td><code class="eo-code">@eomponents/svelte</code></td><td>Svelte 5</td><td><span class="eo-cig eo-green">ready</span></td></tr>
-          <tr><td><code class="eo-code">@eomponents/angular</code></td><td>Angular 22</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eoussama/eomponents-react</code></td><td>React 18+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eoussama/eomponents-vue</code></td><td>Vue 3.5+</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eoussama/eomponents-svelte</code></td><td>Svelte 5</td><td><span class="eo-cig eo-green">ready</span></td></tr>
+          <tr><td><code class="eo-code">@eoussama/eomponents-angular</code></td><td>Angular 22</td><td><span class="eo-cig eo-green">ready</span></td></tr>
         </tbody>
       </table>
     </div>`,

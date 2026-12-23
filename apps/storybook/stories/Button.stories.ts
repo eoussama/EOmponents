@@ -1,90 +1,94 @@
-import { accentCss, classes, type BtnOptions } from '@eomponents/core';
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { attr, colorArg, html, palette, sizeArg } from './shared';
+import type { IBtnOptions } from "@eoussama/eomponents";
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { accentCss, classes } from "@eoussama/eomponents";
+import { attr, colorArg, html, palette, sizeArg } from "./shared";
 
-interface ButtonArgs extends BtnOptions {
+
+
+interface IButtonArgs extends IBtnOptions {
   label: string;
   disabled: boolean;
   loading: boolean;
 }
 
-const button = ({ label, disabled, loading, ...options }: Partial<ButtonArgs>): string =>
-  `<button class="${classes.btn(options)}"${attr('style', accentCss(options.color))}${attr('disabled', disabled)}${attr('aria-busy', loading ? 'true' : null)}>${label ?? 'Button'}</button>`;
+function button({ label, disabled, loading, ...options }: Partial<IButtonArgs>): string {
+  return `<button class="${classes.btn(options)}"${attr("style", accentCss(options.color))}${attr("disabled", disabled)}${attr("aria-busy", loading ? "true" : null)}>${label ?? "Button"}</button>`;
+}
 
-const meta: Meta<ButtonArgs> = {
-  title: 'Components/Button',
+const meta: Meta<IButtonArgs> = {
+  title: "Components/Button",
   parameters: {
     docs: {
       description: {
         component:
-          'The signature component: a flat key sitting on a solid edge that compresses when pressed. Works on `<button>`, `<a>` and `<input type="button">`.',
+          "The signature component: a flat key sitting on a solid edge that compresses when pressed. Works on `<button>`, `<a>` and `<input type=\"button\">`.",
       },
     },
   },
   argTypes: {
     ...colorArg,
     ...sizeArg,
-    variant: { control: 'inline-radio', options: ['solid', 'invert', 'ghost', 'flat'] },
-    block: { control: 'boolean', description: 'Stretch to the container width.' },
-    icon: { control: 'boolean', description: 'Square, for a single icon.' },
-    disabled: { control: 'boolean' },
-    loading: { control: 'boolean', description: 'Sets `aria-busy="true"`.' },
+    variant: { control: "inline-radio", options: ["solid", "invert", "ghost", "flat"] },
+    block: { control: "boolean", description: "Stretch to the container width." },
+    icon: { control: "boolean", description: "Square, for a single icon." },
+    disabled: { control: "boolean" },
+    loading: { control: "boolean", description: "Sets `aria-busy=\"true\"`." },
   },
-  args: { label: 'Button', color: 'blue', variant: 'solid', size: 'md', block: false, icon: false, disabled: false, loading: false },
+  args: { label: "Button", color: "blue", variant: "solid", size: "md", block: false, icon: false, disabled: false, loading: false },
   render: button,
 };
 
 export default meta;
-type Story = StoryObj<ButtonArgs>;
+type TStory = StoryObj<IButtonArgs>;
 
-export const Playground: Story = {};
+export const Playground: TStory = {};
 
-export const Colours: Story = {
+export const Colors: TStory = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-cluster">
-      ${button({ label: 'default' })}
-      ${palette.map((color) => button({ label: color, color })).join('\n      ')}
+      ${button({ label: "default" })}
+      ${palette.map(color => button({ label: color, color })).join("\n      ")}
     </div>`,
 };
 
-export const Variants: Story = {
+export const Variants: TStory = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-cluster">
-      ${(['solid', 'invert', 'ghost', 'flat'] as const).map((variant) => button({ label: variant, variant, color: 'blue' })).join('\n      ')}
-      ${(['solid', 'invert', 'ghost', 'flat'] as const).map((variant) => button({ label: variant, variant })).join('\n      ')}
+      ${(["solid", "invert", "ghost", "flat"] as const).map(variant => button({ label: variant, variant, color: "blue" })).join("\n      ")}
+      ${(["solid", "invert", "ghost", "flat"] as const).map(variant => button({ label: variant, variant })).join("\n      ")}
     </div>`,
 };
 
-export const Sizes: Story = {
+export const Sizes: TStory = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-cluster">
-      ${(['sm', 'md', 'lg'] as const).map((size) => button({ label: size, size, color: 'green' })).join('\n      ')}
-      ${button({ label: '+', icon: true, color: 'green' }).replace('<button', '<button aria-label="Add"')}
+      ${(["sm", "md", "lg"] as const).map(size => button({ label: size, size, color: "green" })).join("\n      ")}
+      ${button({ label: "+", icon: true, color: "green" }).replace("<button", "<button aria-label=\"Add\"")}
     </div>`,
 };
 
-export const States: Story = {
+export const States: TStory = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-cluster">
-      ${button({ label: 'Disabled', color: 'blue', disabled: true })}
-      ${button({ label: 'Loading', color: 'blue', loading: true })}
+      ${button({ label: "Disabled", color: "blue", disabled: true })}
+      ${button({ label: "Loading", color: "blue", loading: true })}
       <button class="eo-btn eo-orange" aria-pressed="true">Pressed</button>
       <a class="eo-btn eo-violet" href="#">A link</a>
       <a class="eo-btn eo-violet" aria-disabled="true">Disabled link</a>
     </div>`,
 };
 
-export const Piano: Story = {
+export const Piano: TStory = {
   parameters: {
     controls: { disable: true },
     docs: {
       description: {
         story:
-          '`.eo-piano` fuses buttons into one bar of keys. Colour the piano to colour every key; a key can still override it.',
+          "`.eo-piano` fuses buttons into one bar of keys. Color the piano to color every key; a key can still override it.",
       },
     },
   },

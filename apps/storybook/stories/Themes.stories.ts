@@ -1,23 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { html } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Foundations/Themes',
+  title: "Foundations/Themes",
   parameters: {
     controls: { disable: true },
     docs: {
       description: {
         component:
-          'Themes are sets of surface, text and border tokens selected with `data-eo-theme`. Use it on `<html>` for the whole page or on any element for a themed island. `auto` follows the operating system.',
+          "Themes are sets of surface, text and border tokens selected with `data-eo-theme`. Use it on `<html>` for the whole page or on any element for a themed island. `auto` follows the operating system.",
       },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj;
+type TStory = StoryObj;
 
-const sample = (theme: string): string => html`
+function sample(theme: string): string {
+  return html`
   <section data-eo-theme="${theme}" style="padding: var(--eo-space-4); background: var(--eo-surface); border: 1px solid var(--eo-border); border-radius: var(--eo-radius-lg)">
     <p class="eo-txt-muted eo-txt-sm" style="margin-top: 0">data-eo-theme="${theme}"</p>
     <div class="eo-cluster">
@@ -29,12 +32,13 @@ const sample = (theme: string): string => html`
     </div>
     <div class="eo-alert eo-info eo-mt-3">Surfaces, text and borders all follow the theme.</div>
   </section>`;
+}
 
-export const SideBySide: Story = {
-  name: 'Side by side',
+export const SideBySide: TStory = {
+  name: "Side by side",
   render: () => html`
     <div class="eo-row eo-row--auto" style="--eo-col-min: 20rem">
-      ${sample('light')}
-      ${sample('dark')}
+      ${sample("light")}
+      ${sample("dark")}
     </div>`,
 };

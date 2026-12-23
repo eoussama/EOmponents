@@ -1,8 +1,10 @@
-import { configure } from '@eomponents/core';
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { configure } from "@eoussama/eomponents";
+import { html } from "./shared";
 
-interface TokenArgs {
+
+
+interface ITokenArgs {
   radius: number;
   keyDepth: number;
   blue: string;
@@ -12,39 +14,39 @@ interface TokenArgs {
 
 let restore: (() => void) | undefined;
 
-const meta: Meta<TokenArgs> = {
-  title: 'Foundations/Tokens',
+const meta: Meta<ITokenArgs> = {
+  title: "Foundations/Tokens",
   parameters: {
     docs: {
       description: {
         component:
-          'Every design decision is a custom property, so the library is configurable **at runtime**. The controls below call `configure()` — nothing is recompiled.',
+          "Every design decision is a custom property, so the library is configurable **at runtime**. The controls below call `configure()` — nothing is recompiled.",
       },
     },
   },
   argTypes: {
-    radius: { control: { type: 'range', min: 0, max: 24, step: 1 }, description: '`--eo-radius` (px)' },
-    keyDepth: { control: { type: 'range', min: 0, max: 8, step: 1 }, description: '`--eo-key-depth` (px)' },
-    spacing: { control: { type: 'range', min: 0.5, max: 2, step: 0.25 }, description: '`--eo-space-3` (rem)' },
-    blue: { control: 'color', description: '`--eo-color-blue`' },
+    radius: { control: { type: "range", min: 0, max: 24, step: 1 }, description: "`--eo-radius` (px)" },
+    keyDepth: { control: { type: "range", min: 0, max: 8, step: 1 }, description: "`--eo-key-depth` (px)" },
+    spacing: { control: { type: "range", min: 0.5, max: 2, step: 0.25 }, description: "`--eo-space-3` (rem)" },
+    blue: { control: "color", description: "`--eo-color-blue`" },
     font: {
-      control: 'select',
-      options: ['"Roboto", system-ui, sans-serif', 'Georgia, serif', 'ui-monospace, monospace'],
-      description: '`--eo-font`',
+      control: "select",
+      options: ["\"Roboto\", system-ui, sans-serif", "Georgia, serif", "ui-monospace, monospace"],
+      description: "`--eo-font`",
     },
   },
-  args: { radius: 3, keyDepth: 3, spacing: 1, blue: '#428bca', font: '"Roboto", system-ui, sans-serif' },
+  args: { radius: 3, keyDepth: 3, spacing: 1, blue: "#428bca", font: "\"Roboto\", system-ui, sans-serif" },
 };
 
 export default meta;
-type Story = StoryObj<TokenArgs>;
+type TStory = StoryObj<ITokenArgs>;
 
-export const Playground: Story = {
+export const Playground: TStory = {
   render: ({ radius, keyDepth, spacing, blue, font }) => {
     restore?.();
     restore = configure({
       colors: { blue },
-      tokens: { radius: `${radius}px`, 'radius-lg': `${radius * 3}px`, 'key-depth': `${keyDepth}px`, font },
+      tokens: { "radius": `${radius}px`, "radius-lg": `${radius * 3}px`, "key-depth": `${keyDepth}px`, font },
       spacing: { 3: `${spacing}rem` },
     });
 
@@ -72,31 +74,31 @@ export const Playground: Story = {
 };
 
 const tokens: Array<[string, string]> = [
-  ['--eo-font', 'Font stack for text'],
-  ['--eo-font-mono', 'Font stack for code'],
-  ['--eo-radius', 'Corner radius of controls'],
-  ['--eo-radius-lg', 'Corner radius of surfaces'],
-  ['--eo-key-depth', 'Height of the edge under buttons and keys'],
-  ['--eo-duration', 'Transition duration'],
-  ['--eo-focus', 'Colour of the focus ring'],
-  ['--eo-surface', 'Page background'],
-  ['--eo-surface-2', 'Raised / muted background'],
-  ['--eo-surface-3', 'Tracks and wells'],
-  ['--eo-text', 'Text colour'],
-  ['--eo-text-muted', 'Secondary text colour'],
-  ['--eo-border', 'Border colour'],
-  ['--eo-neutral', 'Face of uncoloured buttons'],
-  ['--eo-space-1 … --eo-space-6', 'Spacing scale'],
+  ["--eo-font", "Font stack for text"],
+  ["--eo-font-mono", "Font stack for code"],
+  ["--eo-radius", "Corner radius of controls"],
+  ["--eo-radius-lg", "Corner radius of surfaces"],
+  ["--eo-key-depth", "Height of the edge under buttons and keys"],
+  ["--eo-duration", "Transition duration"],
+  ["--eo-focus", "Color of the focus ring"],
+  ["--eo-surface", "Page background"],
+  ["--eo-surface-2", "Raised / muted background"],
+  ["--eo-surface-3", "Tracks and wells"],
+  ["--eo-text", "Text color"],
+  ["--eo-text-muted", "Secondary text color"],
+  ["--eo-border", "Border color"],
+  ["--eo-neutral", "Face of uncolored buttons"],
+  ["--eo-space-1 … --eo-space-6", "Spacing scale"],
 ];
 
-export const Reference: Story = {
+export const Reference: TStory = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-table-wrap">
       <table class="eo-table eo-table--striped">
         <thead><tr><th>Custom property</th><th>Purpose</th></tr></thead>
         <tbody>
-          ${tokens.map(([name, purpose]) => `<tr><td><code class="eo-code">${name}</code></td><td>${purpose}</td></tr>`).join('\n')}
+          ${tokens.map(([name, purpose]) => `<tr><td><code class="eo-code">${name}</code></td><td>${purpose}</td></tr>`).join("\n")}
         </tbody>
       </table>
     </div>`,

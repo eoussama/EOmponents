@@ -1,28 +1,33 @@
-import { accentCss, classes, type AlertOptions, type LandlegOptions } from '@eomponents/core';
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { attr, colorArg, html, type WithColor } from './shared';
+import type { IAlertOptions, IColorOnly, ILandlegOptions } from "@eoussama/eomponents";
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { accentCss, classes } from "@eoussama/eomponents";
+import { attr, colorArg, html } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Components/Alert, card & landleg',
+  title: "Components/Alert, card & landleg",
 };
 
 export default meta;
 
-interface AlertArgs extends AlertOptions {
+interface IAlertArgs extends IAlertOptions {
   title: string;
   text: string;
 }
 
-const alert = ({ title = 'Heads up', text = 'Something happened.', ...options }: Partial<AlertArgs>, role = ''): string => html`
-  <div class="${classes.alert(options)}"${attr('style', accentCss(options.color))}${attr('role', role)}>
+function alert({ title = "Heads up", text = "Something happened.", ...options }: Partial<IAlertArgs>, role = ""): string {
+  return html`
+  <div class="${classes.alert(options)}"${attr("style", accentCss(options.color))}${attr("role", role)}>
     <p class="${classes.alertTitle()}">${title}</p>
     ${text}
   </div>`;
+}
 
-export const Alert: StoryObj<AlertArgs> = {
-  argTypes: { ...colorArg, variant: { control: 'inline-radio', options: ['soft', 'solid'] } },
-  args: { title: 'Saved', text: 'Your changes are live.', color: 'success', variant: 'soft' },
-  render: (args) => alert(args, 'status'),
+export const Alert: StoryObj<IAlertArgs> = {
+  argTypes: { ...colorArg, variant: { control: "inline-radio", options: ["soft", "solid"] } },
+  args: { title: "Saved", text: "Your changes are live.", color: "success", variant: "soft" },
+  render: args => alert(args, "status"),
 };
 
 export const Alerts: StoryObj = {
@@ -30,25 +35,25 @@ export const Alerts: StoryObj = {
     controls: { disable: true },
     docs: {
       description: {
-        story: 'Remember the role: `role="alert"` for urgent messages, `role="status"` for polite ones, none for static callouts.',
+        story: "Remember the role: `role=\"alert\"` for urgent messages, `role=\"status\"` for polite ones, none for static callouts.",
       },
     },
   },
   render: () => html`
     <div class="eo-stack" style="max-width: 36rem">
-      ${alert({ title: 'Heads up', text: 'A neutral callout with no colour.' })}
-      ${alert({ title: 'Did you know?', text: 'Tabs are the only component that needs JavaScript.', color: 'info' })}
-      ${alert({ title: 'Saved', text: 'Your changes are live.', color: 'success' }, 'status')}
-      ${alert({ title: 'Payment failed', text: 'Check the card number and try again.', color: 'danger' }, 'alert')}
-      ${alert({ title: 'Maintenance', text: 'Back at 14:00.', color: 'warning', variant: 'solid' })}
+      ${alert({ title: "Heads up", text: "A neutral callout with no color." })}
+      ${alert({ title: "Did you know?", text: "Tabs are the only component that needs JavaScript.", color: "info" })}
+      ${alert({ title: "Saved", text: "Your changes are live.", color: "success" }, "status")}
+      ${alert({ title: "Payment failed", text: "Check the card number and try again.", color: "danger" }, "alert")}
+      ${alert({ title: "Maintenance", text: "Back at 14:00.", color: "warning", variant: "solid" })}
     </div>`,
 };
 
-export const Card: StoryObj<WithColor> = {
+export const Card: StoryObj<IColorOnly> = {
   argTypes: colorArg,
-  args: { color: 'blue' },
+  args: { color: "blue" },
   render: ({ color }) => html`
-    <article class="${classes.card({ color })}"${attr('style', accentCss(color))} style="max-width: 24rem">
+    <article class="${classes.card({ color })}"${attr("style", accentCss(color))} style="max-width: 24rem">
       <h3 class="${classes.cardHeader()}">Card title</h3>
       <div class="${classes.cardBody()}">
         <p>Cards group related content. The accent draws the bar along the top edge.</p>
@@ -60,25 +65,25 @@ export const Card: StoryObj<WithColor> = {
     </article>`,
 };
 
-interface LandlegArgs extends LandlegOptions {
+interface ILandlegArgs extends ILandlegOptions {
   title: string;
   subtitle: string;
 }
 
-export const Landleg: StoryObj<LandlegArgs> = {
+export const Landleg: StoryObj<ILandlegArgs> = {
   parameters: {
-    layout: 'fullscreen',
-    docs: { description: { story: 'The big landing banner. Sizes: `sm` (200px), default (400px), `lg` (600px) and `full` (the viewport).' } },
+    layout: "fullscreen",
+    docs: { description: { story: "The big landing banner. Sizes: `sm` (200px), default (400px), `lg` (600px) and `full` (the viewport)." } },
   },
   argTypes: {
     ...colorArg,
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'full'] },
-    gradient: { control: 'inline-radio', options: [undefined, 'linear', 'radial'] },
-    align: { control: 'inline-radio', options: ['center', 'start'] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg", "full"] },
+    gradient: { control: "inline-radio", options: [undefined, "linear", "radial"] },
+    align: { control: "inline-radio", options: ["center", "start"] },
   },
-  args: { title: 'Vivid lightweight stylesheet', subtitle: 'Flat colours, chunky keys, and nothing you have to fight.', color: 'dark', size: 'md', gradient: 'radial', align: 'center' },
+  args: { title: "Vivid lightweight stylesheet", subtitle: "Flat colors, chunky keys, and nothing you have to fight.", color: "dark", size: "md", gradient: "radial", align: "center" },
   render: ({ title, subtitle, ...options }) => html`
-    <header class="${classes.landleg(options)}"${attr('style', accentCss(options.color))}>
+    <header class="${classes.landleg(options)}"${attr("style", accentCss(options.color))}>
       <h1 class="${classes.landlegTitle()}">${title}</h1>
       <p class="${classes.landlegSubtitle()}">${subtitle}</p>
       <div class="${classes.landlegActions()}">

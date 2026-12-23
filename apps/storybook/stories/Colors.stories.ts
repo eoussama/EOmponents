@@ -1,57 +1,61 @@
-import type { Meta, StoryObj } from '@storybook/html-vite';
-import { html, palette, semantic } from './shared';
+import type { Meta, StoryObj } from "@storybook/html-vite";
+import { html, palette, semantic } from "./shared";
+
+
 
 const meta: Meta = {
-  title: 'Foundations/Colours',
+  title: "Foundations/Colors",
   parameters: {
     controls: { disable: true },
     docs: {
       description: {
         component:
-          'Twelve vivid colours. Each one is a custom property (`--eo-color-<name>`) with a matching, readable text colour (`--eo-on-<name>`) and an accent class (`.eo-<name>`) that any component understands.',
+          "Twelve vivid colors. Each one is a custom property (`--eo-color-<name>`) with a matching, readable text color (`--eo-on-<name>`) and an accent class (`.eo-<name>`) that any component understands.",
       },
     },
   },
 };
 
 export default meta;
-type Story = StoryObj;
+type TStory = StoryObj;
 
-const swatch = (name: string): string => html`
+function swatch(name: string): string {
+  return html`
   <div class="eo-bg-${name}" style="padding: var(--eo-space-3); border-radius: var(--eo-radius-lg); min-height: 5.5rem">
     <strong>${name}</strong><br />
     <code style="font-size: .8em; opacity: .85">.eo-${name}</code>
   </div>`;
+}
 
-export const Palette: Story = {
+export const Palette: TStory = {
   render: () => html`
     <div class="eo-row eo-row--auto" style="--eo-col-min: 9rem">
-      ${palette.map(swatch).join('\n')}
+      ${palette.map(swatch).join("\n")}
     </div>`,
 };
 
-export const SemanticAliases: Story = {
-  name: 'Semantic aliases',
+export const SemanticAliases: TStory = {
+  name: "Semantic aliases",
   parameters: {
     docs: {
       description: {
-        story: 'Aliases point at palette colours and are remapped in Sass: `$semantic: (primary: violet)`.',
+        story: "Aliases point at palette colors and are remapped in Sass: `$semantic: (primary: violet)`.",
       },
     },
   },
   render: () => html`
     <div class="eo-row eo-row--auto" style="--eo-col-min: 9rem">
-      ${semantic.map(swatch).join('\n')}
+      ${semantic.map(swatch).join("\n")}
     </div>`,
 };
 
-export const AnyColour: Story = {
-  name: 'Any colour',
+export const AnyColor: TStory = {
+  name: "Any color",
   parameters: {
     docs: {
       description: {
         story:
-          'Components are not limited to the palette. Set `--eo-accent` to any CSS colour: hover, edge and text colours are derived from it in the browser.',
+          "Components are not limited to the palette. Set `--eo-accent` to any CSS color: hover, edge and text colors are derived from it in the browser.",
       },
     },
   },
@@ -61,6 +65,6 @@ export const AnyColour: Story = {
       <button class="eo-btn" style="--eo-accent: rebeccapurple">rebeccapurple</button>
       <button class="eo-btn" style="--eo-accent: oklch(0.85 0.18 95)">oklch(0.85 0.18 95)</button>
       <span class="eo-cig eo-cig--round" style="--eo-accent: hotpink">hotpink</span>
-      <input type="checkbox" class="eo-checkbox" style="--eo-accent: #0d9488" checked aria-label="Custom colour" />
+      <input type="checkbox" class="eo-checkbox" style="--eo-accent: #0d9488" checked aria-label="Custom color" />
     </div>`,
 };
