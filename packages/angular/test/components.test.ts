@@ -283,6 +283,8 @@ describe("surfaces", () => {
     expect([...alert.classList].sort().join(" ")).toBe("eo-alert eo-danger");
     expect($(alert, ".eo-alert__title").textContent).toBe("Failed");
     expect(alert.textContent).toContain("Try again.");
+    // Would show up as a tooltip, and be read out twice.
+    expect(alert.hasAttribute("title")).toBe(false);
 
     expect([...$(root, "article").classList].sort().join(" ")).toBe("eo-blue eo-card");
     expect($(root, "h3").className).toBe("eo-card__header");

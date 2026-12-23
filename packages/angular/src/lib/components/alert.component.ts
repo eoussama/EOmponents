@@ -2,7 +2,7 @@ import type { IAlertOptions } from "@eoussama/eomponents";
 import { ChangeDetectionStrategy, Component, computed, input } from "@angular/core";
 import { classes } from "@eoussama/eomponents";
 
-import { EoAccent } from "../directives";
+import { EoTitled } from "../directives";
 
 
 
@@ -27,9 +27,8 @@ import { EoAccent } from "../directives";
     <ng-content />
   `,
 })
-export class EoAlert extends EoAccent {
+export class EoAlert extends EoTitled {
   readonly variant = input<IAlertOptions["variant"]>();
-  readonly title = input<string>();
 
   protected readonly hostClass = computed(() =>
     classes.alert({ color: this.color(), variant: this.variant() }),

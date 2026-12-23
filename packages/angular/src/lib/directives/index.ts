@@ -16,3 +16,4 @@ export * from "./select.directive";
 export * from "./spinner.directive";
 export * from "./switch.directive";
 export * from "./tabs.directive";
+export * from "./titled.directive";

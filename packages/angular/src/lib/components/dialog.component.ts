@@ -2,7 +2,7 @@ import type { TEoSize } from "@eoussama/eomponents";
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject, input, model, output } from "@angular/core";
 import { classes, isBackdropClick, syncDialog } from "@eoussama/eomponents";
 
-import { EoAccent } from "../directives";
+import { EoTitled } from "../directives";
 import { uniqueId } from "../helpers";
 
 
@@ -47,7 +47,7 @@ import { uniqueId } from "../helpers";
     <ng-content select="[eoDialogFooter]" />
   `,
 })
-export class EoDialog extends EoAccent {
+export class EoDialog extends EoTitled {
   protected readonly element = inject<ElementRef<HTMLDialogElement>>(ElementRef).nativeElement;
   protected readonly titleId = uniqueId("dialog-title");
 
@@ -56,11 +56,6 @@ export class EoDialog extends EoAccent {
    * Whether the dialog is shown. Two-way bindable.
    */
   readonly open = model(false);
-  /**
-   * @description
-   * Heading, and the dialog's accessible name.
-   */
-  readonly title = input<string>();
   readonly size = input<TEoSize>();
   /**
    * @description
