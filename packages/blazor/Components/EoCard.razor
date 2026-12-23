@@ -5,7 +5,7 @@
          style="@(Eo.StyleOf(Color, Attributes))">
     @if (!string.IsNullOrEmpty(Title))
     {
-        <h3 class="@(Eo.Element("card", "header"))">@Title</h3>
+        <h3 class="@(Eo.Element("card", "header"))" aria-level="@(Level == 3 ? null : Level)">@Title</h3>
     }
     <div class="@(Eo.Element("card", "body"))">@ChildContent</div>
     @if (Footer is not null)
@@ -19,6 +19,9 @@
     [Parameter] public string? Color { get; set; }
 
     [Parameter] public string? Title { get; set; }
+
+    /// <summary>Level of the heading, 3 by default. Pick the one that follows the heading above the card.</summary>
+    [Parameter] public int Level { get; set; } = 3;
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
 

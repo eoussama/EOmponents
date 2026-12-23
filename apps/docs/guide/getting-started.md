@@ -101,7 +101,7 @@ Each package wraps the same markup with components that feel native there.
 | `@eoussama/eomponents-vue` | Vue 3.5+ | [Vue](/frameworks/vue) |
 | `@eoussama/eomponents-svelte` | Svelte 5 | [Svelte](/frameworks/svelte) |
 | `@eoussama/eomponents-angular` | Angular 22+ | [Angular](/frameworks/angular) |
-| `EOmponents.Blazor` | .NET 8+ | [.NET (Blazor)](/frameworks/blazor) |
+| `EOmponents.Blazor` | .NET 10+ | [.NET (Blazor)](/frameworks/blazor) |
 
 ## Layered or unlayered?
 

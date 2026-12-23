@@ -1,11 +1,14 @@
 @namespace EOmponents.Blazor
 
-<button @attributes="Attributes"
+<button aria-disabled="@(Loading ? "true" : null)"
+        @attributes="Attributes"
         type="@Type"
         class="@(Eo.Join(Eo.Block("btn", Color, ("invert", Variant == "invert"), ("ghost", Variant == "ghost"), ("flat", Variant == "flat"), ("sm", Size == "sm"), ("lg", Size == "lg"), ("block", Block), ("icon", Icon)), Eo.ClassOf(Attributes)))"
         style="@(Eo.StyleOf(Color, Attributes))"
         aria-busy="@(Loading ? "true" : null)"
-        @onclick="OnClick">
+        @onclick="HandleClick"
+        @onclick:preventDefault="Loading"
+        @onclick:stopPropagation="Loading">
     @ChildContent
 </button>
 
@@ -25,7 +28,7 @@
     /// <summary>Square, for a single icon.</summary>
     [Parameter] public bool Icon { get; set; }
 
-    /// <summary>Shows a spinner and blocks interaction while keeping the button's size.</summary>
+    /// <summary>Shows a spinner and ignores clicks, while keeping the button's size and focus.</summary>
     [Parameter] public bool Loading { get; set; }
 
     [Parameter] public string Type { get; set; } = "button";
@@ -36,4 +39,6 @@
 
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? Attributes { get; set; }
+
+    private Task HandleClick(MouseEventArgs args) => Loading ? Task.CompletedTask : OnClick.InvokeAsync(args);
 }

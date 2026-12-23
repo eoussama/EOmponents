@@ -24,6 +24,7 @@
     "lint": "dx lint",
     "lint:fix": "dx fix",
     "test": "pnpm -r test",
+    "test:blazor": "dotnet run --project packages/blazor/test",
     "e2e": "pnpm --filter @eoussama/eomponents-examples e2e",
     "a11y": "pnpm --filter @eoussama/eomponents-storybook a11y",
     "check": "pnpm audit && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm storybook:build && pnpm docs:build",

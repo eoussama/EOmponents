@@ -1,16 +1,18 @@
 @namespace EOmponents.Blazor
 
-<label class="@(Eo.Join(Eo.Block("check", null, ("sm", Size == "sm"), ("lg", Size == "lg")), Class))">
+<label class="@(Eo.Join(Eo.Block("check", null, ("sm", Size == "sm"), ("lg", Size == "lg")), Class))"
+       style="@Style">
     <input @attributes="Attributes"
            type="checkbox"
            class="@(Eo.Block("checkbox", Color))"
            style="@(Eo.Accent(Color))"
-           checked="@Checked"
-           @onchange="OnChange" />
+           @bind:get="Checked"
+           @bind:set="OnChange" />
     @ChildContent
 </label>
 
 @code {
+    /// <summary>A palette name, a semantic alias or any CSS color.</summary>
     [Parameter] public string? Color { get; set; }
 
     /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>
@@ -18,6 +20,9 @@
 
     /// <summary>Extra classes for the label.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>Extra styles for the label.</summary>
+    [Parameter] public string? Style { get; set; }
 
     [Parameter] public bool Checked { get; set; }
 
@@ -30,9 +35,9 @@
     [Parameter(CaptureUnmatchedValues = true)]
     public IReadOnlyDictionary<string, object>? Attributes { get; set; }
 
-    private async Task OnChange(ChangeEventArgs args)
+    private async Task OnChange(bool value)
     {
-        Checked = args.Value is true;
+        Checked = value;
         await CheckedChanged.InvokeAsync(Checked);
     }
 }

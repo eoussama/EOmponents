@@ -1,16 +1,18 @@
 @namespace EOmponents.Blazor
 
-<div class="@(Eo.Join(Eo.Block("field", Color, ("block", Block), ("invalid", HasError)), Class)" style="@Eo.Accent(Color))">
+<div class="@(Eo.Join(Eo.Block("field", Color, ("block", Block), ("invalid", HasError)), Class))"
+     style="@(Eo.StyleOf(Color, Style))">
     <div class="@(Eo.Element("field", "box"))">
         <input @attributes="Attributes"
                id="@ControlId"
                type="@Type"
                class="@(Eo.Element("field", "input"))"
                placeholder="@Placeholder"
-               value="@Value"
-               aria-invalid="@(HasError ? "true" : null)"
-               aria-describedby="@(Message is null ? null : MessageId)"
-               @oninput="OnInput" />
+               aria-invalid="@(HasError ? "true" : Eo.Attribute(Attributes, "aria-invalid"))"
+               aria-describedby="@DescribedBy"
+               @bind:get="Value"
+               @bind:set="OnInput"
+               @bind:event="oninput" />
         <label class="@(Eo.Element("field", "label"))" for="@ControlId">@Label</label>
     </div>
     @if (Message is not null)
@@ -31,6 +33,7 @@
     /// <summary>Error message. Marks the control invalid and replaces the hint.</summary>
     [Parameter] public string? Error { get; set; }
 
+    /// <summary>A palette name, a semantic alias or any CSS color.</summary>
     [Parameter] public string? Color { get; set; }
 
     /// <summary>Stretch to the container's width.</summary>
@@ -46,6 +49,9 @@
     /// <summary>Extra classes for the wrapper.</summary>
     [Parameter] public string? Class { get; set; }
 
+    /// <summary>Extra styles for the wrapper.</summary>
+    [Parameter] public string? Style { get; set; }
+
     [Parameter] public string? Value { get; set; }
 
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
@@ -59,9 +65,18 @@
     private bool HasError => !string.IsNullOrEmpty(Error);
     private string? Message => HasError ? Error : string.IsNullOrEmpty(Hint) ? null : Hint;
 
-    private async Task OnInput(ChangeEventArgs args)
+    private string? DescribedBy
     {
-        Value = args.Value?.ToString();
+        get
+        {
+            var ids = Eo.Join(Eo.Attribute(Attributes, "aria-describedby"), Message is null ? null : MessageId);
+            return ids.Length == 0 ? null : ids;
+        }
+    }
+
+    private async Task OnInput(string? value)
+    {
+        Value = value;
         await ValueChanged.InvokeAsync(Value);
     }
 }

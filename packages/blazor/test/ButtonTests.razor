@@ -1,0 +1,65 @@
+@inherits BunitContext
+
+@code {
+    [Fact]
+    public void Writes_the_classes_of_the_stylesheet()
+    {
+        var button = Render(@<EoButton Color="blue" Variant="ghost" Size="lg" class="mine">Save</EoButton>);
+
+        button.MarkupMatches(@<button type="button" class="eo-btn eo-btn--ghost eo-btn--lg eo-blue mine">Save</button>);
+    }
+
+    [Fact]
+    public void Passes_any_css_color_as_the_accent()
+    {
+        var button = Render(@<EoButton Color="#0d9488" style="margin: 0">Save</EoButton>);
+
+        button.MarkupMatches(@<button type="button" class="eo-btn" style="--eo-accent: #0d9488; margin: 0">Save</button>);
+    }
+
+    [Fact]
+    public void Calls_both_spellings_of_the_click_handler()
+    {
+        var clicks = 0;
+
+        Render(@<EoButton OnClick="() => clicks++">Save</EoButton>).Find("button").Click();
+        Render(@<EoButton @onclick="() => clicks++">Save</EoButton>).Find("button").Click();
+
+        Assert.Equal(2, clicks);
+    }
+
+    [Fact]
+    public void Ignores_clicks_while_loading()
+    {
+        var clicks = 0;
+        var button = Render(@<EoButton Loading OnClick="() => clicks++">Save</EoButton>).Find("button");
+
+        button.Click();
+
+        Assert.Equal(0, clicks);
+        Assert.Equal("true", button.GetAttribute("aria-busy"));
+        Assert.Equal("true", button.GetAttribute("aria-disabled"));
+        Assert.False(button.HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Passes_other_attributes_to_the_button()
+    {
+        var button = Render(@<EoButton Type="submit" disabled aria-label="Save">S</EoButton>).Find("button");
+
+        Assert.Equal("submit", button.GetAttribute("type"));
+        Assert.Equal("Save", button.GetAttribute("aria-label"));
+        Assert.True(button.HasAttribute("disabled"));
+    }
+
+    [Fact]
+    public void Groups_keys_in_a_piano()
+    {
+        Render(@<EoPiano Color="red" Vertical aria-label="Alignment"><EoButton>Left</EoButton></EoPiano>).MarkupMatches(
+            @<div role="group" aria-label="Alignment" class="eo-piano eo-piano--vertical eo-red">
+                <button type="button" class="eo-btn">Left</button>
+            </div>);
+
+        Assert.Equal("toolbar", Render(@<EoPiano role="toolbar" />).Find("div").GetAttribute("role"));
+    }
+}

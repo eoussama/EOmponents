@@ -1,19 +1,31 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>EOmponents.Blazor</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Parameters whose name says it all have no comment. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- The tests are a project of their own. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);test/**;node_modules/**;package.json</DefaultItemExcludes>
+  </PropertyGroup>
 
+  <PropertyGroup>
     <PackageId>EOmponents.Blazor</PackageId>
     <Version>2.0.0</Version>
     <Authors>Oussama Essamadi</Authors>
     <Description>Blazor components for EOmponents, the vivid lightweight stylesheet.</Description>
+    <PackageTags>blazor;razor;css;components;ui;stylesheet;eomponents</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/eoussama/eomponents</PackageProjectUrl>
+    <PackageProjectUrl>https://eomponents.ouss.es/frameworks/blazor</PackageProjectUrl>
+    <PackageReleaseNotes>https://github.com/eoussama/eomponents/releases/tag/v$(Version)</PackageReleaseNotes>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/eoussama/eomponents</RepositoryUrl>
-    <PackageTags>blazor;css;components;eomponents</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,7 +33,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="8.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="../../assets/logo.png" Pack="true" PackagePath="icon.png" />
   </ItemGroup>
 
   <!-- The stylesheet is produced by the JavaScript build and copied into wwwroot. -->

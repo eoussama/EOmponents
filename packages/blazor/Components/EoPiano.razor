@@ -1,7 +1,7 @@
 @namespace EOmponents.Blazor
 
-<div @attributes="Attributes"
-     role="group"
+<div role="group"
+     @attributes="Attributes"
      class="@(Eo.Join(Eo.Block("piano", Color, ("vertical", Vertical), ("block", Block)), Eo.ClassOf(Attributes)))"
      style="@(Eo.StyleOf(Color, Attributes))">
     @ChildContent

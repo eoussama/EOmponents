@@ -1,9 +1,10 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 namespace EOmponents.Blazor;
 
 /// <summary>
-/// Class-name helpers shared by the components — the C# counterpart of
+/// Class-name helpers shared by the components, the C# counterpart of
 /// <c>classes</c> in <c>@eoussama/eomponents</c>. Useful in your own markup too:
 /// <c>&lt;a class="@Eo.Block("btn", "blue", ("lg", true))"&gt;</c>.
 /// </summary>
@@ -55,15 +56,25 @@ public static partial class Eo
     public static string Join(params object?[] values) =>
         string.Join(' ', values.Select(value => value?.ToString()).Where(value => !string.IsNullOrWhiteSpace(value)));
 
+    /// <summary>Reads an attribute a caller passed through unmatched attributes.</summary>
+    internal static string? Attribute(IReadOnlyDictionary<string, object>? attributes, string name) =>
+        attributes?.GetValueOrDefault(name)?.ToString();
+
     /// <summary>Reads the <c>class</c> a caller passed through unmatched attributes.</summary>
-    internal static object? ClassOf(IReadOnlyDictionary<string, object>? attributes) =>
-        attributes is not null && attributes.TryGetValue("class", out var value) ? value : null;
+    internal static string? ClassOf(IReadOnlyDictionary<string, object>? attributes) =>
+        Attribute(attributes, "class");
 
     /// <summary>Merges the accent with a <c>style</c> a caller passed through unmatched attributes.</summary>
-    internal static string? StyleOf(string? color, IReadOnlyDictionary<string, object>? attributes)
+    internal static string? StyleOf(string? color, IReadOnlyDictionary<string, object>? attributes) =>
+        StyleOf(color, Attribute(attributes, "style"));
+
+    /// <summary>Merges the accent with the caller's own style.</summary>
+    internal static string? StyleOf(string? color, string? style)
     {
-        var own = attributes is not null && attributes.TryGetValue("style", out var value) ? value?.ToString() : null;
-        var merged = string.Join("; ", new[] { Accent(color), own }.Where(part => !string.IsNullOrWhiteSpace(part)));
+        var merged = string.Join("; ", new[] { Accent(color), style }.Where(part => !string.IsNullOrWhiteSpace(part)));
         return merged.Length == 0 ? null : merged;
     }
+
+    /// <summary>Writes a number the way HTML reads it, whatever the culture of the app.</summary>
+    internal static string? Number(double? value) => value?.ToString(CultureInfo.InvariantCulture);
 }

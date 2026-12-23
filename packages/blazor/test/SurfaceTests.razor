@@ -1,0 +1,41 @@
+@inherits BunitContext
+
+@code {
+    [Fact]
+    public void Renders_a_card()
+    {
+        Render(
+            @<EoCard Title="Plan" Color="blue">
+                <ChildContent>Ten seats</ChildContent>
+                <Footer>Upgrade</Footer>
+            </EoCard>).MarkupMatches(
+            @<article class="eo-card eo-blue">
+                <h3 class="eo-card__header">Plan</h3>
+                <div class="eo-card__body">Ten seats</div>
+                <footer class="eo-card__footer">Upgrade</footer>
+            </article>);
+    }
+
+    [Fact]
+    public void Tells_the_level_of_the_card_heading()
+    {
+        Assert.Equal("2", Render(@<EoCard Title="Plan" Level="2" />).Find("h3").GetAttribute("aria-level"));
+    }
+
+    [Fact]
+    public void Renders_a_disclosure()
+    {
+        Render(@<EoDisclosure Summary="Shipping" Color="green" Name="faq" Open>Two days</EoDisclosure>).MarkupMatches(
+            @<details class="eo-disclosure eo-green" name="faq" open>
+                <summary>Shipping</summary>
+                <div class="eo-disclosure__body">Two days</div>
+            </details>);
+    }
+
+    [Fact]
+    public void Renders_a_cig()
+    {
+        Render(@<EoCig Color="red" Variant="invert" Size="lg" Round>new</EoCig>).MarkupMatches(
+            @<span class="eo-cig eo-cig--invert eo-cig--round eo-cig--lg eo-red">new</span>);
+    }
+}

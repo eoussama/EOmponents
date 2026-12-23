@@ -1,12 +1,13 @@
 @namespace EOmponents.Blazor
 
-<span @attributes="Attributes"
-      role="status"
+<span role="status"
       aria-label="@Label"
+      @attributes="Attributes"
       class="@(Eo.Join(Eo.Block("spinner", Color, ("sm", Size == "sm"), ("lg", Size == "lg")), Eo.ClassOf(Attributes)))"
       style="@(Eo.StyleOf(Color, Attributes))"></span>
 
 @code {
+    /// <summary>A palette name, a semantic alias or any CSS color.</summary>
     [Parameter] public string? Color { get; set; }
 
     /// <summary><c>sm</c>, <c>md</c> (default) or <c>lg</c>.</summary>

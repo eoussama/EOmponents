@@ -120,7 +120,7 @@ Version 2 is a rewrite of the original Less stylesheet. The look carries over; t
 
 ## Development
 
-Requires [Node.js](https://nodejs.org) 24 or later and [pnpm](https://pnpm.io).
+Requires [Node.js](https://nodejs.org) 24 or later and [pnpm](https://pnpm.io). Only the Blazor library also needs the [.NET](https://dotnet.microsoft.com) 10 SDK.
 
 ```bash
 pnpm install
@@ -136,6 +136,7 @@ pnpm build
 | `pnpm build`                             | Build the packages, the core first.                                                                |
 | `pnpm typecheck`                         | Type-check every package. Needs a build: the bindings are checked against the built core.          |
 | `pnpm test`                              | Run every test suite. Needs a build too.                                                           |
+| `pnpm test:blazor`                       | Compile and test the Blazor library with the .NET SDK. Needs a build too.                          |
 | `pnpm e2e`                               | Drive the four framework examples in your installed Chrome or Edge.                                |
 | `pnpm a11y`                              | Check the accessibility of every story in the same browser. Needs `pnpm storybook:build`.          |
 | `pnpm storybook`, `pnpm storybook:build` | Run or build Storybook.                                                                            |
@@ -154,7 +155,7 @@ packages/
   vue/        src/  test/
   svelte/     src/lib/  test/
   angular/    src/  test/
-  blazor/     Components/
+  blazor/     Components/  test/
 apps/
   docs/       guide/  components/  frameworks/  reference/
   storybook/  stories/  scripts/a11y.mjs

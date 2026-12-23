@@ -37,6 +37,15 @@ jobs:
     - name: Check
       run: pnpm check
 
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+
+    # Needs the stylesheet the step above built.
+    - name: Test Blazor
+      run: pnpm test:blazor
+
     - name: Accessibility Check
       run: pnpm a11y
 

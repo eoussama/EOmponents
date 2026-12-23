@@ -3,10 +3,11 @@
 <progress @attributes="Attributes"
           class="@(Eo.Join(Eo.Block("progress", Color), Eo.ClassOf(Attributes)))"
           style="@(Eo.StyleOf(Color, Attributes))"
-          value="@Value"
-          max="@Max"></progress>
+          value="@(Eo.Number(Value))"
+          max="@(Eo.Number(Max))"></progress>
 
 @code {
+    /// <summary>A palette name, a semantic alias or any CSS color.</summary>
     [Parameter] public string? Color { get; set; }
 
     /// <summary>Leave unset for the indeterminate animation.</summary>

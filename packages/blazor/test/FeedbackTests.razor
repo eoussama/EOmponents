@@ -1,0 +1,46 @@
+@inherits BunitContext
+
+@code {
+    [Fact]
+    public void Renders_an_alert()
+    {
+        Render(@<EoAlert Color="danger" Variant="solid" Title="Payment failed" role="alert">Try again.</EoAlert>).MarkupMatches(
+            @<div role="alert" class="eo-alert eo-alert--solid eo-danger">
+                <p class="eo-alert__title">Payment failed</p>
+                Try again.
+            </div>);
+    }
+
+    [Fact]
+    public void Writes_numbers_the_way_html_reads_them()
+    {
+        var culture = CultureInfo.CurrentCulture;
+
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("fr-FR");
+
+            Render(@<EoProgress Color="blue" Value="12.5" aria-label="Upload" />).MarkupMatches(
+                @<progress aria-label="Upload" class="eo-progress eo-blue" value="12.5" max="100"></progress>);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+    }
+
+    [Fact]
+    public void Leaves_the_value_out_while_the_progress_is_unknown()
+    {
+        Assert.False(Render(@<EoProgress />).Find("progress").HasAttribute("value"));
+    }
+
+    [Fact]
+    public void Announces_a_spinner()
+    {
+        Render(@<EoSpinner Size="sm" />).MarkupMatches(
+            @<span role="status" aria-label="Loading" class="eo-spinner eo-spinner--sm"></span>);
+
+        Assert.Equal("Saving", Render(@<EoSpinner aria-label="Saving" />).Find("span").GetAttribute("aria-label"));
+    }
+}
