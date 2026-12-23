@@ -20,24 +20,37 @@
 
 @if config.enabled(tabs) {
   @include eo.component(tabs) {
-    @include eo.accent(eo.token(text), eo.token(surface));
+    @include eo.accent(eo.token(text), false);
 
     #{eo.prop(tabs-accent)}: #{eo.token(a)};
+    #{eo.prop(tabs-rest)}: transparent;
 
     display: flex;
     flex-direction: column;
+
+    // Only system colors survive here: without them every tab looks selected.
+    @media (forced-colors: active) {
+      #{eo.prop(tabs-accent)}: Highlight;
+      #{eo.prop(tabs-rest)}: Canvas;
+    }
 
     &__list {
       display: flex;
       gap: eo.space(1);
       overflow-x: auto;
-      border-block-end: 2px solid eo.token(border);
+      // A shadow, not a border: a list that scrolls clips whatever overlaps its
+      // border, which would hide most of the selected tab's indicator.
+      box-shadow: inset 0 -2px 0 eo.token(border);
       scrollbar-width: thin;
+
+      @media (forced-colors: active) {
+        border-block-end: 2px solid;
+      }
     }
 
     &__tab {
       flex: none;
-      margin: 0 0 -2px;
+      margin: 0;
       padding: eo.space(2) eo.space(3);
       font: inherit;
       font-weight: 700;
@@ -48,7 +61,7 @@
       cursor: pointer;
       background: transparent;
       border: 0;
-      border-block-end: eo.token(key-depth) solid transparent;
+      border-block-end: eo.token(key-depth) solid eo.token(tabs-rest);
       border-radius: eo.token(radius) eo.token(radius) 0 0;
       @include eo.motion(color, background-color, border-color);
 
@@ -111,20 +124,25 @@
       flex: none;
       flex-direction: column;
       overflow: visible;
+      box-shadow: none;
       border-block-end: 0;
       border-inline-end: 2px solid eo.token(border);
     }
 
     &--vertical &__tab {
-      margin: 0;
       margin-inline-end: -2px;
       text-align: start;
       border-block-end: 0;
-      border-inline-end: eo.token(key-depth) solid transparent;
+      border-inline-end: eo.token(key-depth) solid eo.token(tabs-rest);
       border-radius: eo.token(radius) 0 0 eo.token(radius);
 
       &[aria-selected="true"] {
         border-inline-end-color: eo.token(tabs-accent);
+      }
+
+      // The resting edge is opaque here, and would cover the list's own.
+      @media (forced-colors: active) {
+        margin-inline-end: 0;
       }
     }
 
