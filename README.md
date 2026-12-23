@@ -160,6 +160,8 @@ apps/
   docs/       guide/  components/  frameworks/  reference/
   storybook/  stories/  scripts/a11y.mjs
   examples/   one page per framework, e2e.mjs
+config/       shared TypeScript options
+scripts/      release notes, browser launcher
 ```
 
 ### Publishing the site
