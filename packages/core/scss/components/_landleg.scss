@@ -19,7 +19,8 @@
     align-items: center;
     justify-content: center;
     min-height: 400px;
-    padding: eo.space(5) clamp(1.25rem, 8vw, 9.5rem);
+    // A share of the container: a banner may sit in a column.
+    padding: eo.space(5) clamp(1.25rem, 8%, 9.5rem);
     overflow: hidden;
     color: eo.token(on-a);
     text-align: center;
