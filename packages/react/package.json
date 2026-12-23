@@ -1,51 +1,68 @@
 {
-  "name": "@eomponents/react",
-  "version": "2.0.0-alpha.0",
+  "name": "@eoussama/eomponents-react",
+  "type": "module",
+  "version": "2.0.0",
   "description": "React components for EOmponents.",
-  "license": "Apache-2.0",
   "author": "Oussama Essamadi",
-  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "license": "Apache-2.0",
+  "funding": "https://github.com/sponsors/eoussama",
+  "homepage": "https://github.com/eoussama/eomponents#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "url": "git+https://github.com/eoussama/eomponents.git",
     "directory": "packages/react"
   },
-  "keywords": ["eomponents", "react", "components", "css"],
-  "type": "module",
+  "bugs": {
+    "url": "https://github.com/eoussama/eomponents/issues"
+  },
+  "keywords": [
+    "eomponents",
+    "react",
+    "components",
+    "css"
+  ],
   "sideEffects": false,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
-  "dependencies": {
-    "@eomponents/core": "workspace:*"
-  },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
   },
+  "dependencies": {
+    "@eoussama/eomponents": "workspace:^"
+  },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
-    "typescript": "~6.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2"
   },
   "publishConfig": {

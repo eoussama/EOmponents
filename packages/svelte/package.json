@@ -1,20 +1,28 @@
 {
-  "name": "@eomponents/svelte",
-  "version": "2.0.0-alpha.0",
+  "name": "@eoussama/eomponents-svelte",
+  "type": "module",
+  "version": "2.0.0",
   "description": "Svelte 5 components for EOmponents.",
-  "license": "Apache-2.0",
   "author": "Oussama Essamadi",
-  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "license": "Apache-2.0",
+  "funding": "https://github.com/sponsors/eoussama",
+  "homepage": "https://github.com/eoussama/eomponents#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "url": "git+https://github.com/eoussama/eomponents.git",
     "directory": "packages/svelte"
   },
-  "keywords": ["eomponents", "svelte", "components", "css"],
-  "type": "module",
+  "bugs": {
+    "url": "https://github.com/eoussama/eomponents/issues"
+  },
+  "keywords": [
+    "eomponents",
+    "svelte",
+    "components",
+    "css"
+  ],
   "sideEffects": false,
   "svelte": "./dist/src/index.js",
-  "types": "./dist/types/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -23,17 +31,21 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "README.md",
+    "dist"
+  ],
   "scripts": {
     "build": "svelte-package --input src/lib --output dist",
     "typecheck": "svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run"
   },
-  "dependencies": {
-    "@eomponents/core": "workspace:*"
-  },
   "peerDependencies": {
     "svelte": ">=5.20"
+  },
+  "dependencies": {
+    "@eoussama/eomponents": "workspace:^"
   },
   "devDependencies": {
     "@sveltejs/package": "^4.0.1",
@@ -42,7 +54,7 @@
     "jsdom": "^31.3.0",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
-    "typescript": "~6.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
   },

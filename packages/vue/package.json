@@ -1,21 +1,27 @@
 {
-  "name": "@eomponents/vue",
-  "version": "2.0.0-alpha.0",
+  "name": "@eoussama/eomponents-vue",
+  "type": "module",
+  "version": "2.0.0",
   "description": "Vue 3 components for EOmponents.",
-  "license": "Apache-2.0",
   "author": "Oussama Essamadi",
-  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "license": "Apache-2.0",
+  "funding": "https://github.com/sponsors/eoussama",
+  "homepage": "https://github.com/eoussama/eomponents#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "url": "git+https://github.com/eoussama/eomponents.git",
     "directory": "packages/vue"
   },
-  "keywords": ["eomponents", "vue", "components", "css"],
-  "type": "module",
+  "bugs": {
+    "url": "https://github.com/eoussama/eomponents/issues"
+  },
+  "keywords": [
+    "eomponents",
+    "vue",
+    "components",
+    "css"
+  ],
   "sideEffects": false,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -24,23 +30,29 @@
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "README.md",
+    "dist"
+  ],
   "scripts": {
-    "build": "vite build && vue-tsc -p tsconfig.build.json",
+    "build": "vite build && vue-tsc -p tsconfig.build.json && node scripts/fix-types.mjs",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run"
   },
-  "dependencies": {
-    "@eomponents/core": "workspace:*"
-  },
   "peerDependencies": {
     "vue": ">=3.5"
+  },
+  "dependencies": {
+    "@eoussama/eomponents": "workspace:^"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
     "@vue/test-utils": "^2.6.0",
     "jsdom": "^31.3.0",
-    "typescript": "~6.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2",
     "vue": "^3.5.48",

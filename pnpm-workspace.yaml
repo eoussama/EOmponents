@@ -1,9 +1,34 @@
+minimumReleaseAgeExcludePrune: true
+
+trustPolicy: no-downgrade
+
+# Published by its usual maintainer in 2024, without the provenance of the release before it. svelte-check needs it.
+trustPolicyExclude:
+  - chokidar@4.0.3
+
+shellEmulator: true
+
 packages:
   - "packages/*"
   - "apps/*"
 
-onlyBuiltDependencies:
-  - esbuild
-  - "@parcel/watcher"
-  - lmdb
-  - msgpackr-extract
+overrides:
+  # Transitive dev dependencies whose own ranges stop short of the patched release:
+  # - katex (GHSA-238p-pmpm-9mq7), through the Markdown linting in @eoussama/dx.
+  # - glob (GHSA-qxr8-q827-836c) and minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4),
+  #   through js-beautify, in @vue/test-utils.
+  glob@>=13.0.5 <14.0.6: ^14.0.6
+  katex@>=0.11.0 <0.18.2: ^0.18.2
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
+
+  # VitePress 1 asks for Vite 5, whose last releases fail the trust policy above.
+  # It cannot go past Vite 7: Vite 8 drops the lean page chunks VitePress adds to
+  # the bundle, so the site builds and then fails to hydrate.
+  vitepress>@vitejs/plugin-vue: ^6.1.2
+  vitepress>vite: ^7.3.8
+
+allowBuilds:
+  "@parcel/watcher": true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true

@@ -1,16 +1,16 @@
 {
-  "name": "@eomponents/storybook",
-  "version": "2.0.0-alpha.0",
+  "name": "@eoussama/eomponents-storybook",
+  "type": "module",
   "private": true,
   "description": "Storybook for the EOmponents stylesheet.",
-  "type": "module",
   "scripts": {
     "dev": "storybook dev -p 6006 --no-open",
     "build": "storybook build -o storybook-static",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@eomponents/core": "workspace:*"
+    "@eoussama/core": "^0.1.2",
+    "@eoussama/eomponents": "workspace:^"
   },
   "devDependencies": {
     "@storybook/addon-a11y": "^11.1.0",
@@ -18,7 +18,7 @@
     "@storybook/addon-themes": "^11.1.0",
     "@storybook/html-vite": "^11.1.0",
     "storybook": "^11.1.0",
-    "typescript": "~6.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.5"
   }
 }

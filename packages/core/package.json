@@ -1,17 +1,19 @@
 {
-  "name": "@eomponents/core",
-  "version": "2.0.0-alpha.0",
+  "name": "@eoussama/eomponents",
+  "type": "module",
+  "version": "2.0.0",
   "description": "Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime.",
-  "license": "Apache-2.0",
   "author": "Oussama Essamadi",
-  "homepage": "https://github.com/eoussama/EOmponents#readme",
+  "license": "Apache-2.0",
+  "funding": "https://github.com/sponsors/eoussama",
+  "homepage": "https://github.com/eoussama/eomponents#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/eoussama/EOmponents.git",
+    "url": "git+https://github.com/eoussama/eomponents.git",
     "directory": "packages/core"
   },
   "bugs": {
-    "url": "https://github.com/eoussama/EOmponents/issues"
+    "url": "https://github.com/eoussama/eomponents/issues"
   },
   "keywords": [
     "eomponents",
@@ -23,33 +25,35 @@
     "design-tokens",
     "theming"
   ],
-  "type": "module",
   "sideEffects": [
     "**/*.css",
     "**/*.scss",
     "./dist/auto.*",
     "./dist/eomponents.global.js",
-    "./src/auto-entry.ts",
+    "./src/auto.ts",
     "./src/global.ts"
   ],
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "style": "./dist/css/eomponents.css",
-  "sass": "./scss/_index.scss",
-  "unpkg": "./dist/eomponents.global.js",
-  "jsdelivr": "./dist/eomponents.global.js",
   "exports": {
     ".": {
       "sass": "./scss/_index.scss",
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./auto": {
-      "types": "./dist/auto.d.ts",
-      "import": "./dist/auto.js",
-      "require": "./dist/auto.cjs"
+      "import": {
+        "types": "./dist/auto.d.ts",
+        "default": "./dist/auto.js"
+      },
+      "require": {
+        "types": "./dist/auto.d.cts",
+        "default": "./dist/auto.cjs"
+      }
     },
     "./css": {
       "types": "./css.d.ts",
@@ -79,19 +83,33 @@
     },
     "./package.json": "./package.json"
   },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "style": "./dist/css/eomponents.css",
+  "sass": "./scss/_index.scss",
+  "unpkg": "./dist/eomponents.global.js",
+  "jsdelivr": "./dist/eomponents.global.js",
+  "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "scss",
+    "README.md",
     "css.d.ts",
-    "README.md"
+    "dist",
+    "scss"
   ],
   "scripts": {
-    "build": "pnpm build:css && pnpm build:js",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "pnpm clean && pnpm build:css && pnpm build:js",
     "build:css": "node scripts/build-css.mjs",
     "build:js": "tsup",
     "dev": "node scripts/build-css.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@eoussama/core": "^0.1.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -100,10 +118,7 @@
     "sass": "^2.3.0",
     "sass-1": "npm:sass@^1.109.0",
     "tsup": "^9.0.0",
-    "typescript": "~6.0.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^5.1.2"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }

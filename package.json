@@ -1,30 +1,47 @@
 {
   "name": "eomponents",
-  "version": "2.0.0-alpha.0",
-  "private": true,
-  "description": "Vivid lightweight stylesheet, with first-class framework bindings.",
-  "license": "Apache-2.0",
-  "author": "Oussama Essamadi",
   "type": "module",
-  "packageManager": "pnpm@10.28.0",
+  "private": true,
+  "packageManager": "pnpm@12.30.1",
+  "description": "Vivid lightweight stylesheet, with first-class framework bindings.",
+  "author": "Oussama Essamadi",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/eoussama/eomponents#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eoussama/eomponents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eoussama/eomponents/issues"
+  },
   "engines": {
-    "node": ">=20.19.0"
+    "node": ">=24"
   },
   "scripts": {
-    "build": "pnpm --filter @eomponents/core build && pnpm --filter \"./packages/*\" --filter \"!@eomponents/core\" build",
-    "build:core": "pnpm --filter @eomponents/core build",
-    "test": "pnpm -r --workspace-concurrency=1 test",
+    "build": "pnpm build:core && pnpm --filter \"./packages/*\" --filter \"!@eoussama/eomponents\" build",
+    "build:core": "pnpm --filter @eoussama/eomponents build",
     "typecheck": "pnpm -r typecheck",
-    "storybook": "pnpm --filter @eomponents/storybook dev",
-    "storybook:build": "pnpm --filter @eomponents/storybook build",
-    "docs": "pnpm --filter @eomponents/docs dev",
-    "docs:build": "pnpm --filter @eomponents/docs build",
-    "verify": "pnpm build && pnpm test && pnpm storybook:build && pnpm docs:build",
-    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/blazor/wwwroot','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache','apps/docs/.vitepress/theme/generated'])fs.rmSync(d,{recursive:true,force:true})\"",
-    "e2e": "pnpm --filter @eomponents/examples e2e",
-    "examples": "pnpm --filter @eomponents/examples dev"
+    "lint": "dx lint",
+    "lint:fix": "dx fix",
+    "test": "pnpm -r test",
+    "e2e": "pnpm --filter @eoussama/eomponents-examples e2e",
+    "check": "pnpm audit && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm storybook:build && pnpm docs:build",
+    "docs:dev": "pnpm --filter @eoussama/eomponents-docs dev",
+    "docs:build": "pnpm --filter @eoussama/eomponents-docs build",
+    "examples": "pnpm --filter @eoussama/eomponents-examples dev",
+    "storybook": "pnpm --filter @eoussama/eomponents-storybook dev",
+    "storybook:build": "pnpm --filter @eoussama/eomponents-storybook build",
+    "pack:all": "pnpm --filter \"./packages/*\" --filter \"!@eoussama/eomponents-blazor\" exec pnpm pack",
+    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/angular/.angular','packages/blazor/wwwroot','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache'])fs.rmSync(d,{recursive:true,force:true})\""
   },
   "devDependencies": {
-    "typescript": "~6.0.0"
+    "@eoussama/dx": "^0.1.3",
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "eslint-plugin-svelte": "^3.24.1",
+    "svelte": "^5.63.0",
+    "svelte-eslint-parser": "^1.13.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
