@@ -1,0 +1,142 @@
+name: Publish
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  # Checks the tagged commit and packs it. The jobs below hold the publishing
+  # permissions, and only ever handle the resulting tarballs.
+  pack:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v7
+
+    - name: Setup PNPM
+      uses: pnpm/action-setup@v6
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+
+    # Fails early when the tag does not match the packages or the changelog.
+    - name: Write Release Notes
+      run: |
+        mkdir "$RUNNER_TEMP/release"
+        node scripts/release-notes.mjs "$GITHUB_REF_NAME" > "$RUNNER_TEMP/release/notes.md"
+
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
+
+    - name: Check
+      run: pnpm check
+
+    - name: End-to-end Test
+      run: pnpm e2e
+
+    - name: Pack
+      run: pnpm pack:all --pack-destination "$RUNNER_TEMP/release"
+
+    - name: Upload Release
+      uses: actions/upload-artifact@v7
+      with:
+        name: release
+        path: ${{ runner.temp }}/release
+        if-no-files-found: error
+
+  npm:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      # Required for npm trusted publishing (OIDC) and provenance attestations.
+      id-token: write
+
+    steps:
+    - name: Download Release
+      uses: actions/download-artifact@v8
+      with:
+        name: release
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        registry-url: "https://registry.npmjs.org/"
+
+    # A package can only have a trusted publisher once it exists, so the first
+    # release needs the token. npm (11.5.1 or later, included with Node.js 24)
+    # prefers trusted publishing where it is set up.
+    - name: Publish Packages
+      run: |
+        for tarball in ./*.tgz; do
+          package=$(tar -xOf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+
+          if npm view "$package" version > /dev/null 2>&1; then
+            echo "$package is already published."
+          else
+            npm publish "$tarball" --provenance --access public
+          fi
+        done
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  github:
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+
+    steps:
+    - name: Download Release
+      uses: actions/download-artifact@v8
+      with:
+        name: release
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: 24
+        registry-url: "https://npm.pkg.github.com/"
+        scope: "@eoussama"
+
+    - name: Publish Packages
+      run: |
+        for tarball in ./*.tgz; do
+          package=$(tar -xOf "$tarball" package/package.json | jq -r '"\(.name)@\(.version)"')
+
+          if npm view "$package" version > /dev/null 2>&1; then
+            echo "$package is already published."
+          else
+            npm publish "$tarball"
+          fi
+        done
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  release:
+    needs: [npm, github]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Download Release
+      uses: actions/download-artifact@v8
+      with:
+        name: release
+
+    # The generated notes add the pull requests and the full changelog link.
+    - name: Create Release
+      run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes
+      env:
+        GH_REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
