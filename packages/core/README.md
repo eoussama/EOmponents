@@ -1,36 +1,69 @@
-# @eomponents/core
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/eoussama/eomponents/blob/master/assets/logo-dark.png?raw=true">
+    <img width="180" alt="EOmponents logo" src="https://github.com/eoussama/eomponents/blob/master/assets/logo.png?raw=true">
+  </picture>
+</p>
 
-Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime.
+<p align="center">Vivid lightweight stylesheet. Extensible through SCSS, configurable at runtime, at home in every framework.</p>
 
-```sh
-npm install @eomponents/core
+<p align="center">
+    <a href="https://github.com/eoussama/eomponents/blob/master/LICENSE" target="_blank"><img alt="License" src="https://img.shields.io/github/license/eoussama/eomponents" /></a>
+    <a href="https://github.com/eoussama/eomponents/actions/workflows/ci.yml" target="_blank"><img alt="CI status" src="https://github.com/eoussama/eomponents/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://www.npmjs.com/package/@eoussama/eomponents" target="_blank"><img alt="npm version" src="https://img.shields.io/npm/v/%40eoussama%2Feomponents" /></a>
+</p>
+
+## Description
+
+**EOmponents** is a stylesheet of flat colors and chunky "key" buttons, about 10 kB of CSS over the wire. Load it and write HTML. The Sass source is configurable, every value is a CSS custom property, and the JavaScript runtime is optional.
+
+There are bindings for [React](https://www.npmjs.com/package/@eoussama/eomponents-react), [Vue](https://www.npmjs.com/package/@eoussama/eomponents-vue), [Svelte](https://www.npmjs.com/package/@eoussama/eomponents-svelte) and [Angular](https://www.npmjs.com/package/@eoussama/eomponents-angular).
+
+## Installation
+
+```bash
+pnpm add @eoussama/eomponents
+```
+
+Or with npm:
+
+```bash
+npm install @eoussama/eomponents
+```
+
+Or from a CDN, without a build step:
+
+```html
+<link rel="stylesheet" href="https://unpkg.com/@eoussama/eomponents/dist/css/eomponents.min.css" />
 ```
 
 ## CSS
 
 ```js
-import '@eomponents/core/css';            // layered (default)
-import '@eomponents/core/css/unlayered';  // without cascade layers
+import "@eoussama/eomponents/css";
 ```
 
 ```html
 <button class="eo-btn eo-blue">Save</button>
 ```
 
+The rules sit in a cascade layer, so your own CSS wins without a fight. Import `@eoussama/eomponents/css/unlayered` instead to do without layers.
+
 ## Sass
 
 ```scss
-@use '@eomponents/core' with (
-  $prefix: 'ui',
+@use "@eoussama/eomponents" with (
+  $prefix: "ui",
   $colors: (brand: #6b21a8),
   $tokens: (radius: 8px),
   $exclude: (landleg),
 );
 ```
 
+In your own component styles, the API module emits nothing and gives you the vocabulary:
+
 ```scss
-// In your own component styles — emits nothing, gives you the vocabulary.
-@use '@eomponents/core/scss/api' as eo;
+@use "@eoussama/eomponents/scss/api" as eo;
 
 .price-tag {
   padding: eo.space(1) eo.space(2);
@@ -39,34 +72,30 @@ import '@eomponents/core/css/unlayered';  // without cascade layers
 }
 ```
 
-Requires Dart Sass 1.79+ (2.x included).
+Requires Dart Sass 1.79 or later, 2.x included.
 
-## Runtime (optional)
+## Runtime
 
-```js
-import { configure, setTheme, tabs } from '@eomponents/core';
-import '@eomponents/core/auto'; // wires up data attributes on load
+Optional. Themes, runtime configuration and accessible tabs:
 
-configure({ theme: 'auto', colors: { blue: '#2563eb' }, tokens: { radius: '8px' } });
+```ts
+import { configure } from "@eoussama/eomponents";
+
+
+
+configure({ theme: "auto", colors: { blue: "#2563eb" }, tokens: { radius: "8px" } });
 ```
 
-Or with a script tag: `<script src="https://unpkg.com/@eomponents/core"></script>`
-exposes `window.EOmponents` and initialises the page.
+Import `@eoussama/eomponents/auto` to wire up the data attributes when the page loads, or use a script tag, which does the same and exposes `window.EOmponents`:
 
-## What is inside
+```html
+<script src="https://unpkg.com/@eoussama/eomponents"></script>
+```
 
-| Path | |
-| --- | --- |
-| `scss/` | Source. `_config.scss` lists every option; `abstracts/` is the public API. |
-| `dist/css/` | `eomponents.css`, `.min.css`, and `unlayered` variants. |
-| `dist/` | ESM, CommonJS, type declarations and the global build. |
+## Documentation
 
-## Scripts
+Every component, token and mixin is covered in the [documentation](https://github.com/eoussama/eomponents/tree/master/apps/docs).
 
-| | |
-| --- | --- |
-| `pnpm build` | CSS, then JavaScript. |
-| `pnpm dev` | Rebuild the CSS on change. |
-| `pnpm test` | Sass configuration tests (against Sass 1.x and 2.x) and runtime tests. |
+## License
 
-Full documentation lives in `apps/docs`.
+[Apache-2.0](https://github.com/eoussama/eomponents/blob/master/LICENSE)

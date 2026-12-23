@@ -1,6 +1,6 @@
 # EOmponents.Blazor
 
-Blazor components for [EOmponents](../../README.md), as a Razor class library.
+Blazor components for [EOmponents](https://github.com/eoussama/eomponents#readme), as a Razor class library.
 
 > **Status: unverified preview.** These components mirror the markup of the
 > other bindings, but this project has not been compiled or tested yet — there
