@@ -207,8 +207,26 @@ $aliases: ();
 /// The final design tokens.
 $all-tokens: -compact(map.merge($-tokens, $tokens));
 
-/// The final themes.
-$all-themes: -compact(map.deep-merge($-themes, $themes));
+$-merged-themes: -compact(map.deep-merge($-themes, $themes));
+
+@if not map.has-key($-merged-themes, light) or not map.has-key($-merged-themes, dark) {
+  @error "EOmponents: the `light` and `dark` themes cannot be removed.";
+}
+
+/// The final themes. A custom theme only lists what it changes: the rest comes
+/// from the built-in theme with the same `scheme`, light unless it says dark.
+$all-themes: ();
+@each $name, $theme in $-merged-themes {
+  $base: light;
+  @if map.get($theme, scheme) == dark {
+    $base: dark;
+  }
+  $all-themes: map.set(
+    $all-themes,
+    $name,
+    -compact(map.merge(map.get($-merged-themes, $base), $theme))
+  );
+}
 
 /// The final spacing scale.
 $all-spacing: -compact(map.merge($-spacing, $spacing));
@@ -271,10 +289,6 @@ $modules: (
     @return true;
   }
   @return list.index($include, $module) != null;
-}
-
-@if not map.has-key($all-themes, light) or not map.has-key($all-themes, dark) {
-  @error "EOmponents: the `light` and `dark` themes cannot be removed.";
 }
 
 @if $theme != "auto" and not map.has-key($all-themes, $theme) {
