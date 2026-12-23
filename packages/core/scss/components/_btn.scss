@@ -4,7 +4,7 @@
 // Modifiers: --invert, --ghost, --flat, --sm, --lg, --block, --icon
 // States:    :disabled / [aria-disabled="true"], [aria-busy="true"],
 //            [aria-pressed="true"]
-// Accent:    any `.eo-<colour>` class or `--eo-accent`
+// Accent:    any `.eo-<color>` class or `--eo-accent`
 // =============================================================================
 
 @use "../config";
@@ -95,7 +95,7 @@
 
     // -- Variants -------------------------------------------------------------
 
-    // Neutral face, coloured label.
+    // Neutral face, colored label.
     &--invert {
       #{eo.prop(btn-face)}: #{eo.token(neutral)};
       @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));

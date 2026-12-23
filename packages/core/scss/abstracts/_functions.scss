@@ -23,15 +23,15 @@
   @return var(#{prop($name)});
 }
 
-/// Reads a palette colour at runtime: `palette(blue)` → `var(--eo-color-blue)`.
+/// Reads a palette color at runtime: `palette(blue)` → `var(--eo-color-blue)`.
 @function palette($name) {
   @if not map.has-key(config.$palette, $name) and not map.has-key(config.$aliases, $name) {
-    @error 'EOmponents: unknown colour "#{$name}". Known: #{map.keys(config.$palette)}, #{map.keys(config.$aliases)}.';
+    @error 'EOmponents: unknown color "#{$name}". Known: #{map.keys(config.$palette)}, #{map.keys(config.$aliases)}.';
   }
   @return var(#{prop("color-#{$name}")});
 }
 
-/// Reads the text colour meant to sit on a palette colour:
+/// Reads the text color meant to sit on a palette color:
 /// `on(blue)` → `var(--eo-on-blue)`.
 @function on($name) {
   @return var(#{prop("on-#{$name}")});
@@ -55,18 +55,18 @@
   @return "data-#{config.$prefix}-#{$name}";
 }
 
-/// Mixes a runtime colour towards another one. Thin wrapper over `color-mix()`
+/// Mixes a runtime color towards another one. Thin wrapper over `color-mix()`
 /// so component code reads the same everywhere.
 @function mix($color, $with, $amount) {
   @return string.unquote("color-mix(in oklab, #{$color}, #{$with} #{$amount})");
 }
 
-/// A lighter version of a runtime colour.
+/// A lighter version of a runtime color.
 @function tint($color, $amount) {
   @return mix($color, white, $amount);
 }
 
-/// A darker version of a runtime colour.
+/// A darker version of a runtime color.
 @function shade($color, $amount) {
   @return mix($color, black, $amount);
 }
@@ -75,7 +75,7 @@
 // Contrast
 // -----------------------------------------------------------------------------
 
-// OKLCH lightness of the two inks text can take on a colour.
+// OKLCH lightness of the two inks text can take on a color.
 $-ink-dark: 0.14;
 $-ink-light: 0.98;
 
@@ -87,7 +87,7 @@ $-ink-light: 0.98;
   @return math.pow(math.div($value + 0.055, 1.055), 2.4);
 }
 
-/// WCAG relative luminance of a (build-time) colour.
+/// WCAG relative luminance of a (build-time) color.
 @function luminance($color) {
   $rgb: color.to-gamut(color.to-space($color, rgb), $method: clip);
   @return 0.2126 * -channel-luminance(color.channel($rgb, "red")) + 0.7152 *
@@ -95,21 +95,21 @@ $-ink-light: 0.98;
     -channel-luminance(color.channel($rgb, "blue"));
 }
 
-/// WCAG contrast ratio between two (build-time) colours.
+/// WCAG contrast ratio between two (build-time) colors.
 @function contrast($a, $b) {
   $la: luminance($a);
   $lb: luminance($b);
   @return math.div(math.max($la, $lb) + 0.05, math.min($la, $lb) + 0.05);
 }
 
-/// Build-time text colour for content placed on `$color`.
+/// Build-time text color for content placed on `$color`.
 ///
-/// Mirrors `on-color-runtime()` exactly: light colours get a deep, slightly
-/// tinted ink, dark colours get an almost-white one. Keeping both in sync means
+/// Mirrors `on-color-runtime()` exactly: light colors get a deep, slightly
+/// tinted ink, dark colors get an almost-white one. Keeping both in sync means
 /// the static fallback and the live CSS formula never disagree.
 @function on-color($color) {
   @if meta.type-of($color) != color {
-    @error "EOmponents: on-color() needs a colour, got #{meta.inspect($color)}.";
+    @error "EOmponents: on-color() needs a color, got #{meta.inspect($color)}.";
   }
 
   $oklch: color.to-space($color, oklch);
@@ -128,7 +128,7 @@ $-ink-light: 0.98;
 
   $rgb: color.to-space(color.to-gamut($ink, $space: rgb, $method: clip), rgb);
 
-  // Whole channels so the output is a plain hex colour.
+  // Whole channels so the output is a plain hex color.
   @return rgb(
     math.round(color.channel($rgb, "red")),
     math.round(color.channel($rgb, "green")),
@@ -136,8 +136,8 @@ $-ink-light: 0.98;
   );
 }
 
-/// Runtime text colour for content placed on `$color` (any CSS colour or
-/// `var()`), using relative colour syntax. Only use inside a matching
+/// Runtime text color for content placed on `$color` (any CSS color or
+/// `var()`), using relative color syntax. Only use inside a matching
 /// `@supports` block — see the `on-color-supports` mixin.
 @function on-color-runtime($color) {
   $t: "clamp(0, (#{config.$contrast-threshold} - l) * 999, 1)";

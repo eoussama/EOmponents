@@ -80,7 +80,7 @@ $-p: config.$prefix;
       }
     }
 
-    // Browsers with relative colour syntax derive text-on-colour live, so
+    // Browsers with relative color syntax derive text-on-color live, so
     // overriding `--eo-color-*` in plain CSS keeps contrast correct.
     @include eo.on-color-supports {
       :root,

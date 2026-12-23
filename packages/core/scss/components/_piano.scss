@@ -2,7 +2,7 @@
 // Piano — `.eo-piano`, a row of buttons fused into one bar of keys.
 //
 // Modifiers: --vertical, --block
-// Accent:    set on the piano to colour every key, or on a single key.
+// Accent:    set on the piano to color every key, or on a single key.
 // =============================================================================
 
 @use "../config";
@@ -75,7 +75,7 @@
   }
 
   @include eo.layer(components) {
-    // Zero specificity: a key's own `.eo-<colour>` class always wins.
+    // Zero specificity: a key's own `.eo-<color>` class always wins.
     :where(#{eo.sel(piano)}) > :where(#{eo.sel(btn)}) {
       #{eo.prop(accent)}: var(#{eo.prop(group-accent)});
       #{eo.prop(on-accent)}: var(#{eo.prop(group-on-accent)});

@@ -3,7 +3,7 @@
 //
 // Every variable marked `!default` can be set when the library is loaded:
 //
-//   @use "@eomponents/core" with (
+//   @use "@eoussama/eomponents" with (
 //     $prefix: "ui",
 //     $colors: (brand: #6b21a8, brown: null),
 //     $semantic: (primary: brand),
@@ -32,7 +32,7 @@ $layer: "eo" !default;
 /// `light`, `dark`, `auto` (follow the operating system) or any key of `$themes`.
 $theme: "light" !default;
 
-/// Palette overrides. Each colour generates `--eo-color-<name>`, `--eo-on-<name>`
+/// Palette overrides. Each color generates `--eo-color-<name>`, `--eo-on-<name>`
 /// and the `.eo-<name>` accent class.
 $colors: () !default;
 
@@ -59,7 +59,7 @@ $include: null !default;
 /// Modules to leave out.
 $exclude: () !default;
 
-/// Lightness (OKLCH, 0–1) below which text placed on a colour turns light.
+/// Lightness (OKLCH, 0–1) below which text placed on a color turns light.
 $contrast-threshold: 0.58 !default;
 
 // -----------------------------------------------------------------------------
@@ -132,7 +132,7 @@ $-themes: (
     text-muted: #5f6b75,
     border: #d5d9dc,
     neutral: #dcdcdc,
-    // OKLCH lightness of coloured text placed on surfaces (labels, titles…).
+    // OKLCH lightness of colored text placed on surfaces (labels, titles…).
     ink-l: 0.45,
     shadow: rgb(31 41 49 / 0.18),
     backdrop: rgb(31 41 49 / 0.55),
@@ -194,13 +194,13 @@ $-breakpoints: (
 /// The final palette.
 $palette: -compact(map.merge($-colors, $colors));
 
-/// The final semantic aliases (only those pointing at an existing colour).
+/// The final semantic aliases (only those pointing at an existing color).
 $aliases: ();
 @each $alias, $target in -compact(map.merge($-semantic, $semantic)) {
   @if map.has-key($palette, $target) {
     $aliases: map.set($aliases, $alias, $target);
   } @else {
-    @warn 'EOmponents: semantic colour "#{$alias}" points at unknown palette key "#{$target}" and was skipped.';
+    @warn 'EOmponents: semantic color "#{$alias}" points at unknown palette key "#{$target}" and was skipped.';
   }
 }
 
