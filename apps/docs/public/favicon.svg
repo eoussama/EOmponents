@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 32 448 448">
+  <style>
+    .ink { fill: #151b29 }
+    .soft { fill: #59657f }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #f5f5f5 }
+      .soft { fill: #a3b0ba }
+    }
+  </style>
+  <mask id="outer">
+    <circle cx="256" cy="256" r="220.5" fill="#fff" />
+    <circle cx="289" cy="256" r="187" />
+  </mask>
+  <mask id="inner">
+    <circle cx="289" cy="256" r="187" fill="#fff" />
+    <circle cx="256" cy="256" r="146" />
+  </mask>
+  <path class="ink" mask="url(#outer)" d="M0 0h512v512H0z" />
+  <path class="soft" mask="url(#inner)" d="M0 0h512v512H0z" />
+  <path class="ink" d="M90 195 372 244v24L90 317Z" />
+</svg>

@@ -1,1 +1,22 @@
-<?xml version="1.0" ?><svg data-name="Layer 1" id="Layer_1" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><style>.cls-1{fill:url(#linear-gradient);}.cls-2{fill:#fff;}</style><linearGradient gradientUnits="userSpaceOnUse" id="linear-gradient" x1="3" x2="61" y1="32" y2="32"><stop offset="0" stop-color="#92278f"/><stop offset="1" stop-color="#9e1f63"/></linearGradient></defs><title/><rect class="cls-1" height="58" rx="16.02" ry="16.02" width="58" x="3" y="3"/><path class="cls-2" d="M25.69,44.31a4.08,4.08,0,0,0,5.76,0l4.66-4.66L44.42,48A2.51,2.51,0,0,0,48,44.42l-8.31-8.31,4.66-4.66a4.08,4.08,0,0,0,0-5.76l-0.78-.78L24.91,43.53Z"/><path class="cls-2" d="M35.11,16.49a4.08,4.08,0,0,0-5.76,0L16.49,29.35a4.08,4.08,0,0,0,0,5.76l6.21,6.21L41.32,22.7Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>EOmponents</title>
+  <mask id="outer">
+    <circle cx="256" cy="256" r="220.5" fill="#fff" />
+    <circle cx="289" cy="256" r="188.5" />
+  </mask>
+  <mask id="inner">
+    <circle cx="289" cy="256" r="187" fill="#fff" />
+    <circle cx="256" cy="256" r="160" />
+  </mask>
+  <mask id="stem">
+    <path fill="#fff" d="M0 0h512v512H0z" />
+    <path stroke="#000" stroke-width="6" d="M90 206 291 246.2V258L90 302.7Z" />
+  </mask>
+  <path fill="#151b29" mask="url(#outer)" d="M0 0h512v512H0z" />
+  <path fill="#333b4d" mask="url(#inner)" d="M0 0h512v512H0z" />
+  <g fill="#151b29">
+    <path d="M90 206 291 246.2V258L90 302.7Z" />
+    <path mask="url(#stem)" d="M232 208h62v25h-36v46h36v25h-62z" />
+    <path fill-rule="evenodd" d="M357 207a49 49 0 0 1 0 98 49 49 0 0 1 0-98Zm0 26a23 23 0 0 0 0 46 23 23 0 0 0 0-46Z" />
+  </g>
+</svg>

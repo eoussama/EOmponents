@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>EOmponents</title>
+  <mask id="outer">
+    <circle cx="256" cy="256" r="220.5" fill="#fff" />
+    <circle cx="289" cy="256" r="188.5" />
+  </mask>
+  <mask id="inner">
+    <circle cx="289" cy="256" r="187" fill="#fff" />
+    <circle cx="256" cy="256" r="160" />
+  </mask>
+  <mask id="stem">
+    <path fill="#fff" d="M0 0h512v512H0z" />
+    <path stroke="#000" stroke-width="6" d="M90 206 291 246.2V258L90 302.7Z" />
+  </mask>
+  <path fill="#f5f5f5" mask="url(#outer)" d="M0 0h512v512H0z" />
+  <path fill="#a3b0ba" mask="url(#inner)" d="M0 0h512v512H0z" />
+  <g fill="#f5f5f5">
+    <path d="M90 206 291 246.2V258L90 302.7Z" />
+    <path mask="url(#stem)" d="M232 208h62v25h-36v46h36v25h-62z" />
+    <path fill-rule="evenodd" d="M357 207a49 49 0 0 1 0 98 49 49 0 0 1 0-98Zm0 26a23 23 0 0 0 0 46 23 23 0 0 0 0-46Z" />
+  </g>
+</svg>
