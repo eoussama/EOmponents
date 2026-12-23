@@ -42,6 +42,27 @@ describe("autoInit", () => {
     expect(dialog.returnValue).toBe("saved");
   });
 
+  it("ignores clicks on a loading button", () => {
+    document.body.innerHTML = "<form><button class=\"eo-btn\" aria-busy=\"true\"><b>Save</b></button></form>";
+    autoInit();
+
+    const button = document.querySelector("button")!;
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((event: Event) => event.preventDefault());
+
+    button.addEventListener("click", onClick);
+    document.querySelector("form")!.addEventListener("submit", onSubmit);
+
+    document.querySelector("b")!.click();
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    button.removeAttribute("aria-busy");
+    button.click();
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
   it("toggles the theme from a data attribute", () => {
     document.body.innerHTML = "<button data-eo-theme-toggle>Theme</button>";
     autoInit();

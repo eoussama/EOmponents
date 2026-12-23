@@ -30,6 +30,6 @@ export const Spinner: TStory = {
       <span class="eo-spinner" role="status" aria-label="Loading"></span>
       <span class="eo-spinner eo-spinner--lg eo-blue" role="status" aria-label="Loading"></span>
       <span class="eo-txt-red"><span class="eo-spinner" role="status" aria-label="Loading"></span> Inherits the text color</span>
-      <button class="eo-btn eo-blue" aria-busy="true">Saving</button>
+      <button class="eo-btn eo-blue" aria-busy="true" aria-disabled="true">Saving</button>
     </div>`,
 };

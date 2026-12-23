@@ -1,6 +1,6 @@
 import type { IBtnOptions } from "@eoussama/eomponents";
 import type { ButtonHTMLAttributes } from "react";
-import { classes, cx } from "@eoussama/eomponents";
+import { blockClick, classes, cx } from "@eoussama/eomponents";
 import { forwardRef } from "react";
 import { withAccent } from "../helpers";
 
@@ -11,7 +11,7 @@ export interface IButtonProps
   IBtnOptions {
   /**
    * @description
-   * Shows a spinner and blocks interaction while keeping the button's size.
+   * Shows a spinner and ignores clicks, while keeping the button's size and focus.
    */
   loading?: boolean;
 }
@@ -24,7 +24,7 @@ export interface IButtonProps
  * `<a className={classes.btn({ color: 'blue' })} href="…">`.
  */
 export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, IButtonProps>((
-  { color, variant, size, block, icon, loading, className, style, type = "button", ...rest },
+  { color, variant, size, block, icon, loading, className, style, type = "button", onClickCapture, ...rest },
   ref,
 ) => {
   return (
@@ -34,6 +34,8 @@ export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, IButtonProps
       className={cx(classes.btn({ color, variant, size, block, icon }), className)}
       style={withAccent(color, style)}
       aria-busy={loading || undefined}
+      aria-disabled={loading || undefined}
+      onClickCapture={loading ? event => blockClick(event.nativeEvent) : onClickCapture}
       {...rest}
     />
   );

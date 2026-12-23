@@ -68,6 +68,26 @@ describe("button", () => {
     expect(button.getAttribute("aria-busy")).toBe("true");
   });
 
+  it("ignores clicks while loading, and keeps the focus", () => {
+    const onClick = vi.fn();
+    const onParent = vi.fn();
+    const view = (loading: boolean) => <div onClick={onParent}><Button loading={loading} onClick={onClick}>Save</Button></div>;
+    const { rerender } = render(view(true));
+    const button = screen.getByRole("button");
+
+    button.focus();
+    fireEvent.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+    expect(onParent).not.toHaveBeenCalled();
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(document.activeElement).toBe(button);
+
+    rerender(view(false));
+    fireEvent.click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(button.hasAttribute("aria-disabled")).toBe(false);
+  });
+
   it("groups into a piano", () => {
     render(
       <Piano color="blue" vertical aria-label="Zoom">

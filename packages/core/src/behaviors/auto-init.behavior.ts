@@ -1,6 +1,7 @@
 import type { TNullable } from "@eoussama/core";
 import { isFunction } from "@eoussama/core";
 import { cls, data, toggleTheme } from "../helpers";
+import { blockClick } from "./busy.behavior";
 import { isBackdropClick, syncDialog } from "./dialog.behavior";
 import { syncRange } from "./range.behavior";
 import { tabs } from "./tabs.behavior";
@@ -14,6 +15,14 @@ function delegate(): void {
     return;
   }
   delegated = true;
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as TNullable<Element>;
+
+    if (target?.closest?.(`.${cls("btn")}[aria-busy="true"]`)) {
+      blockClick(event);
+    }
+  }, true);
 
   document.addEventListener("click", (event) => {
     const target = event.target as TNullable<Element>;
@@ -82,6 +91,7 @@ function delegate(): void {
  * - `[data-eo-close]`           → closes the enclosing `<dialog>`
  * - `<dialog data-eo-dismissible>` → closes on backdrop click
  * - `[data-eo-theme-toggle]`    → switches between light and dark
+ * - `.eo-btn[aria-busy="true"]` → ignores clicks, from the keyboard too
  *
  * Safe to call again after inserting new markup; pass the inserted element to
  * limit the scan.

@@ -12,7 +12,7 @@ interface IButtonArgs extends IBtnOptions {
 }
 
 function button({ label, disabled, loading, ...options }: Partial<IButtonArgs>): string {
-  return `<button class="${classes.btn(options)}"${attr("style", accentCss(options.color))}${attr("disabled", disabled)}${attr("aria-busy", loading ? "true" : null)}>${label ?? "Button"}</button>`;
+  return `<button class="${classes.btn(options)}"${attr("style", accentCss(options.color))}${attr("disabled", disabled)}${attr("aria-busy", loading ? "true" : null)}${attr("aria-disabled", loading ? "true" : null)}>${label ?? "Button"}</button>`;
 }
 
 const meta: Meta<IButtonArgs> = {
@@ -32,7 +32,7 @@ const meta: Meta<IButtonArgs> = {
     block: { control: "boolean", description: "Stretch to the container width." },
     icon: { control: "boolean", description: "Square, for a single icon." },
     disabled: { control: "boolean" },
-    loading: { control: "boolean", description: "Sets `aria-busy=\"true\"`." },
+    loading: { control: "boolean", description: "Sets `aria-busy=\"true\"` and `aria-disabled=\"true\"`." },
   },
   args: { label: "Button", color: "blue", variant: "solid", size: "md", block: false, icon: false, disabled: false, loading: false },
   render: button,

@@ -7,7 +7,7 @@
   import type { IBtnOptions } from "@eoussama/eomponents";
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
-  import { classes } from "@eoussama/eomponents";
+  import { blockClick, classes } from "@eoussama/eomponents";
   import { css } from "../helpers/index.js";
 
 
@@ -16,7 +16,7 @@
     & IBtnOptions & {
       /**
        * @description
-       * Shows a spinner and blocks interaction while keeping the button's size.
+       * Shows a spinner and ignores clicks, while keeping the button's size and focus.
        */
       loading?: boolean;
       children?: Snippet;
@@ -32,6 +32,7 @@
     class: className,
     style,
     type = "button",
+    onclickcapture,
     children,
     ...rest
   }: TProps = $props();
@@ -42,6 +43,8 @@
   class={[classes.btn({ color, variant, size, block, icon }), className]}
   style={css(color, style)}
   aria-busy={loading || undefined}
+  aria-disabled={loading || undefined}
+  onclickcapture={loading ? blockClick : onclickcapture}
   {...rest}
 >
   {@render children?.()}

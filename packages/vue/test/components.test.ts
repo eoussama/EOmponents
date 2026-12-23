@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
 import {
   EoAlert,
@@ -55,6 +55,21 @@ describe("eoButton", () => {
     expect(style.getPropertyValue("--eo-accent")).toBe("#0d9488");
     expect(style.getPropertyValue("--eo-on-accent")).toMatch(/^oklch\(0\.14 /);
     expect(wrapper.attributes("aria-busy")).toBe("true");
+  });
+
+  it("ignores clicks while loading", async () => {
+    const onClick = vi.fn();
+    const wrapper = mount(EoButton, { props: { loading: true }, attrs: { onClick } });
+
+    // Not `trigger()`, which skips disabled elements by itself.
+    wrapper.element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(wrapper.attributes("aria-disabled")).toBe("true");
+
+    await wrapper.setProps({ loading: false });
+    wrapper.element.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(wrapper.attributes("aria-disabled")).toBeUndefined();
   });
 
   it("groups into a piano", () => {

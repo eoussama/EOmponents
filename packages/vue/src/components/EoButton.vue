@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { IBtnOptions, TEoColor, TEoSize } from "@eoussama/eomponents";
 
-import { accentStyle, classes } from "@eoussama/eomponents";
+import { accentStyle, blockClick, classes } from "@eoussama/eomponents";
 
 
 
@@ -27,7 +27,7 @@ withDefaults(
     icon?: boolean;
     /**
      * @description
-     * Shows a spinner and blocks interaction while keeping the button's size.
+     * Shows a spinner and ignores clicks, while keeping the button's size and focus.
      */
     loading?: boolean;
     type?: "button" | "submit" | "reset";
@@ -42,6 +42,8 @@ withDefaults(
     :class="classes.btn({ color, variant, size, block, icon })"
     :style="accentStyle(color)"
     :aria-busy="loading || undefined"
+    :aria-disabled="loading || undefined"
+    @click.capture="loading && blockClick($event)"
   >
     <slot />
   </button>

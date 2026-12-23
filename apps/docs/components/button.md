@@ -87,7 +87,7 @@ also follows the font size around it.
 ```html demo
 <div class="eo-cluster">
   <button class="eo-btn eo-blue" disabled>Disabled</button>
-  <button class="eo-btn eo-blue" aria-busy="true">Loading</button>
+  <button class="eo-btn eo-blue" aria-busy="true" aria-disabled="true">Loading</button>
   <button class="eo-btn eo-orange" aria-pressed="true">Pressed</button>
   <a class="eo-btn eo-violet" href="#states">Link</a>
   <a class="eo-btn eo-violet" aria-disabled="true">Disabled link</a>
@@ -99,7 +99,7 @@ States are driven by the attributes that already carry the meaning:
 | State | Attribute |
 | --- | --- |
 | Disabled | `disabled`, or `aria-disabled="true"` where `disabled` does not exist (links). |
-| Loading | `aria-busy="true"` — keeps the size, hides the label, shows a spinner. |
+| Loading | `aria-busy="true"` — keeps the size, hides the label, shows a spinner, and keeps the pointer away. With the [runtime](/guide/runtime), which ignores the keyboard too, add `aria-disabled="true"`, so it is announced as unavailable. |
 | Toggled on | `aria-pressed="true"` — the key stays down. |
 
 ## Piano

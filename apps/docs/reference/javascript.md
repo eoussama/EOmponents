@@ -67,6 +67,7 @@ script tag — calls it once when the page is ready.
 | `[data-eo-close]` | Closes the enclosing `<dialog>`. |
 | `<dialog data-eo-dismissible>` | Closes on backdrop click. |
 | `[data-eo-theme-toggle]` | Switches between light and dark. |
+| `.eo-btn[aria-busy="true"]` | Ignores clicks, from the keyboard too. |
 
 ### `tabs(element, options?)`
 

@@ -66,7 +66,7 @@ dialogs and disclosures.
 
 | Selector | Inputs |
 | --- | --- |
-| `button[eoButton]`, `a[eoButton]` | `color`, `variant`, `size`, `block`, `icon`, `loading` |
+| `button[eoButton]`, `a[eoButton]` | `color`, `variant`, `size`, `block`, `icon`, `loading`, `aria-disabled` |
 | `[eoPiano]` | `color`, `vertical`, `block` |
 | `[eoCig]` | `color`, `variant`, `size`, `round` |
 | `eo-field` + `[eoInput]` | `label`, `hint`, `error`, `color`, `block` |

@@ -35,7 +35,11 @@ describe("buttons and labels", () => {
     imports: [EOMPONENTS],
     template: `
       <button eoButton color="blue" size="lg" variant="invert" class="mine" id="save" (click)="clicks = clicks + 1">Save</button>
-      <a eoButton [color]="custom()" loading block href="#" id="link" style="margin: 4px">Go</a>
+      <a eoButton [color]="custom()" [loading]="loading()" block href="#" id="link" style="margin: 4px" (click)="go($event)">Go</a>
+      <a eoButton aria-disabled="true" id="off">Off</a>
+      <a eoButton [aria-disabled]="off()" [loading]="loading()" id="both">Both</a>
+      <a eoButton [attr.aria-disabled]="true" [loading]="loading()" id="bound">Bound</a>
+      <a eoButton [attr.aria-disabled]="loading() || null" [loading]="loading()" id="saving">Saving</a>
       <div eoPiano color="blue" vertical aria-label="Zoom">
         <button eoButton>+</button>
         <button eoButton color="red">−</button>
@@ -45,7 +49,15 @@ describe("buttons and labels", () => {
   })
   class Host {
     clicks = 0;
+    visits = 0;
     custom = signal("#0d9488");
+    loading = signal(true);
+    off = signal(false);
+
+    go(event: Event): void {
+      event.preventDefault();
+      this.visits++;
+    }
   }
 
   it("renders classes, keeps existing ones and reacts to clicks", async () => {
@@ -71,6 +83,39 @@ describe("buttons and labels", () => {
     await fixture.whenStable();
     expect(link.classList.contains("eo-red")).toBe(true);
     expect(link.style.getPropertyValue("--eo-accent")).toBe("");
+  });
+
+  it("ignores clicks while loading", async () => {
+    const { root, host, fixture } = await render(Host);
+    const link = $(root, "#link");
+
+    link.click();
+    expect(host.visits).toBe(0);
+    expect(link.getAttribute("aria-disabled")).toBe("true");
+    expect($(root, "#off").getAttribute("aria-disabled")).toBe("true");
+
+    host.loading.set(false);
+    await fixture.whenStable();
+    link.click();
+    expect(host.visits).toBe(1);
+    expect(link.hasAttribute("aria-disabled")).toBe(false);
+  });
+
+  it("stays disabled after loading when the template says so", async () => {
+    const { root, host, fixture } = await render(Host);
+    const both = $(root, "#both");
+
+    host.off.set(true);
+    await fixture.whenStable();
+    host.loading.set(false);
+    await fixture.whenStable();
+    expect(both.getAttribute("aria-disabled")).toBe("true");
+    expect($(root, "#bound").getAttribute("aria-disabled")).toBe("true");
+    expect($(root, "#saving").hasAttribute("aria-disabled")).toBe(false);
+
+    host.off.set(false);
+    await fixture.whenStable();
+    expect(both.hasAttribute("aria-disabled")).toBe(false);
   });
 
   it("groups buttons into a piano and renders a cig", async () => {
