@@ -4,25 +4,46 @@
   Supports `bind:value`.
 -->
 <script lang="ts">
-  import { classes, type EoColor } from '@eomponents/core';
-  import type { Snippet } from 'svelte';
-  import type { HTMLInputAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { TEoColor } from "@eoussama/eomponents";
+  import type { Snippet } from "svelte";
+  import type { HTMLInputAttributes } from "svelte/elements";
+  import { classes } from "@eoussama/eomponents";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLInputAttributes, 'color' | 'value' | 'children'> & {
-    /** The floating label. It is the control's accessible name. */
+
+
+  type TProps = Omit<HTMLInputAttributes, "color" | "value" | "children"> & {
+    /**
+     * @description
+     * The floating label. It is the control's accessible name.
+     */
     label: string;
-    /** Helper text shown under the control. */
+    /**
+     * @description
+     * Helper text shown under the control.
+     */
     hint?: string;
-    /** Error message. Marks the control invalid and replaces the hint. */
+    /**
+     * @description
+     * Error message. Marks the control invalid and replaces the hint.
+     */
     error?: string;
-    color?: EoColor;
-    /** Stretch to the container's width. */
+    color?: TEoColor;
+    /**
+     * @description
+     * Stretch to the container's width.
+     */
     block?: boolean;
-    /** Which control to render. `select` takes `<option>` children. */
-    as?: 'input' | 'textarea' | 'select';
+    /**
+     * @description
+     * Which control to render. `select` takes `<option>` children.
+     */
+    as?: "input" | "textarea" | "select";
     value?: string | number | null;
-    /** Rows, for `as="textarea"`. */
+    /**
+     * @description
+     * Rows, for `as="textarea"`.
+     */
     rows?: number;
     children?: Snippet;
   };
@@ -35,33 +56,33 @@
     error,
     color,
     block,
-    as = 'input',
+    as = "input",
     value = $bindable(),
     id,
     class: className,
     style,
-    placeholder = ' ',
+    placeholder = " ",
     children,
     ...rest
-  }: Props = $props();
+  }: TProps = $props();
 
   const controlId = $derived(id ?? uid);
   const messageId = $derived(`${controlId}-message`);
   const message = $derived(error || hint);
   const shared = $derived({
     ...rest,
-    id: controlId,
-    class: classes.fieldInput(),
-    'aria-invalid': error ? ('true' as const) : rest['aria-invalid'],
-    'aria-describedby': message ? messageId : rest['aria-describedby'],
+    "id": controlId,
+    "class": classes.fieldInput(),
+    "aria-invalid": error ? ("true" as const) : rest["aria-invalid"],
+    "aria-describedby": message ? messageId : rest["aria-describedby"],
   });
 </script>
 
 <div class={[classes.field({ color, block, invalid: Boolean(error) }), className]} style={css(color, style)}>
   <div class={classes.fieldBox()}>
-    {#if as === 'textarea'}
+    {#if as === "textarea"}
       <textarea {...shared as object} {placeholder} bind:value></textarea>
-    {:else if as === 'select'}
+    {:else if as === "select"}
       <select {...shared as object} bind:value>
         {@render children?.()}
       </select>

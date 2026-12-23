@@ -4,18 +4,31 @@
   are matched by order. `bind:value` holds the selected index.
 -->
 <script lang="ts">
-  import { classes, tabs as createTabs, type TabsController, type TabsOptions } from '@eomponents/core';
-  import { tick, untrack, type Snippet } from 'svelte';
-  import type { HTMLAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { ITabsBehaviorOptions, ITabsController, ITabsOptions } from "@eoussama/eomponents";
+  import type { Snippet } from "svelte";
+  import type { HTMLAttributes } from "svelte/elements";
+  import { classes, tabs as createTabs } from "@eoussama/eomponents";
+  import { tick, untrack } from "svelte";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'onchange'> &
-    TabsOptions & {
-      /** Index of the selected tab. */
+
+
+  type TProps = Omit<HTMLAttributes<HTMLDivElement>, "color" | "onchange">
+    & ITabsOptions & {
+      /**
+       * @description
+       * Index of the selected tab.
+       */
       value?: number;
-      /** `auto` selects on arrow keys; `manual` waits for Enter / Space. */
-      activation?: 'auto' | 'manual';
-      /** Called with the index of the newly selected tab. */
+      /**
+       * @description
+       * `auto` selects on arrow keys; `manual` waits for Enter / Space.
+       */
+      activation?: ITabsBehaviorOptions["activation"];
+      /**
+       * @description
+       * Called with the index of the newly selected tab.
+       */
       onchange?: (index: number) => void;
       children?: Snippet;
     };
@@ -31,25 +44,30 @@
     style,
     children,
     ...rest
-  }: Props = $props();
+  }: TProps = $props();
 
   let root: HTMLDivElement;
-  let controller: TabsController | undefined;
+  let controller: ITabsController | undefined;
 
   $effect(() => {
     const instance = createTabs(root, {
       selected: untrack(() => value),
-      activation,
+      get activation() {
+        return activation;
+      },
       onChange: ({ index }) => {
         value = index;
         onchange?.(index);
 
         // Controlled: if the parent did not accept the change, snap back.
         void tick().then(() => {
-          if (value !== instance.selected) instance.select(value, { silent: true });
+          if (value !== instance.selected) {
+            instance.select(value, { silent: true });
+          }
         });
       },
     });
+
     controller = instance;
 
     return () => {

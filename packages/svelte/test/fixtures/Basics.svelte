@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { Alert, Button, Card, Cig, Landleg, Piano, Progress, Spinner } from '../../src/lib/index.js';
+  import { Alert, Button, Card, Cig, Landleg, Piano, Progress, Spinner } from "../../src/lib/index.js";
 
-  let { onclick }: { onclick?: () => void } = $props();
+
+
+  const { onclick }: { onclick?: () => void } = $props();
 </script>
 
 <Button color="blue" size="lg" variant="invert" class="mine" {onclick}>Save</Button>

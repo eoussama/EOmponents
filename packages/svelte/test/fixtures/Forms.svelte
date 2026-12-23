@@ -1,14 +1,16 @@
 <script lang="ts">
-  import { Checkbox, Field, Radio, Range, Select, Switch } from '../../src/lib/index.js';
+  import { Checkbox, Field, Radio, Range, Select, Switch } from "../../src/lib/index.js";
 
-  let email = $state('a');
-  let country = $state('jp');
+
+
+  let email = $state("a");
+  let country = $state("jp");
   let remember = $state(true);
   let mixed = $state(true);
-  let plan = $state('free');
+  let plan = $state("free");
   let wifi = $state(false);
   let volume = $state(20);
-  let fruit = $state('fig');
+  let fruit = $state("fig");
 </script>
 
 <Field label="Email" hint="We never share it." type="email" color="blue" bind:value={email} />

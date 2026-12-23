@@ -4,19 +4,25 @@
   For links, style an anchor instead: `<a class={classes.btn({ color: 'blue' })}>`.
 -->
 <script lang="ts">
-  import { classes, type BtnOptions } from '@eomponents/core';
-  import type { Snippet } from 'svelte';
-  import type { HTMLButtonAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { IBtnOptions } from "@eoussama/eomponents";
+  import type { Snippet } from "svelte";
+  import type { HTMLButtonAttributes } from "svelte/elements";
+  import { classes } from "@eoussama/eomponents";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLButtonAttributes, 'color'> &
-    BtnOptions & {
-      /** Shows a spinner and blocks interaction while keeping the button's size. */
+
+
+  type TProps = Omit<HTMLButtonAttributes, "color">
+    & IBtnOptions & {
+      /**
+       * @description
+       * Shows a spinner and blocks interaction while keeping the button's size.
+       */
       loading?: boolean;
       children?: Snippet;
     };
 
-  let {
+  const {
     color,
     variant,
     size,
@@ -25,10 +31,10 @@
     loading = false,
     class: className,
     style,
-    type = 'button',
+    type = "button",
     children,
     ...rest
-  }: Props = $props();
+  }: TProps = $props();
 </script>
 
 <button

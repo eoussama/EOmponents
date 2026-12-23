@@ -4,23 +4,41 @@
   backdrop come from the browser. Bind visibility with `bind:open`.
 -->
 <script lang="ts">
-  import { classes, isBackdropClick, type DialogOptions } from '@eomponents/core';
-  import type { Snippet } from 'svelte';
-  import type { HTMLDialogAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { IDialogOptions } from "@eoussama/eomponents";
+  import type { Snippet } from "svelte";
+  import type { HTMLDialogAttributes } from "svelte/elements";
+  import { classes, isBackdropClick, syncDialog } from "@eoussama/eomponents";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLDialogAttributes, 'color' | 'title' | 'open' | 'onclose'> &
-    DialogOptions & {
+
+
+  type TProps = Omit<HTMLDialogAttributes, "color" | "title" | "open" | "onclose">
+    & IDialogOptions & {
       open?: boolean;
-      /** Heading, and the dialog's accessible name. */
+      /**
+       * @description
+       * Heading, and the dialog's accessible name.
+       */
       title?: string;
-      /** Content of the footer, usually buttons. */
+      /**
+       * @description
+       * Content of the footer, usually buttons.
+       */
       footer?: Snippet;
-      /** Close when the backdrop is clicked. */
+      /**
+       * @description
+       * Close when the backdrop is clicked.
+       */
       dismissOnBackdrop?: boolean;
-      /** Label of the close button. Pass `null` to hide the button. */
+      /**
+       * @description
+       * Label of the close button. Pass `null` to hide the button.
+       */
       closeLabel?: string | null;
-      /** The dialog closed — Esc, the close button, the backdrop or a form inside it. */
+      /**
+       * @description
+       * The dialog closed — Esc, the close button, the backdrop or a form inside it.
+       */
       onclose?: (returnValue: string) => void;
       children?: Snippet;
     };
@@ -34,20 +52,17 @@
     color,
     size,
     dismissOnBackdrop = false,
-    closeLabel = 'Close',
+    closeLabel = "Close",
     onclose,
     class: className,
     style,
     children,
     ...rest
-  }: Props = $props();
+  }: TProps = $props();
 
   let dialog: HTMLDialogElement;
 
-  $effect(() => {
-    if (open && !dialog.open) dialog.showModal();
-    else if (!open && dialog.open) dialog.close();
-  });
+  $effect(() => syncDialog(dialog, open));
 </script>
 
 <dialog
@@ -60,7 +75,9 @@
     onclose?.(dialog.returnValue);
   }}
   onclick={(event) => {
-    if (dismissOnBackdrop && isBackdropClick(dialog, event)) dialog.close();
+    if (dismissOnBackdrop && isBackdropClick(dialog, event)) {
+      dialog.close();
+    }
   }}
   {...rest}
 >

@@ -1,7 +1,9 @@
 <script lang="ts">
-  import { Button, Dialog, Disclosure, Tab, TabList, TabPanel, Tabs, useTheme } from '../../src/lib/index.js';
+  import { Button, Dialog, Disclosure, Tab, TabList, TabPanel, Tabs, useTheme } from "../../src/lib/index.js";
 
-  let { locked = false, onclose }: { locked?: boolean; onclose?: (value: string) => void } = $props();
+
+
+  const { locked = false, onclose }: { locked?: boolean; onclose?: (value: string) => void } = $props();
 
   let open = $state(false);
   let expanded = $state(false);
@@ -18,7 +20,7 @@
 
 <Disclosure summary="More" color="violet" name="faq" bind:open={expanded}>Hidden</Disclosure>
 
-<Tabs color="blue" bind:value={() => index, (next) => !locked && (index = next)}>
+<Tabs color="blue" bind:value={() => index, next => !locked && (index = next)}>
   <TabList aria-label="Sections">
     <Tab>One</Tab>
     <Tab disabled>Two</Tab>

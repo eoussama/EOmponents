@@ -3,16 +3,19 @@
   A slider whose track fills up to the thumb. Supports `bind:value`.
 -->
 <script lang="ts">
-  import { classes, syncRange, type EoColor } from '@eomponents/core';
-  import type { HTMLInputAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { TEoColor } from "@eoussama/eomponents";
+  import type { HTMLInputAttributes } from "svelte/elements";
+  import { classes, syncRange } from "@eoussama/eomponents";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLInputAttributes, 'color' | 'type' | 'value'> & {
-    color?: EoColor;
+
+
+  type TProps = Omit<HTMLInputAttributes, "color" | "type" | "value"> & {
+    color?: TEoColor;
     value?: number;
   };
 
-  let { color, value = $bindable(), class: className, style, ...rest }: Props = $props();
+  let { color, value = $bindable(), class: className, style, ...rest }: TProps = $props();
   let input: HTMLInputElement;
 
   $effect(() => {

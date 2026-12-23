@@ -4,16 +4,22 @@
   `bind:indeterminate`.
 -->
 <script lang="ts">
-  import { classes, type EoColor, type EoSize } from '@eomponents/core';
-  import type { Snippet } from 'svelte';
-  import type { HTMLInputAttributes } from 'svelte/elements';
-  import { css } from './shared.js';
+  import type { TEoColor, TEoSize } from "@eoussama/eomponents";
+  import type { Snippet } from "svelte";
+  import type { HTMLInputAttributes } from "svelte/elements";
+  import { classes } from "@eoussama/eomponents";
+  import { css } from "../helpers/index.js";
 
-  type Props = Omit<HTMLInputAttributes, 'color' | 'size' | 'type' | 'checked' | 'indeterminate'> & {
-    color?: EoColor;
-    size?: EoSize;
+
+
+  type TProps = Omit<HTMLInputAttributes, "color" | "size" | "type" | "checked" | "indeterminate"> & {
+    color?: TEoColor;
+    size?: TEoSize;
     checked?: boolean;
-    /** Shows the "mixed" state. Purely visual. */
+    /**
+     * @description
+     * Shows the "mixed" state. Purely visual.
+     */
     indeterminate?: boolean;
     children?: Snippet;
   };
@@ -27,7 +33,7 @@
     style,
     children,
     ...rest
-  }: Props = $props();
+  }: TProps = $props();
 </script>
 
 <label class={[classes.check({ size }), className]}>
