@@ -22,8 +22,11 @@ $-p: config.$prefix;
 
 @if config.enabled(dialog) {
   @include eo.component(dialog) {
+    @include eo.unpainted;
+
     width: min(32rem, calc(100vw - 2rem));
     max-height: min(85vh, 44rem);
+    max-height: min(85dvh, 44rem);
     padding: 0;
     overflow: hidden;
     color: eo.token(text);
@@ -123,12 +126,33 @@ $-p: config.$prefix;
       background-color: eo.token(surface-2);
       border-block-start: eo.token(border-width) solid eo.token(border);
     }
+
+    // Too short for a header, a footer and something in between (a phone on its
+    // side, a page zoomed to 400%): the whole dialog scrolls instead of the body.
+    @media (max-height: 26rem) {
+      max-height: calc(100vh - 1rem);
+      max-height: calc(100dvh - 1rem);
+      overflow: auto;
+
+      > * {
+        flex: none;
+      }
+    }
   }
 
   @include eo.layer(components) {
-    // The page behind a modal dialog should not scroll.
+    // The page behind a modal dialog should not scroll. The runtime measures the
+    // scrollbar that goes away, so the page keeps its width. Browsers draw it on
+    // the right in either direction. A border keeps the room, since the page may have
+    // a margin and a padding of its own. Important, or the page's styles would win
+    // from outside the layer: `html { overflow-y: scroll }`, a reset of every border.
     :root:has(#{eo.sel(dialog)}:modal) {
-      overflow: hidden;
+      overflow: hidden !important;
+      border-right: eo.token(scrollbar, 0) solid transparent !important;
+
+      @include eo.forced-colors {
+        border-right-color: Canvas !important;
+      }
     }
 
     @keyframes #{$-p}-dialog-in {

@@ -113,13 +113,17 @@ dialog.showModal();
 dialog.addEventListener("close", () => console.log(dialog.returnValue));
 ```
 
+Where scrollbars take up room, the page widens a little when `showModal()` hides
+its own. The attributes above, the framework components and
+[`syncDialog()`](/reference/javascript#dialog-element-options) make up for it.
+
 A `<form method="dialog">` inside closes the dialog on submit and reports which
 button was used — no JavaScript at all.
 
 ## Sizes
 
 `--sm` (22rem), default (32rem) and `--lg` (48rem). A dialog never grows past
-the viewport; its body scrolls.
+the viewport; its body scrolls, or all of it when the window is very short.
 
 ## Accessibility
 

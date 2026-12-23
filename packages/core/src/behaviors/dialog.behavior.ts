@@ -1,4 +1,5 @@
 import type { IDialogBehaviorOptions, IDialogController } from "../types";
+import { setToken } from "../helpers";
 
 
 
@@ -27,6 +28,42 @@ export function isBackdropClick(dialog: HTMLDialogElement, event: MouseEvent): b
 
 /**
  * @description
+ * Tells the stylesheet how wide the page's scrollbar is. It goes away while a
+ * modal dialog is open, and the page keeps that much room for it. The stylesheet
+ * only reads it then, so it stays: removing it would restyle the whole page.
+ *
+ * Runs before the dialog opens: measuring what opening frees would lay the page
+ * out twice.
+ *
+ * @param element - The dialog about to open.
+ */
+function reserveScrollbar(element: HTMLDialogElement): void {
+  const page = element.ownerDocument;
+  const { body, documentElement: root } = page;
+  // The dialog may be in a frame or a popup.
+  const view = page.defaultView ?? globalThis;
+  const { innerWidth } = view;
+  const { overflowY, scrollbarGutter } = view.getComputedStyle(root);
+
+  // Already gone when another dialog is open: the last measure still holds.
+  if (overflowY === "hidden" && page.querySelector("dialog[open]")) {
+    return;
+  }
+
+  // A gutter for the scrollbar keeps the room by itself, and so does a body that
+  // always scrolls: it takes the scrollbar over from the page.
+  const hasGutter = scrollbarGutter?.startsWith("stable")
+    || (overflowY === "visible" && view.getComputedStyle(body).overflowY === "scroll");
+  // Phones zoom out of a page wider than the screen, and `innerWidth` grows with
+  // it. The width of a media query does not.
+  const isZoomedOut = view.matchMedia?.(`(max-width: ${innerWidth - 1}px)`).matches;
+  const width = hasGutter || isZoomedOut ? 0 : innerWidth - root.clientWidth;
+
+  setToken("scrollbar", `${width}px`, root);
+}
+
+/**
+ * @description
  * Opens a `<dialog>` as a modal, or closes it. Does nothing when it already is
  * in that state.
  *
@@ -36,6 +73,7 @@ export function isBackdropClick(dialog: HTMLDialogElement, event: MouseEvent): b
  */
 export function syncDialog(element: HTMLDialogElement, open: boolean, returnValue?: string): void {
   if (open && !element.open) {
+    reserveScrollbar(element);
     element.showModal();
   }
   else if (!open && element.open) {
