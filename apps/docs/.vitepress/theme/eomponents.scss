@@ -1,0 +1,33 @@
+// The docs use their own build of the stylesheet, which doubles as a real
+// example of configuring the library through Sass:
+//
+//   - no cascade layers, because VitePress ships unlayered CSS that would
+//     otherwise always win;
+//   - no `base` module, because VitePress owns the page's document styles.
+
+@use "@eoussama/eomponents" with (
+  $layer: false,
+  $exclude: (base)
+);
+@use "@eoussama/eomponents/scss/api" as eo;
+
+// The buttons of the home page are keys too.
+.VPHomeHero .action .VPButton {
+  font-weight: 700;
+  border: 0;
+  border-radius: eo.token(radius);
+  @include eo.key(var(--vp-button-brand-bg));
+  @include eo.key-motion;
+
+  &:active {
+    @include eo.key-pressed(var(--vp-button-brand-bg));
+  }
+
+  &.alt {
+    @include eo.key(var(--vp-button-alt-bg));
+
+    &:active {
+      @include eo.key-pressed(var(--vp-button-alt-bg));
+    }
+  }
+}

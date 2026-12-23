@@ -9,12 +9,6 @@
   --vp-c-brand-soft: rgb(66 139 202 / 0.14);
   --vp-font-family-base: 'Roboto', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: linear-gradient(120deg, #428bca 20%, #773aac 60%, #f25bc3);
-  --vp-home-hero-image-background-image: linear-gradient(135deg, #f8b806 30%, #ff5100);
-  --vp-home-hero-image-filter: blur(56px);
-
-  --vp-button-brand-bg: #428bca;
   --vp-button-brand-hover-bg: #5a9bd3;
   --vp-button-brand-active-bg: #3577b3;
   --vp-button-brand-text: #02172a;
@@ -30,29 +24,6 @@
   --vp-c-bg-alt: #10151a;
   --vp-c-bg-soft: #1f2931;
   --vp-c-bg-elv: #1f2931;
-}
-
-/* The chunky key, on the home page's buttons too. */
-.VPButton.brand,
-.VPButton.alt {
-  border: 0;
-  border-radius: 3px;
-  font-weight: 700;
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--vp-button-brand-bg), black 24%);
-  transition:
-    background-color 0.2s,
-    box-shadow 0.06s linear,
-    translate 0.06s linear;
-}
-
-.VPButton.alt {
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--vp-button-alt-bg), black 18%);
-}
-
-.VPButton.brand:active,
-.VPButton.alt:active {
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--vp-button-brand-bg), black 24%);
-  translate: 0 2px;
 }
 
 /* ---------------------------------------------------------------------------
@@ -96,13 +67,9 @@
     border-inline: 0;
     border-radius: 0;
   }
-
-  .vp-doc .eo-demo > div[class*='language-'] {
-    margin: 0;
-  }
 }
 
-/* Swatches used on the colour pages. */
+/* Swatches used on the color pages. */
 .eo-docs-swatches {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
