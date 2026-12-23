@@ -135,6 +135,13 @@ describe("eoField", () => {
     expect(select.find("select").element.value).toBe("jp");
     expect(select.find("select").attributes("placeholder")).toBeUndefined();
   });
+
+  it("renders an input for anything else", () => {
+    const wrapper = mount(EoField, { props: { label: "Name", as: "img" as never } });
+
+    expect(wrapper.find("img").exists()).toBe(false);
+    expect(wrapper.find("input").exists()).toBe(true);
+  });
 });
 
 describe("choices", () => {

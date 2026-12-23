@@ -48,6 +48,8 @@ const model = defineModel<string | number>();
 const attrs = useAttrs();
 const uid = useId();
 
+// The server renderer writes a tag as it is, so nothing else may get through.
+const tag = computed(() => (props.as === "textarea" || props.as === "select" ? props.as : "input"));
 const controlId = computed(() => props.id ?? uid);
 const messageId = computed(() => `${controlId.value}-message`);
 const message = computed(() => props.error || props.hint);
@@ -62,16 +64,16 @@ function onInput(event: Event): void {
   <div :class="classes.field({ color, block, invalid: Boolean(error) })" :style="accentStyle(color)">
     <div :class="classes.fieldBox()">
       <component
-        :is="as"
+        :is="tag"
         v-bind="{ ...attrs, ...value }"
         :id="controlId"
         :class="classes.fieldInput()"
-        :placeholder="as === 'select' ? undefined : (attrs.placeholder ?? ' ')"
+        :placeholder="tag === 'select' ? undefined : (attrs.placeholder ?? ' ')"
         :aria-invalid="error ? 'true' : undefined"
         :aria-describedby="message ? messageId : undefined"
         @input="onInput"
       >
-        <slot v-if="as === 'select'" />
+        <slot v-if="tag === 'select'" />
       </component>
       <label :class="classes.fieldLabel()" :for="controlId">{{ label }}</label>
     </div>
