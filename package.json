@@ -34,7 +34,8 @@
     "storybook": "pnpm --filter @eoussama/eomponents-storybook dev",
     "storybook:build": "pnpm --filter @eoussama/eomponents-storybook build",
     "pack:all": "pnpm --filter \"./packages/*\" --filter \"!@eoussama/eomponents-blazor\" exec pnpm pack",
-    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/angular/.angular','packages/blazor/wwwroot','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache'])fs.rmSync(d,{recursive:true,force:true})\""
+    "pack:blazor": "dotnet pack packages/blazor",
+    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/angular/.angular','packages/blazor/wwwroot','packages/blazor/bin','packages/blazor/obj','packages/blazor/test/bin','packages/blazor/test/obj','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache'])fs.rmSync(d,{recursive:true,force:true})\""
   },
   "devDependencies": {
     "@eoussama/dx": "^0.1.3",

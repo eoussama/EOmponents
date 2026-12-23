@@ -22,7 +22,7 @@
 - **Extensible with SCSS.** `@use "@eoussama/eomponents" with (…)` renames the prefix, reshapes the palette, adds themes or drops modules. The mixins the library is built from are public.
 - **Configurable at runtime.** Every value is a CSS custom property. Change a color, the radius or the whole theme from CSS or with `configure()`.
 - **Native first.** `<dialog>`, `<details>`, real checkboxes and selects. Only tabs need JavaScript.
-- **Framework bindings.** React, Vue, Svelte and Angular packages over the same markup, each idiomatic to its framework.
+- **Framework bindings.** React, Vue, Svelte, Angular and Blazor packages over the same markup, each idiomatic to its framework.
 
 ## Installation
 

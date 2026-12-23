@@ -3,19 +3,12 @@
 `EOmponents.Blazor` is a Razor class library that ships the stylesheet as a
 static web asset and wraps it in components.
 
-::: warning Unverified preview
-The Blazor package lives in `packages/blazor` and follows the same markup as
-every other binding, but it has **not been compiled or tested yet** and is not
-on NuGet. Expect to fix a detail or two on the first `dotnet build`.
-:::
+It needs .NET 10 or later.
 
-## Reference the project
-
-The stylesheet comes from the JavaScript build, so run `pnpm install && pnpm build`
-at the repository root once: it copies the CSS into the project's `wwwroot`.
+## Install
 
 ```sh
-dotnet add reference path/to/packages/blazor/EOmponents.Blazor.csproj
+dotnet add package EOmponents.Blazor
 ```
 
 Link the stylesheet in `App.razor` (or `index.html` for WebAssembly):
@@ -56,23 +49,27 @@ And import the namespace in `_Imports.razor`:
 
 | Component | Parameters |
 | --- | --- |
-| `EoButton` | `Color`, `Variant`, `Size`, `Block`, `Loading`, `OnClick` |
-| `EoPiano` | `Color`, `Vertical` |
+| `EoButton` | `Color`, `Variant`, `Size`, `Block`, `Icon`, `Type`, `Loading`, `OnClick` |
+| `EoPiano` | `Color`, `Vertical`, `Block` |
 | `EoCig` | `Color`, `Variant`, `Size`, `Round` |
-| `EoField` | `Label`, `Hint`, `Error`, `Color`, `Type`, `@bind-Value` |
-| `EoCheckbox`, `EoSwitch` | `Color`, `@bind-Checked` |
+| `EoField` | `Label`, `Hint`, `Error`, `Color`, `Type`, `Block`, `Id`, `Placeholder`, `@bind-Value` |
+| `EoCheckbox`, `EoSwitch` | `Color`, `Size`, `@bind-Checked` |
 | `EoAlert` | `Color`, `Variant`, `Title` |
-| `EoCard` | `Color`, `Title`, `Footer` |
+| `EoCard` | `Color`, `Title`, `Level`, `Footer` |
 | `EoDisclosure` | `Summary`, `Color`, `Name`, `Open` |
 | `EoProgress`, `EoSpinner` | `Color`, `Value`, `Max` · `Size`, `Label` |
 
-Unmatched attributes (`disabled`, `aria-label`, `class`…) are passed to the
-underlying element.
+Other attributes, such as `disabled` or `aria-label`, are passed to the underlying
+element. On a field, checkbox or switch they go to the `<input>`, while `class` and
+`style` go to the element around it.
+
+There is no component yet for radios, ranges, selects, file inputs, landlegs, dialogs
+and tabs.
 
 ## Anything else
 
 The stylesheet is plain CSS, so every class in these docs works in Razor markup
-directly — including the components that have no wrapper yet:
+directly, including the components that have no wrapper yet:
 
 ```razor
 <dialog class="eo-dialog eo-red" @ref="dialog">…</dialog>

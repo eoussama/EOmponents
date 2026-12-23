@@ -32,7 +32,7 @@ features:
     link: /guide/runtime
     linkText: Runtime configuration
   - icon: 🧩
-    title: React, Vue, Svelte, Angular
+    title: React, Vue, Svelte, Angular, Blazor
     details: Thin, typed bindings over the same markup, each idiomatic to its framework — <code>v-model</code>, <code>bind:</code>, signals and forms included.
     link: /frameworks/react
     linkText: Framework packages
@@ -48,7 +48,7 @@ features:
     linkText: Themes
   - icon: 🪶
     title: Lightweight
-    details: About 10 kB of CSS over the wire for everything, less when you pick modules. The runtime is optional and about 5 kB.
+    details: About 10 kB of CSS over the wire for everything, less when you pick modules. The runtime is optional and about 6 kB.
 ---
 
 ## A taste

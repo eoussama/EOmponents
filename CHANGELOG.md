@@ -27,7 +27,7 @@ A rewrite. The look of v1 carries over; everything underneath is new. The [migra
   - WCAG 2.2 AA contrast for every component in every color and state, a focus ring everywhere, targets of at least 24px, layouts that fit 320px, and support for Windows contrast themes.
   - An optional runtime: `configure()`, theme functions, accessible `tabs()`, `autoInit()` for data attributes, and the class builders used by the framework packages.
 - **`@eoussama/eomponents-react`**, **`@eoussama/eomponents-vue`**, **`@eoussama/eomponents-svelte`** and **`@eoussama/eomponents-angular`**: bindings over the same markup.
-- **`EOmponents.Blazor`**: a first draft of a Razor class library. It has not been compiled yet and is not published.
+- **`EOmponents.Blazor`**: a Razor class library for .NET 10, on NuGet, with components for the most used parts.
 - A new logo.
 
 ### Internal
@@ -35,5 +35,5 @@ A rewrite. The look of v1 carries over; everything underneath is new. The [migra
 - Storybook, a documentation site with live previews, and an examples app with an end-to-end test that drives all four bindings in a real browser.
 - `pnpm check` audits, lints, builds, type checks and tests the repository. Linting comes from `@eoussama/dx`.
 - `pnpm a11y` checks every story in a real browser: axe, focus, contrast, small screens and contrast themes.
-- Pushing a version tag publishes the packages to npm and GitHub Packages, and creates the GitHub release.
+- Pushing a version tag publishes the packages to npm, NuGet and GitHub Packages, and creates the GitHub release.
 - Pushing to `master` publishes the documentation, Storybook and the examples to [eomponents.ouss.es](https://eomponents.ouss.es).

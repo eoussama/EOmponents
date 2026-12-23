@@ -1,53 +1,49 @@
 # EOmponents.Blazor
 
-Blazor components for [EOmponents](https://github.com/eoussama/eomponents#readme), as a Razor class library.
+Blazor components for [EOmponents](https://eomponents.ouss.es), the vivid lightweight stylesheet. Works with Blazor Server, WebAssembly and static rendering, on .NET 10 and later.
 
-> **Status: unverified preview.** These components mirror the markup of the
-> other bindings, but this project has not been compiled or tested yet — there
-> was no .NET SDK where it was written. Expect to fix a detail or two on the
-> first `dotnet build`. It is not on NuGet.
+## Installation
 
-## Build
-
-The stylesheet comes from the JavaScript build, so run that first:
-
-```sh
-pnpm install
-pnpm build          # also copies the CSS into packages/blazor/wwwroot
-dotnet build packages/blazor
+```bash
+dotnet add package EOmponents.Blazor
 ```
 
-## Use
-
-```sh
-dotnet add reference path/to/packages/blazor/EOmponents.Blazor.csproj
-```
+The stylesheet comes with the package. Link it in `App.razor`, or in `index.html` for WebAssembly:
 
 ```html
-<!-- App.razor, or index.html for WebAssembly -->
 <link rel="stylesheet" href="_content/EOmponents.Blazor/eomponents.css" />
 ```
 
+And add the namespace to `_Imports.razor`:
+
 ```razor
 @using EOmponents.Blazor
-
-<EoField Label="Email" Type="email" Color="blue" @bind-Value="email" />
-<EoButton Color="blue" OnClick="SignIn">Sign in</EoButton>
-<EoCheckbox Color="blue" @bind-Checked="remember">Remember me</EoCheckbox>
 ```
 
-## What is here
+## Usage
 
-`EoButton`, `EoPiano`, `EoCig`, `EoField`, `EoCheckbox`, `EoSwitch`, `EoAlert`,
-`EoCard`, `EoDisclosure`, `EoProgress`, `EoSpinner`, and the `Eo` helper class
-for building class names in your own markup.
+```razor
+<EoField Label="Email" Type="email" Color="blue" @bind-Value="email" />
+<EoCheckbox Color="blue" @bind-Checked="remember">Remember me</EoCheckbox>
+<EoButton Color="blue" OnClick="SignIn">Sign in</EoButton>
+```
 
-Everything else in the stylesheet — dialogs, tabs, tables, the grid — works in
-Razor markup with plain classes. See the docs page *Frameworks → .NET (Blazor)*.
+There are components for buttons, pianos, cigs, fields, checkboxes, switches, alerts, cards, disclosures, progress bars and spinners. Everything else in the stylesheet, such as dialogs, tabs, tables and the grid, works with plain classes, and `Eo.Block("btn", "blue")` builds class names for your own markup.
 
-## To do
+Every component, with its parameters, is in the [Blazor guide](https://eomponents.ouss.es/frameworks/blazor).
 
-- Compile and test (bUnit).
-- `EoRadio`, `EoRange`, `EoSelect`, `EoDialog` (needs a little JS interop for
-  `showModal()`), `EoTabs` (needs `EOmponents.autoInit()` after render).
-- Publish to NuGet.
+## Development
+
+The stylesheet comes from the JavaScript build, so run that first, at the root of the [repository](https://github.com/eoussama/eomponents):
+
+```bash
+pnpm install
+pnpm build
+pnpm test:blazor
+```
+
+## License
+
+[Apache-2.0](https://github.com/eoussama/eomponents/blob/master/LICENSE)
+
+Made by [Oussama Essamadi](https://ouss.es). If EOmponents is useful to you, you can [leave a tip](https://to.ouss.es/tip).
