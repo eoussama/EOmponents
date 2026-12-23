@@ -147,8 +147,7 @@ $-p: config.$prefix;
   @include eo.layer(helpers) {
     @each $name, $value in map.merge(config.$palette, config.$aliases) {
       #{eo.sel($name)} {
-        #{eo.prop(accent)}: #{eo.palette($name)};
-        #{eo.prop(on-accent)}: #{eo.on($name)};
+        @include eo.set-accent($name);
       }
     }
   }

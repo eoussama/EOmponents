@@ -29,11 +29,8 @@
       background-color: eo.token(a);
       border: 0;
       border-radius: eo.token(radius);
-      box-shadow: 0 eo.token(key-depth) 0 eo.shade(eo.token(a), 24%);
-      transition:
-        background-color eo.token(duration) eo.token(ease),
-        box-shadow 0.06s linear,
-        translate 0.06s linear;
+      @include eo.key(eo.token(a));
+      @include eo.key-motion;
     }
 
     &:hover:not(:disabled)::file-selector-button {
@@ -41,8 +38,7 @@
     }
 
     &:active:not(:disabled)::file-selector-button {
-      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
-      translate: 0 calc(#{eo.token(key-depth)} - 1px);
+      @include eo.key-pressed(eo.token(a));
     }
 
     &:disabled {

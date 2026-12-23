@@ -39,18 +39,10 @@
     background-color: eo.token(btn-bg);
     border: 0;
     border-radius: eo.token(radius);
-    box-shadow: 0 eo.token(btn-depth) 0 eo.shade(eo.token(btn-bg), 24%);
-    transition:
-      background-color eo.token(duration) eo.token(ease),
-      color eo.token(duration) eo.token(ease),
-      box-shadow 0.06s linear,
-      translate 0.06s linear;
     -webkit-tap-highlight-color: transparent;
+    @include eo.key(eo.token(btn-bg), eo.token(btn-depth));
+    @include eo.key-motion;
     @include eo.focusable;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition-duration: 0.01ms;
-    }
 
     @media (forced-colors: active) {
       border: 1px solid ButtonText;
@@ -61,11 +53,9 @@
         #{eo.prop(btn-bg)}: #{eo.tint(eo.token(btn-face), 14%)};
       }
 
-      // The key travels down onto its own edge.
       &:active,
       &[aria-pressed="true"] {
-        box-shadow: 0 1px 0 eo.shade(eo.token(btn-bg), 24%);
-        translate: 0 calc(#{eo.token(btn-depth)} - 1px);
+        @include eo.key-pressed(eo.token(btn-bg), eo.token(btn-depth));
       }
     }
 
@@ -86,10 +76,7 @@
         height: 1.1em;
         margin: auto;
         content: "";
-        border: 0.15em solid eo.mix(eo.token(btn-fg), transparent, 70%);
-        border-top-color: eo.token(btn-fg);
-        border-radius: 50%;
-        animation: #{config.$prefix}-spin 0.7s linear infinite;
+        @include eo.spinner(eo.token(btn-fg));
       }
     }
 
@@ -106,8 +93,7 @@
       #{eo.prop(btn-face)}: transparent;
       @include eo.ink(eo.prop(btn-fg), var(#{eo.prop(accent)}, #{eo.token(text)}));
       #{eo.prop(btn-depth)}: 0px;
-
-      box-shadow: none;
+      #{eo.prop(key-light)}: transparent;
 
       &:not(:disabled, [aria-disabled="true"]) {
         &:hover {
@@ -117,9 +103,6 @@
         &:active,
         &[aria-pressed="true"] {
           #{eo.prop(btn-bg)}: #{eo.mix(eo.token(a), transparent, 62%)};
-
-          box-shadow: none;
-          translate: 0 1px;
         }
       }
     }
@@ -127,14 +110,6 @@
     // Keeps the face, drops the edge.
     &--flat {
       #{eo.prop(btn-depth)}: 0px;
-
-      &:not(:disabled, [aria-disabled="true"]) {
-        &:active,
-        &[aria-pressed="true"] {
-          box-shadow: none;
-          translate: 0 1px;
-        }
-      }
     }
 
     // -- Sizes ----------------------------------------------------------------

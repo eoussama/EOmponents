@@ -99,19 +99,56 @@
 }
 
 /// The signature EOmponents "key" look: a solid edge under the element that
-/// compresses when pressed.
+/// compresses when pressed, and a highlight along the top where the theme sets
+/// one (`--eo-key-light`), so dark keys keep their shape on a dark page.
 ///
 /// `$color` is the face color, `$depth` the height of the edge.
 @mixin key($color, $depth: fn.token(key-depth)) {
-  box-shadow: 0 #{$depth} 0 #{fn.shade($color, 24%)};
+  box-shadow:
+    0 #{$depth} 0 #{fn.shade($color, 24%)},
+    inset 0 1px 0 #{fn.token(key-light)};
 }
 
-/// Soft elevation: `@include eo.depth(2)`.
-@mixin depth($level) {
+/// The same key, pressed down onto its own edge. Takes the arguments of `key`.
+/// A key without an edge still gives way by a pixel.
+@mixin key-pressed($color, $depth: fn.token(key-depth)) {
+  @include key($color, min(#{$depth}, 1px));
+
+  translate: 0 max(1px, #{$depth} - 1px);
+}
+
+/// Transitions of a key: the color eases, the press is immediate.
+@mixin key-motion {
+  transition:
+    background-color #{fn.token(duration)} #{fn.token(ease)},
+    color #{fn.token(duration)} #{fn.token(ease)},
+    box-shadow 0.06s linear,
+    translate 0.06s linear;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.01ms;
+  }
+}
+
+/// A spinning ring drawn in `$color`, filling the element.
+@mixin spinner($color) {
+  border: 0.15em solid #{fn.mix($color, transparent, 75%)};
+  border-block-start-color: $color;
+  border-radius: 50%;
+  animation: #{config.$prefix}-spin 0.7s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 2s;
+  }
+}
+
+/// Soft elevation: `@include eo.depth(2)`. Pass `!important` as the second
+/// argument for a helper class.
+@mixin depth($level, $important: null) {
   @if $level == 0 {
-    box-shadow: none;
+    box-shadow: none $important;
   } @else {
-    box-shadow: 0 #{$level * 1px} #{$level * 2px} #{fn.token(shadow)};
+    box-shadow: 0 #{$level * 1px} #{$level * 2px} #{fn.token(shadow)} $important;
   }
 }
 

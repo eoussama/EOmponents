@@ -132,6 +132,8 @@ $-themes: (
     text-muted: #5f6b75,
     border: #d5d9dc,
     neutral: #dcdcdc,
+    // Highlight along the top of buttons and keys.
+    key-light: transparent,
     // OKLCH lightness of colored text placed on surfaces (labels, titles…).
     ink-l: 0.45,
     shadow: rgb(31 41 49 / 0.18),
@@ -150,6 +152,7 @@ $-themes: (
     text-muted: #a3b0ba,
     border: #364552,
     neutral: #3a4a58,
+    key-light: rgb(255 255 255 / 0.16),
     ink-l: 0.86,
     shadow: rgb(0 0 0 / 0.5),
     backdrop: rgb(0 0 0 / 0.65),

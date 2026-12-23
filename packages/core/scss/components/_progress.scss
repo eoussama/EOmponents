@@ -29,7 +29,7 @@ $-p: config.$prefix;
     &::-webkit-progress-value {
       background-color: eo.token(a);
       border-radius: eo.token(radius-pill);
-      transition: inline-size eo.token(duration) eo.token(ease);
+      @include eo.motion(inline-size);
     }
 
     &::-moz-progress-bar {

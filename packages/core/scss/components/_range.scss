@@ -27,10 +27,8 @@
   background-color: eo.token(a);
   border: 2px solid eo.token(surface);
   border-radius: 50%;
-  box-shadow: 0 2px 0 eo.shade(eo.token(a), 24%);
-  transition:
-    box-shadow 0.06s linear,
-    translate 0.06s linear;
+  @include eo.key(eo.token(a), 2px);
+  @include eo.key-motion;
 }
 
 @if config.enabled(range) {
@@ -69,13 +67,11 @@
     }
 
     &:active::-webkit-slider-thumb {
-      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
-      translate: 0 1px;
+      @include eo.key-pressed(eo.token(a), 2px);
     }
 
     &:active::-moz-range-thumb {
-      box-shadow: 0 1px 0 eo.shade(eo.token(a), 24%);
-      translate: 0 1px;
+      @include eo.key-pressed(eo.token(a), 2px);
     }
 
     &:dir(rtl)::-webkit-slider-runnable-track {
