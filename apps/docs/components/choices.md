@@ -1,7 +1,7 @@
 # Checkbox, radio & switch
 
 Real `<input>` elements, restyled. Keyboard, forms and screen readers work
-untouched, and no JavaScript is involved.
+untouched, without any JavaScript.
 
 ## Checkbox
 
@@ -40,11 +40,16 @@ import { Checkbox } from "@eoussama/eomponents-react";
 </label>
 ```
 
+```razor [Blazor]
+<EoCheckbox Color="blue" @bind-Checked="remember">Remember me</EoCheckbox>
+```
+
 :::
 
 `.eo-check` is the label wrapper: it lines the control up with its text and
-handles the disabled look. The "mixed" state is the input's own
-`indeterminate` property (a prop on the components).
+handles the disabled look. The "mixed" state is the input's own `indeterminate`
+property. It has no HTML attribute, so set it from a script, or with the
+`indeterminate` prop of the React, Vue, Svelte and Angular components.
 
 ## Radio
 
@@ -60,6 +65,10 @@ handles the disabled look. The "mixed" state is the input's own
 ::: code-group
 
 ```tsx [React]
+import { Radio } from "@eoussama/eomponents-react";
+
+
+
 <>
   <Radio name="plan" value="free" checked={plan === "free"} onChange={() => setPlan("free")}>Free</Radio>
   <Radio name="plan" value="pro" checked={plan === "pro"} onChange={() => setPlan("pro")}>Pro</Radio>
@@ -81,14 +90,24 @@ handles the disabled look. The "mixed" state is the input's own
 <label eoCheck><input type="radio" eoRadio name="plan" value="pro" [(ngModel)]="plan" /> Pro</label>
 ```
 
+```razor [Blazor]
+<label class="eo-check">
+    <input type="radio" class="eo-radio" name="plan" value="free" checked="@(plan == "free")" @onchange="@(() => plan = "free")" /> Free
+</label>
+<label class="eo-check">
+    <input type="radio" class="eo-radio" name="plan" value="pro" checked="@(plan == "pro")" @onchange="@(() => plan = "pro")" /> Pro
+</label>
+```
+
 :::
 
 Group radios in a `<fieldset>` with a `<legend>` so the question is announced.
+Blazor has no component for them, so it uses the plain markup.
 
 ## Switch
 
-A checkbox with `role="switch"`: same element, different meaning — an immediate
-on/off setting rather than a choice to submit.
+A checkbox with `role="switch"`: same element, different meaning. It is an
+immediate on/off setting rather than a choice to submit.
 
 ```html demo
 <div class="eo-cluster eo-gap-4">
@@ -101,6 +120,10 @@ on/off setting rather than a choice to submit.
 ::: code-group
 
 ```tsx [React]
+import { Switch } from "@eoussama/eomponents-react";
+
+
+
 <Switch color="green" checked={wifi} onChange={e => setWifi(e.target.checked)}>Wi-Fi</Switch>;
 ```
 
@@ -114,6 +137,10 @@ on/off setting rather than a choice to submit.
 
 ```html [Angular]
 <label eoCheck><input type="checkbox" eoSwitch color="green" [(ngModel)]="wifi" /> Wi-Fi</label>
+```
+
+```razor [Blazor]
+<EoSwitch Color="green" @bind-Checked="wifi">Wi-Fi</EoSwitch>
 ```
 
 :::
@@ -139,5 +166,12 @@ label together.
 | `.eo-checkbox` | On `<input type="checkbox">`. |
 | `.eo-radio` | On `<input type="radio">`. |
 | `.eo-switch` | On `<input type="checkbox" role="switch">`. |
+
+| Component prop | Values |
+| --- | --- |
+| `color` | palette name, alias or CSS color |
+| `size` | `sm` · `md` · `lg` (on `eoCheck` in Angular) |
+| `indeterminate` | boolean, checkbox only; not in Blazor |
+| state | `checked` / `onChange` (React), `v-model` (Vue), `bind:checked` or `bind:group` (Svelte), forms (Angular), `@bind-Checked` (Blazor) |
 
 A control without visible text needs an `aria-label`.

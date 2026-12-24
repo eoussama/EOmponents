@@ -23,13 +23,15 @@ snippets.
 
 ## Conventions
 
-- **`bind:` where it makes sense** — see the table below.
+- **`bind:` where it makes sense**, see the table below.
 - **Attributes pass through** to the element that matters, including event
-  handlers (`onclick`, `oninput`…) and `class`.
+  handlers (`onclick`, `oninput`…). `class` and `style` go to the outermost element,
+  which on a field, checkbox, radio or switch is the one around the control.
 - **`color`** takes a palette name (a class) or any CSS color (`--eo-accent`).
 - **`Button` defaults to `type="button"`.**
-- **Named content is a snippet**: `footer` on cards and dialogs, `actions` on a
-  landleg.
+- **Named content is a snippet**: `header` and `footer` on cards, `footer` on
+  dialogs, `actions` on a landleg, and `summary` on a disclosure when it is more than
+  text.
 
 ## Components
 
@@ -51,6 +53,9 @@ snippets.
 | `Disclosure`, `Accordion` | `bind:open` | children; `summary` may be a snippet |
 | `Tabs`, `TabList`, `Tab`, `TabPanel` | `bind:value` (index), `onchange` | children |
 | `Progress`, `Spinner` | | |
+
+The page of each component lists its options, such as `color`, `variant` and `size`,
+starting with [Button](/components/button#reference).
 
 ## Links that look like buttons
 
@@ -88,10 +93,12 @@ import { configure } from "@eoussama/eomponents-svelte";
 configure({ theme: "auto", tokens: { radius: "8px" } });
 ```
 
-Also re-exported: `setTheme`, `setToken`, `setColor`, `rememberTheme`,
-`setPrefix`, `classes`, `cx`.
+Also re-exported: `getTheme`, `setTheme`, `toggleTheme`, `rememberTheme`, `setToken`,
+`setColor`, `setPrefix`, `classes`, `cx`.
 
 ## SvelteKit
 
 Import the stylesheet in the root `+layout.svelte`. Call `configure()` or
-`rememberTheme()` inside `onMount` or behind `browser`: they touch `document`.
+`rememberTheme()` inside `onMount` or behind `browser`: without a `document` they
+change nothing. If you changed `$prefix`, call `setPrefix()` where it runs on both
+sides.

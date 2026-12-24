@@ -1,7 +1,8 @@
 # Helpers
 
 Single-purpose classes for the last ten percent. They live in the last cascade
-layer and use `!important`, so they always apply.
+layer and, except for the ones for screen readers, use `!important`, so they always
+apply.
 
 ## Spacing
 
@@ -55,6 +56,9 @@ and `.eo-txt-*` inside take as well.
 Colors close to white or black, such as `.eo-txt-light` and `.eo-txt-dark`, never
 adapt. They are for text over a picture or a background of your own.
 
+`.eo-bg-surface` and `.eo-bg-surface-2` bring back the surfaces of the theme, and its
+text color.
+
 ```html demo
 <div class="eo-cluster">
   <span class="eo-txt-red eo-txt-bold">.eo-txt-red</span>
@@ -67,7 +71,7 @@ adapt. They are for text over a picture or a background of your own.
 
 ## Depth
 
-`.eo-depth-0` … `.eo-depth-5` add a soft shadow.
+`.eo-depth-1` … `.eo-depth-5` add a soft shadow; `.eo-depth-0` removes it.
 
 ```html demo
 <div class="eo-cluster eo-gap-4">
@@ -84,7 +88,7 @@ adapt. They are for text over a picture or a background of your own.
 | Class | |
 | --- | --- |
 | `.eo-sr-only` | Hidden visually, still read aloud. |
-| `.eo-sr-only-focusable` | The same, but visible while focused — for skip links. |
+| `.eo-sr-only-focusable` | The same, but visible while focused, for skip links. |
 
 ```html
 <a class="eo-sr-only-focusable" href="#main">Skip to content</a>

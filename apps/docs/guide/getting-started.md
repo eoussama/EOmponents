@@ -59,7 +59,8 @@ That is all a static page needs.
 ## Add behavior (optional)
 
 Almost everything works without JavaScript. The runtime adds what CSS cannot:
-tabs, the filled part of range sliders, and opening dialogs from markup.
+tabs, the filled part of range sliders, opening dialogs and switching the theme
+from markup, and loading buttons that ignore the keyboard.
 
 ::: code-group
 
@@ -88,8 +89,8 @@ import "@eoussama/eomponents/auto";
 </div>
 ```
 
-After inserting markup later, call `autoInit(element)` again — see the
-[JavaScript API](/reference/javascript).
+After inserting markup later, call `autoInit(element)` again. See the
+[JavaScript API](/reference/javascript#autoinit-root-document).
 
 ## Use a framework
 
@@ -99,7 +100,7 @@ Each package wraps the same markup with components that feel native there.
 | --- | --- | --- |
 | `@eoussama/eomponents-react` | React 18+ | [React](/frameworks/react) |
 | `@eoussama/eomponents-vue` | Vue 3.5+ | [Vue](/frameworks/vue) |
-| `@eoussama/eomponents-svelte` | Svelte 5 | [Svelte](/frameworks/svelte) |
+| `@eoussama/eomponents-svelte` | Svelte 5.20+ | [Svelte](/frameworks/svelte) |
 | `@eoussama/eomponents-angular` | Angular 22+ | [Angular](/frameworks/angular) |
 | `EOmponents.Blazor` | .NET 10+ | [.NET (Blazor)](/frameworks/blazor) |
 
@@ -107,8 +108,9 @@ Each package wraps the same markup with components that feel native there.
 
 The default stylesheet lives in [cascade layers](https://developer.mozilla.org/docs/Web/CSS/@layer)
 (`eo.tokens`, `eo.base`, `eo.layout`, `eo.components`, `eo.helpers`). Your own
-unlayered CSS therefore always wins, with no specificity battles. See
-[Extending with CSS](/guide/css).
+unlayered CSS therefore wins over every component, with no specificity battles.
+Only the [helpers](/layout/helpers) win over it: they are `!important` on purpose.
+See [Extending with CSS](/guide/css).
 
 The flip side: an unlayered reset already on your page (`button { padding: 0 }`)
 also wins. If that is your situation, either put the reset in a layer declared
@@ -125,6 +127,9 @@ import "@eoussama/eomponents/css/unlayered";
 ```
 
 :::
+
+Both have a minified version: `@eoussama/eomponents/css/min` and
+`@eoussama/eomponents/css/unlayered/min`.
 
 With Tailwind CSS 4, declare the order once so utilities still beat components:
 

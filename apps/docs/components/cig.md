@@ -34,6 +34,10 @@ import { Cig } from "@eoussama/eomponents-react";
 <span eoCig color="green" round>new</span>
 ```
 
+```razor [Blazor]
+<EoCig Color="green" Round>new</EoCig>
+```
+
 :::
 
 ## Sizes

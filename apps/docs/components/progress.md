@@ -35,6 +35,10 @@ import { Progress } from "@eoussama/eomponents-react";
 <progress eoProgress color="green" [value]="64" max="100" aria-label="Upload"></progress>
 ```
 
+```razor [Blazor]
+<EoProgress Color="green" Value="64" Max="100" aria-label="Upload" />
+```
+
 :::
 
 ## Spinner
@@ -74,9 +78,13 @@ import { Spinner } from "@eoussama/eomponents-react";
 <eo-spinner color="blue" size="lg" label="Loading results" />
 ```
 
+```razor [Blazor]
+<EoSpinner Color="blue" Size="lg" Label="Loading results" />
+```
+
 :::
 
-A button shows its own spinner with `aria-busy="true"` — see
+A button shows its own spinner with `aria-busy="true"`, see
 [button states](/components/button#states).
 
 ## Reference
@@ -85,5 +93,12 @@ A button shows its own spinner with `aria-busy="true"` — see
 | --- | --- | --- |
 | `.eo-progress` | `<progress>` | Label it with `aria-label`. |
 | `.eo-spinner`, `--sm`, `--lg` | any inline element | Give it `role="status"` and a label. |
+
+| Component prop | Values |
+| --- | --- |
+| `color` | palette name, alias or CSS color |
+| `value`, `max` | progress: those of the native element, where `max` is `1` unless you set it (`100` in Blazor) |
+| `size` | spinner: `sm` · `md` · `lg` |
+| `label` | spinner: what screen readers announce, `Loading` by default |
 
 Under `prefers-reduced-motion`, both animations slow down rather than stop.

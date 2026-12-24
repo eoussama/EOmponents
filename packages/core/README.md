@@ -15,9 +15,9 @@
 
 ## Description
 
-**EOmponents** is a stylesheet of flat colors and chunky "key" buttons, about 10 kB of CSS over the wire. Load it and write HTML. The Sass source is configurable, every value is a CSS custom property, and the JavaScript runtime is optional.
+**EOmponents** is a stylesheet of flat colors and chunky "key" buttons, about 10 kB of CSS over the wire. Load it and write HTML. The Sass source is configurable, its colors, fonts, radii and spacing are CSS custom properties, and the JavaScript runtime is optional.
 
-There are bindings for [React](https://www.npmjs.com/package/@eoussama/eomponents-react), [Vue](https://www.npmjs.com/package/@eoussama/eomponents-vue), [Svelte](https://www.npmjs.com/package/@eoussama/eomponents-svelte) and [Angular](https://www.npmjs.com/package/@eoussama/eomponents-angular).
+There are bindings for [React](https://www.npmjs.com/package/@eoussama/eomponents-react), [Vue](https://www.npmjs.com/package/@eoussama/eomponents-vue), [Svelte](https://www.npmjs.com/package/@eoussama/eomponents-svelte), [Angular](https://www.npmjs.com/package/@eoussama/eomponents-angular) and [Blazor](https://www.nuget.org/packages/EOmponents.Blazor).
 
 ## Installation
 
@@ -47,7 +47,7 @@ import "@eoussama/eomponents/css";
 <button class="eo-btn eo-blue">Save</button>
 ```
 
-The rules sit in a cascade layer, so your own CSS wins without a fight. Import `@eoussama/eomponents/css/unlayered` instead to do without layers.
+The rules sit in a cascade layer, so your own CSS wins over every component without a fight. Import `@eoussama/eomponents/css/unlayered` instead to do without layers.
 
 ## Sass
 
@@ -72,7 +72,7 @@ In your own component styles, the API module emits nothing and gives you the voc
 }
 ```
 
-Requires Dart Sass 1.79 or later, 2.x included.
+Requires Dart Sass 1.92 or later, 2.x included.
 
 ## Runtime
 

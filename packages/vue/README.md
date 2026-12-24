@@ -35,15 +35,19 @@ npm install @eoussama/eomponents-vue @eoussama/eomponents
 <script setup>
 import "@eoussama/eomponents/css";
 import { EoButton, EoField } from "@eoussama/eomponents-vue";
+import { ref } from "vue";
+
+const emit = defineEmits(["save"]);
+const email = ref("");
 </script>
 
 <template>
   <EoField v-model="email" label="Email" type="email" color="blue" />
-  <EoButton color="blue" @click="save">Save</EoButton>
+  <EoButton color="blue" @click="emit('save', email)">Save</EoButton>
 </template>
 ```
 
-Every component, with its options, is in the [Vue guide](https://eomponents.ouss.es/frameworks/vue), and you can [try it live](https://eomponents.ouss.es/examples/vue.html).
+Every component is in the [Vue guide](https://eomponents.ouss.es/frameworks/vue), its options are on the [component pages](https://eomponents.ouss.es/components/button), and you can [try it live](https://eomponents.ouss.es/examples/vue.html).
 
 ## License
 

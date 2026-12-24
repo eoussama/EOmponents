@@ -19,9 +19,13 @@ let restore: (() => void) | undefined;
 
 const code = computed(
   () => `configure({
-  theme: '${dark.value ? "dark" : "light"}',
-  colors: { blue: '${blue.value}' },
-  tokens: { radius: '${radius.value}px', 'key-depth': '${depth.value}px' },
+  theme: "${dark.value ? "dark" : "light"}",
+  colors: { blue: "${blue.value}" },
+  tokens: {
+    "radius": "${radius.value}px",
+    "radius-lg": "${radius.value * 3}px",
+    "key-depth": "${depth.value}px",
+  },
 });`,
 );
 

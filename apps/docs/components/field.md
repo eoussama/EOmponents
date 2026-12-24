@@ -1,6 +1,6 @@
 # Field
 
-A text control with a floating label — in pure CSS.
+A text control with a floating label, in pure CSS.
 
 ```html demo
 <div class="eo-field eo-blue">
@@ -43,16 +43,20 @@ import { Field } from "@eoussama/eomponents-react";
 </eo-field>
 ```
 
+```razor [Blazor]
+<EoField Label="Email" Type="email" Hint="We never share it." Color="blue" @bind-Value="email" />
+```
+
 :::
 
 The components generate the ids and wire `for`, `aria-describedby` and
-`aria-invalid` for you.
+`aria-invalid` for you. An `aria-describedby` of your own is kept next to theirs.
 
 ## How the label floats
 
 The control comes **before** the label and carries `placeholder=" "` (a single
-space). While that placeholder is showing — the control is empty and not
-focused — the label rests inside. A real placeholder works too and appears once
+space). While that placeholder is showing, with the control empty and not
+focused, the label rests inside. A real placeholder works too and appears once
 the label has moved away.
 
 Controls without a placeholder, such as selects and date inputs, simply keep the
@@ -86,7 +90,7 @@ label floated.
 </div>
 ```
 
-A field turns red when its control has `aria-invalid="true"` — set the attribute
+A field turns red when its control has `aria-invalid="true"`: set the attribute
 that assistive technology needs and the style follows. In the components, pass
 `error="…"`: it replaces the hint and marks the control invalid.
 
@@ -117,6 +121,10 @@ that assistive technology needs and the style follows. In the components, pass
 ::: code-group
 
 ```tsx [React]
+import { Field } from "@eoussama/eomponents-react";
+
+
+
 <>
   <Field label="Country" as="select" defaultValue="ma">
     <option value="ma">Morocco</option>
@@ -158,6 +166,25 @@ that assistive technology needs and the style follows. In the components, pass
 </eo-field>
 ```
 
+```razor [Blazor]
+<div class="eo-field">
+    <div class="eo-field__box">
+        <select class="eo-field__input" id="country" @bind="country">
+            <option value="ma">Morocco</option>
+            <option value="jp">Japan</option>
+        </select>
+        <label class="eo-field__label" for="country">Country</label>
+    </div>
+</div>
+
+<div class="eo-field">
+    <div class="eo-field__box">
+        <textarea class="eo-field__input" id="message" rows="4" placeholder=" " @bind="message"></textarea>
+        <label class="eo-field__label" for="message">Message</label>
+    </div>
+</div>
+```
+
 :::
 
 ## Reference
@@ -176,4 +203,4 @@ that assistive technology needs and the style follows. In the components, pass
 | `hint`, `error` | Text under the control. |
 | `color` | palette name, alias or CSS color |
 | `block` | boolean |
-| `as` | `input` · `textarea` · `select` *(Angular: project the element you want)* |
+| `as` | `input` · `textarea` · `select` (in Angular, project the element you want; in Blazor, `<input>` only, with the markup above for the others) |

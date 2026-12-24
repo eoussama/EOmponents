@@ -1,7 +1,7 @@
 # Table
 
 ```html demo
-<div class="eo-table-wrap">
+<div class="eo-table-wrap" tabindex="0" role="region" aria-label="Framework packages">
   <table class="eo-table eo-table--striped eo-table--hover eo-blue">
     <caption>Framework packages</caption>
     <thead>
@@ -10,8 +10,9 @@
     <tbody>
       <tr><td>@eoussama/eomponents-react</td><td>React 18+</td><td>props &amp; callbacks</td></tr>
       <tr><td>@eoussama/eomponents-vue</td><td>Vue 3.5+</td><td><code class="eo-code">v-model</code></td></tr>
-      <tr><td>@eoussama/eomponents-svelte</td><td>Svelte 5</td><td><code class="eo-code">bind:</code></td></tr>
+      <tr><td>@eoussama/eomponents-svelte</td><td>Svelte 5.20+</td><td><code class="eo-code">bind:</code></td></tr>
       <tr><td>@eoussama/eomponents-angular</td><td>Angular 22+</td><td>signals &amp; forms</td></tr>
+      <tr><td>EOmponents.Blazor</td><td>.NET 10+</td><td><code class="eo-code">@bind-Value</code></td></tr>
     </tbody>
   </table>
 </div>

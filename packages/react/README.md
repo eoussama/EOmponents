@@ -33,17 +33,24 @@ npm install @eoussama/eomponents-react @eoussama/eomponents
 
 ```tsx
 import { Button, Field } from "@eoussama/eomponents-react";
+import { useState } from "react";
 import "@eoussama/eomponents/css";
 
 
 
-<>
-  <Field label="Email" type="email" color="blue" value={email} onChange={e => setEmail(e.target.value)} />
-  <Button color="blue" onClick={save}>Save</Button>
-</>;
+export function Subscribe({ save }: { save: (email: string) => void }) {
+  const [email, setEmail] = useState("");
+
+  return (
+    <>
+      <Field label="Email" type="email" color="blue" value={email} onChange={e => setEmail(e.target.value)} />
+      <Button color="blue" onClick={() => save(email)}>Save</Button>
+    </>
+  );
+}
 ```
 
-Every component, with its options, is in the [React guide](https://eomponents.ouss.es/frameworks/react), and you can [try it live](https://eomponents.ouss.es/examples/react.html).
+Every component is in the [React guide](https://eomponents.ouss.es/frameworks/react), its options are on the [component pages](https://eomponents.ouss.es/components/button), and you can [try it live](https://eomponents.ouss.es/examples/react.html).
 
 ## License
 

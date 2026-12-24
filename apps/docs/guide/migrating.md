@@ -1,7 +1,7 @@
 # Migrating from v1
 
-Version 2 is a rewrite. The look is recognisably the same — flat colors, the
-key under buttons, the thick edge on fields — but the architecture changed.
+Version 2 is a rewrite. The look is recognizably the same, with flat colors, the
+key under buttons and the thick edge on fields, but the architecture changed.
 
 ## What changed
 
@@ -13,7 +13,7 @@ key under buttons, the thick edge on fields — but the architecture changed.
 | Theming | recompile | custom properties, `data-eo-theme`, `configure()` |
 | Form controls | `<div>` wrappers driven by a script | native inputs, no script |
 | Fonts | Roboto imported from Google Fonts | Roboto first in the stack, loaded by you if wanted |
-| Cascade | global element styles | cascade layers, element styles opt-in (`.eo-prose`) |
+| Cascade | global element styles | cascade layers, small page defaults (`base`), element styles opt-in (`.eo-prose`) |
 | Packages | one stylesheet | core + React, Vue, Svelte, Angular, Blazor |
 
 ## Class map
@@ -31,14 +31,18 @@ key under buttons, the thick edge on fields — but the architecture changed.
 | `div.textbox` + script | [`.eo-field`](/components/field), no script |
 | `div.checkbox.checked` + script | `<input type="checkbox" class="eo-checkbox">` |
 | `div.radio` + script | `<input type="radio" class="eo-radio">` |
+| `input.range` | `<input type="range" class="eo-range">` |
+| `div.file` | `<input type="file" class="eo-file">` |
+| `ul.list` | `.eo-list` |
+| `.table.strips`, `.table.border` | `.eo-table--striped`, `.eo-table--bordered` |
 | `.landleg`, `.landleg.full` | `.eo-landleg`, `.eo-landleg--full` |
 | `.landleg.radial-gradient` | `.eo-landleg--radial` |
 | `.landleg .body` | `.eo-landleg__title`, `__subtitle`, `__actions` |
 | `.container`, `.content` | `.eo-container`, `.eo-content` |
-| `.col` rows | [`.eo-row` + `.eo-col`](/layout/grid) |
+| `.cols > .col` | [`.eo-row > .eo-col`](/layout/grid) |
 | `hr.fade` | `.eo-hr.eo-hr--fade` |
 | `.txt-center`, `.txt-bold`… | `.eo-txt-center`, `.eo-txt-bold`… |
-| `.txt-light` for the weight | `.eo-txt-thin` (`.eo-txt-light` is the color) |
+| `.txt-light` (the color) | `.eo-txt-light`. For a light weight, `.eo-txt-thin` is new |
 | `.txt-blue`, `.bg-blue` | `.eo-txt-blue`, `.eo-bg-blue` |
 | `.mt-6`, `.p-3`… | `.eo-mt-6`, `.eo-p-3`… *(the scale changed, see below)* |
 | bare `a`, `kbd`, `blockquote`, `table`… | inside `.eo-prose`, or `.eo-link`, `.eo-kbd`, `.eo-quote`, `.eo-table`… |
@@ -62,7 +66,10 @@ blue, which fails contrast. v2 picks the readable ink; blue buttons now carry
 dark text. To decide differently for a color, set `--eo-on-blue` yourself.
 
 **Element styles are opt-in.** v1 styled every `a`, `hr` and `*` on the page.
-v2 leaves bare elements alone unless they sit inside `.eo-prose`.
+v2 only sets page defaults: the font, text and background colors of `<html>`, no
+margin on `<body>`, `box-sizing`, the code font, the focus ring and the selection
+color. Leave those out too with `$exclude: (base)`. Links, rules, tables and the rest
+are styled inside `.eo-prose`, or with their class.
 
 **Keep the short names if you want them.** The prefix is yours to choose, but it
-cannot be empty — `$prefix: 'e'` is as short as it gets.
+cannot be empty: `$prefix: 'e'` is as short as it gets.

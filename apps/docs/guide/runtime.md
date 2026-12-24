@@ -1,14 +1,15 @@
 # Runtime configuration
 
-Components never hard-code a color, radius or duration: they read **CSS custom
-properties**. That makes the whole library configurable after it shipped —
-from CSS, or with a few lines of JavaScript.
+Components read their colors, radii, spacing and transitions from **CSS custom
+properties**. That makes the whole library configurable after it shipped, from
+CSS or with a few lines of JavaScript.
 
 <TokenPlayground />
 
 ## With CSS
 
-Override a property where you want the change to apply.
+Override a property where you want the change to apply. For a palette color, that is
+`:root`: on any other element, set its text color `--eo-on-<name>` as well.
 
 ```css
 :root {
@@ -27,7 +28,7 @@ Override a property where you want the change to apply.
 ## With JavaScript
 
 `configure()` sets the same properties and returns a function that undoes
-exactly what it changed.
+exactly what it changed. The prefix is the exception: it stays.
 
 ```js
 import { configure } from "@eoussama/eomponents";
@@ -36,7 +37,7 @@ import { configure } from "@eoussama/eomponents";
 
 const restore = configure({
   theme: "dark",
-  colors: { blue: "#2563eb", brand: "rebeccapurple" },
+  colors: { blue: "#2563eb" },
   tokens: { "radius": "8px", "key-depth": "5px" },
   spacing: { 3: "1.25rem" },
 });
@@ -44,7 +45,7 @@ const restore = configure({
 restore(); // back to how it was
 ```
 
-Pass `target` to scope a configuration to one element — this is how the
+Pass `target` to scope a configuration to one element. This is how the
 playground above leaves the rest of this page alone.
 
 ```js
@@ -55,6 +56,7 @@ Single values have their own helpers:
 
 ```js
 import { getToken, setColor, setToken } from "@eoussama/eomponents";
+
 
 
 setToken("radius", "8px");
@@ -82,5 +84,7 @@ depth, motion, the focus ring, the palette, the spacing scale and every theme
 color.
 
 What **cannot** change at runtime is anything that decides which CSS exists:
-the prefix, the cascade layer, which modules are included, the breakpoints and
-the list of palette names. Those are [Sass configuration](/guide/sass).
+the prefix, the cascade layer, which modules are included, the breakpoints, and
+the classes and helpers of each palette color. Those are
+[Sass configuration](/guide/sass). An accent class of your own is
+[one CSS rule](/guide/css#colors).

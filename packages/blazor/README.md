@@ -28,9 +28,13 @@ And add the namespace to `_Imports.razor`:
 <EoButton Color="blue" OnClick="SignIn">Sign in</EoButton>
 ```
 
-There are components for buttons, pianos, cigs, fields, checkboxes, switches, alerts, cards, disclosures, progress bars and spinners. Everything else in the stylesheet, such as dialogs, tabs, tables and the grid, works with plain classes, and `Eo.Block("btn", "blue")` builds class names for your own markup.
+There are components for buttons, pianos, cigs, fields, checkboxes, switches, alerts, cards, disclosures, progress bars and spinners. Everything else in the stylesheet, such as dialogs, tables and the grid, works with plain classes, and `Eo.Block("btn", "blue")` builds class names for your own markup. Tabs, and opening dialogs from markup, also need the script in the package:
 
-Every component, with its parameters, is in the [Blazor guide](https://eomponents.ouss.es/frameworks/blazor).
+```html
+<script src="_content/EOmponents.Blazor/eomponents.global.js"></script>
+```
+
+Every component, with its parameters, is in the [Blazor guide](https://eomponents.ouss.es/frameworks/blazor), and the [component pages](https://eomponents.ouss.es/components/button) have an example of each.
 
 ## Development
 

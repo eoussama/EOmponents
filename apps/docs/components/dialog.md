@@ -29,7 +29,7 @@ import { useState } from "react";
 
 
 
-export function DeleteProject({ remove }) {
+export function DeleteProject({ remove }: { remove: () => void }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -92,7 +92,28 @@ export function DeleteProject({ remove }) {
 </dialog>
 ```
 
+```razor [Blazor]
+<button type="button" class="eo-btn eo-red" data-eo-open="delete-project">Delete project…</button>
+
+<dialog class="eo-dialog eo-red" id="delete-project" aria-labelledby="delete-project-title" data-eo-dismissible>
+    <header class="eo-dialog__header">
+        <h2 class="eo-dialog__title" id="delete-project-title">Delete project?</h2>
+        <button type="button" class="eo-dialog__close" aria-label="Close" data-eo-close>×</button>
+    </header>
+    <div class="eo-dialog__body">
+        <p>This removes the project and everything in it. It cannot be undone.</p>
+    </div>
+    <footer class="eo-dialog__footer">
+        <button type="button" class="eo-btn eo-btn--ghost" data-eo-close>Cancel</button>
+        <button type="button" class="eo-btn eo-red" data-eo-close="deleted" @onclick="Remove">Delete</button>
+    </footer>
+</dialog>
+```
+
 :::
+
+Blazor has no component for it, so it uses the plain markup and the
+[runtime](/frameworks/blazor#anything-else).
 
 ## Opening and closing
 
@@ -118,7 +139,7 @@ its own. The attributes above, the framework components and
 [`syncDialog()`](/reference/javascript#dialog-element-options) make up for it.
 
 A `<form method="dialog">` inside closes the dialog on submit and reports which
-button was used — no JavaScript at all.
+button was used, without any JavaScript.
 
 ## Sizes
 
@@ -129,8 +150,9 @@ the viewport; its body scrolls, or all of it when the window is very short.
 
 - Name the dialog: `aria-labelledby` pointing at its title. The components do it
   when you pass `title`.
-- Keep the first focusable element sensible. The browser focuses it on open; put
-  the safe action first when the dialog confirms something destructive.
+- Mind what gets the focus: the browser gives it to the first focusable element,
+  which is the × button when there is one. Without it, put the safe action first
+  when the dialog confirms something destructive.
 - The page behind does not scroll while a modal is open.
 
 ## Reference
@@ -149,3 +171,5 @@ the viewport; its body scrolls, or all of it when the window is very short.
 | `color`, `size` | As above. |
 | `dismissOnBackdrop` | Close on backdrop click. |
 | `closeLabel` | Label of the × button; empty (`null` in React and Svelte) hides it. |
+| `footer` | Actions: a prop in React, a slot in Vue, a snippet in Svelte, `<footer eoDialogFooter>` in Angular. |
+| close event | `onClose` (React), `@close` (Vue), `onclose` (Svelte) or `(closed)` (Angular), with the `returnValue` of the dialog. |

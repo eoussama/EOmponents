@@ -30,6 +30,7 @@ Prefer not to import each component? Register them all:
 ```ts
 import { EOmponents } from "@eoussama/eomponents-vue";
 import { createApp } from "vue";
+import App from "./App.vue";
 
 
 
@@ -40,10 +41,10 @@ Individual imports tree-shake better.
 
 ## Conventions
 
-- **`v-model` everywhere it makes sense** — see the table below.
-- **Attributes fall through** to the element that matters: the `<input>` inside
-  a field or a checkbox, the root element elsewhere. `name`, `disabled`,
-  `aria-*` and listeners all land where you expect.
+- **`v-model` everywhere it makes sense**, see the table below.
+- **Attributes fall through** to the element that matters: the control inside a
+  field, checkbox, radio or switch, the root element elsewhere. `name`, `disabled`,
+  `aria-*`, `class` and listeners all land there.
 - **`color`** takes a palette name (a class) or any CSS color (`--eo-accent`).
 - **`EoButton` defaults to `type="button"`.**
 
@@ -66,6 +67,10 @@ Individual imports tree-shake better.
 | `EoDisclosure`, `EoAccordion` | `v-model:open` | default, `summary` |
 | `EoTabs`, `EoTabList`, `EoTab`, `EoTabPanel` | `v-model` (index) | default |
 | `EoProgress`, `EoSpinner` | | |
+
+`EoCheckbox` also takes `indeterminate`. The page of each component lists its options,
+such as `color`, `variant` and `size`, starting with
+[Button](/components/button#reference).
 
 ## Links that look like buttons
 
@@ -106,10 +111,11 @@ import { configure } from "@eoussama/eomponents-vue";
 configure({ theme: "auto", tokens: { radius: "8px" } });
 ```
 
-Also re-exported: `setTheme`, `setToken`, `setColor`, `rememberTheme`,
-`setPrefix`, `classes`, `cx`.
+Also re-exported: `getTheme`, `setTheme`, `toggleTheme`, `rememberTheme`, `setToken`,
+`setColor`, `setPrefix`, `classes`, `cx`.
 
 ## Nuxt
 
 Add the stylesheet to `css` in `nuxt.config`, and call `configure()` or
-`rememberTheme()` from a client-only plugin: they touch `document`.
+`rememberTheme()` from a client-only plugin: without a `document` they change nothing.
+If you changed `$prefix`, call `setPrefix()` in a plugin that runs on both sides.

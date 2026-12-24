@@ -8,7 +8,7 @@ A theme is a set of surface, text and border tokens. One attribute selects it.
 
 | Value | Result |
 | --- | --- |
-| *(no attribute)* | The default theme — `light` unless you changed `$theme`. |
+| *(no attribute)* | The default theme: `light` unless you changed `$theme`. |
 | `light` / `dark` | That theme. |
 | `auto` | Follows the operating system. |
 | *your own* | Any theme you declared, in CSS or in Sass. |
@@ -53,8 +53,9 @@ loaded):
 <button class="eo-btn" data-eo-theme-toggle>Toggle theme</button>
 ```
 
-Each framework package exposes the same thing idiomatically: `useTheme()` in
-React, Vue and Svelte, `EoThemeService` in Angular.
+The framework packages expose the same thing idiomatically: `useTheme()` in
+React, Vue and Svelte, `EoThemeService` in Angular. Blazor has no service for it:
+use the attribute above, or call `EOmponents.setTheme()` through JS interop.
 
 ::: tip Avoiding a flash
 Call `rememberTheme()` in a small inline script in `<head>`, before the page
@@ -71,9 +72,9 @@ Pages without the attribute then follow `prefers-color-scheme`.
 
 ## Your own theme
 
-Declare it in Sass, as below, or in [plain CSS](/guide/css#themes). List only what you
-change: tokens you leave out come from the built-in theme with the same `scheme`,
-`dark` when it says so, else `light`.
+Declare it in Sass, as below, or in [plain CSS](/guide/css#themes), where you list
+every token. In Sass, list only what you change: tokens you leave out come from the
+built-in theme with the same `scheme`, `dark` when it says so, else `light`.
 
 ```scss
 @use '@eoussama/eomponents' with (
@@ -87,7 +88,7 @@ change: tokens you leave out come from the built-in theme with the same `scheme`
       text-muted: #8fc4d0,
       border: #135468,
       neutral: #135468,
-      ink-l: 0.86,             // colored text must be light on this theme
+      ink-l: 0.88,             // colored text must be light on this theme
       focus: #5bc0de,
       link: #5bc0de,
     ),

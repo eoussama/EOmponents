@@ -2,7 +2,7 @@
 
 Every token is a custom property on `:root`. Change one in CSS, with
 [`configure()`](/guide/runtime), or set its default in
-[Sass](/guide/sass) with `$tokens`, `$spacing`, `$colors` or `$themes`.
+[Sass](/guide/sass) with `$tokens`, `$spacing`, `$colors`, `$semantic` or `$themes`.
 
 The names below drop the prefix: `radius` is `--eo-radius`, and `radius` again
 in `$tokens: (radius: 8px)`, `eo.token(radius)` and `setToken('radius', '8px')`.
@@ -18,13 +18,13 @@ in `$tokens: (radius: 8px)`, `eo.token(radius)` and `setToken('radius', '8px')`.
 | `radius` | `3px` | Corners of controls. |
 | `radius-lg` | `10px` | Corners of surfaces; the far corner of fields. |
 | `radius-pill` | `999px` | Fully rounded. |
-| `border-width` | `1px` | |
+| `border-width` | `1px` | Borders of controls and surfaces. |
 | `key-depth` | `3px` | Height of the edge under buttons and keys. |
 | `focus-width` | `2px` | Focus ring thickness. |
 | `focus-offset` | `2px` | Gap between element and ring. |
 | `duration` | `0.2s` | Transitions. |
-| `duration-slow` | `0.5s` | |
-| `ease` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | |
+| `duration-slow` | `0.5s` | For your own transitions; no component uses it. |
+| `ease` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Easing of the transitions. |
 | `container` | `1200px` | Width of `.eo-container`. |
 
 ## Spacing
@@ -60,8 +60,8 @@ For each color: `color-<name>` and `on-<name>`.
 | `color-violet` | `#773aac` |
 | `color-brown` | `#904d24` |
 
-Aliases — `color-primary`, `color-info`, `color-success`, `color-warning`,
-`color-danger` — point at palette entries.
+The aliases `color-primary`, `color-info`, `color-success`, `color-warning` and
+`color-danger` point at palette entries. Each has its `on-<alias>` too.
 
 ## Theme
 
@@ -89,7 +89,8 @@ These change with [`data-eo-theme`](/guide/themes).
 
 ## Per component
 
-Set on the element (or an ancestor) to adjust a single instance.
+Set on the element itself, in `style` or in a rule for its class. Only `--eo-gap`,
+`--eo-col-min` and the size of a switch can also come from an ancestor, such as its label.
 
 | Property | Component | |
 | --- | --- | --- |
@@ -100,5 +101,6 @@ Set on the element (or an ancestor) to adjust a single instance.
 | `--eo-field-inset` | field | Space between the edge and the text. |
 | `--eo-switch-w`, `--eo-switch-h` | switch | Track size. |
 | `--eo-range-fill` | range | Filled part of the track, as a percentage. |
+| `--eo-scrollbar` | dialog | Width of the scrollbar of the page, set by the runtime. |
 | `--eo-gap` | row, stack, cluster | Space between children. |
 | `--eo-col-min` | auto row | Narrowest a column may get. |

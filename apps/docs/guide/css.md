@@ -1,13 +1,17 @@
 # Extending with CSS
 
-You do not need Sass to make EOmponents your own. Every value is a CSS custom
-property, and the whole library sits in a [cascade layer](/guide/getting-started#layered-or-unlayered),
-so the rules in your own stylesheet win, whatever their specificity.
+You do not need Sass to make EOmponents your own. Its colors, fonts, radii and
+spacing are CSS custom properties, and the whole library sits in a
+[cascade layer](/guide/getting-started#layered-or-unlayered), so the rules in your
+own stylesheet win over its components, whatever their specificity. Only the
+[helpers](/layout/helpers), which are `!important`, stay on top.
 
 ## Tokens
 
 Set a [design token](/reference/tokens) on `:root` to change it everywhere, or on
 any element to change it inside that element.
+A palette color is the exception: inside an element, set its text color
+`--eo-on-<name>` as well.
 
 ```css
 :root {
@@ -58,7 +62,8 @@ it into the class `eo-brand`.
 
 ## Themes
 
-Select a built-in theme to adjust it. A theme token on `:root` applies to all of them.
+Select a built-in theme to adjust it. A theme token on `:root` applies whatever the
+theme of the page is, but not inside a [themed island](/guide/themes#themed-islands).
 
 ```css
 [data-eo-theme='dark'] {
@@ -80,7 +85,7 @@ you leave out keeps the value of the theme around it, the light one by default.
   --eo-border: #135468;
   --eo-neutral: #135468;
   --eo-key-light: rgb(255 255 255 / 0.16);
-  --eo-ink-l: 0.86;            /* colored text must be light on this theme */
+  --eo-ink-l: 0.88;            /* colored text must be light on this theme */
   --eo-edge-l: max(l, 0.6);    /* and so must borders */
   --eo-focus: #5bc0de;
   --eo-link: #5bc0de;
@@ -95,7 +100,7 @@ you leave out keeps the value of the theme around it, the light one by default.
 <html data-eo-theme="ocean">
 ```
 
-`setTheme("ocean")` and `useTheme()` accept it like any other.
+`setTheme("ocean")`, `useTheme()` and `EoThemeService` accept it like any other.
 
 ## Components
 

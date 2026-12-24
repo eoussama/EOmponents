@@ -32,12 +32,21 @@ import { Range } from "@eoussama/eomponents-react";
 <input type="range" eoRange color="blue" min="0" max="100" [(ngModel)]="volume" aria-label="Volume" />
 ```
 
+```razor [Blazor]
+<input type="range" class="eo-range eo-blue" min="0" max="100" style="--eo-range-fill: @(volume)%"
+       @bind="volume" @bind:event="oninput" aria-label="Volume" />
+```
+
 :::
 
 The filled part of the track follows the custom property `--eo-range-fill`
-(a percentage). The runtime — `autoInit()` or any of the components — keeps it in
-step with the value. Without JavaScript the slider still works, just without
-the fill; you can also set the property yourself.
+(a percentage). The runtime updates it as the thumb moves. The React, Vue, Svelte
+and Angular components do so too, and follow a value you bind. After setting the
+value of a plain input from a script, or after a form reset, call
+[`syncRange(input)`](/reference/javascript#range).
+
+Without JavaScript the slider still works, just without the fill; you can also
+set the property yourself, as the Blazor example does.
 
 ## Select
 
@@ -56,6 +65,10 @@ system's, which is what you want on a phone.
 ::: code-group
 
 ```tsx [React]
+import { Select } from "@eoussama/eomponents-react";
+
+
+
 <Select value={fruit} onChange={e => setFruit(e.target.value)} aria-label="Fruit">
   <option value="banana">Banana</option>
   <option value="fig">Fig</option>
@@ -83,6 +96,13 @@ system's, which is what you want on a phone.
 </select>
 ```
 
+```razor [Blazor]
+<select class="eo-select" @bind="fruit" aria-label="Fruit">
+    <option value="banana">Banana</option>
+    <option value="fig">Fig</option>
+</select>
+```
+
 :::
 
 Modifiers: `--sm`, `--lg`, `--block`. For a select with a floating label, use a
@@ -100,6 +120,10 @@ Modifiers: `--sm`, `--lg`, `--block`. For a select with a floating label, use a
 ::: code-group
 
 ```tsx [React]
+import { FileInput } from "@eoussama/eomponents-react";
+
+
+
 <FileInput color="violet" multiple onChange={e => setFiles(e.target.files)} aria-label="Photos" />;
 ```
 
@@ -115,6 +139,10 @@ Modifiers: `--sm`, `--lg`, `--block`. For a select with a floating label, use a
 <input type="file" eoFile color="violet" multiple (change)="onFiles($event)" aria-label="Photos" />
 ```
 
+```razor [Blazor]
+<InputFile class="eo-file eo-violet" OnChange="OnFiles" multiple aria-label="Photos" />
+```
+
 :::
 
 ## Reference
@@ -124,3 +152,12 @@ Modifiers: `--sm`, `--lg`, `--block`. For a select with a floating label, use a
 | `.eo-range` | `<input type="range">` | `--eo-range-fill` sets the filled part. |
 | `.eo-select`, `--sm`, `--lg`, `--block` | `<select>` | |
 | `.eo-file` | `<input type="file">` | |
+
+| Component prop | Values |
+| --- | --- |
+| `color` | palette name, alias or CSS color |
+| `size` | `sm` · `md` · `lg`, select only |
+| `block` | boolean, select only |
+
+Blazor has no components for these three, so it uses the classes on its own
+elements.

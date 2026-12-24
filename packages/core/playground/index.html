@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>EOmponents — playground</title>
+    <title>Playground | EOmponents</title>
     <link rel="stylesheet" href="../dist/css/eomponents.css" />
     <style>
       section { margin-block: 2.5rem; }
@@ -25,6 +25,7 @@
         <h2>Buttons</h2>
         <div class="eo-cluster">
           <button class="eo-btn">Default</button>
+          <button class="eo-btn eo-light">Light</button>
           <button class="eo-btn eo-dark">Dark</button>
           <button class="eo-btn eo-gray">Gray</button>
           <button class="eo-btn eo-blue">Blue</button>
@@ -58,8 +59,8 @@
             <button class="eo-btn eo-red">Right</button>
           </div>
           <div class="eo-piano eo-piano--vertical" role="group" aria-label="Zoom">
-            <button class="eo-btn">+</button>
-            <button class="eo-btn">−</button>
+            <button class="eo-btn" aria-label="Zoom in">+</button>
+            <button class="eo-btn" aria-label="Zoom out">−</button>
           </div>
         </div>
       </section>
@@ -83,10 +84,10 @@
         <div class="eo-row eo-row--auto">
           <div class="eo-field">
             <div class="eo-field__box">
-              <input class="eo-field__input" id="f1" placeholder=" " />
+              <input class="eo-field__input" id="f1" placeholder=" " aria-describedby="f1h" />
               <label class="eo-field__label" for="f1">Full name</label>
             </div>
-            <p class="eo-field__hint">As it appears on your ID.</p>
+            <p class="eo-field__hint" id="f1h">As it appears on your ID.</p>
           </div>
           <div class="eo-field eo-blue">
             <div class="eo-field__box">
@@ -183,22 +184,26 @@
                 <button class="eo-tabs__tab" role="tab">React</button>
                 <button class="eo-tabs__tab" role="tab">Vue</button>
                 <button class="eo-tabs__tab" role="tab">Svelte</button>
-                <button class="eo-tabs__tab" role="tab" disabled>Angular</button>
+                <button class="eo-tabs__tab" role="tab">Angular</button>
+                <button class="eo-tabs__tab" role="tab">Blazor</button>
+                <button class="eo-tabs__tab" role="tab" disabled>Soon</button>
               </div>
               <div class="eo-tabs__panel" role="tabpanel"><p>React panel.</p></div>
               <div class="eo-tabs__panel" role="tabpanel"><p>Vue panel.</p></div>
               <div class="eo-tabs__panel" role="tabpanel"><p>Svelte panel.</p></div>
               <div class="eo-tabs__panel" role="tabpanel"><p>Angular panel.</p></div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>Blazor panel.</p></div>
+              <div class="eo-tabs__panel" role="tabpanel"><p>Nothing here yet.</p></div>
             </div>
           </div>
           <div class="eo-col eo-col-md-6 eo-accordion">
             <details class="eo-disclosure eo-violet" name="faq" open>
               <summary>Is it configurable at runtime?</summary>
-              <div class="eo-disclosure__body"><p>Yes. Every value is a custom property.</p></div>
+              <div class="eo-disclosure__body"><p>Yes. Colors, fonts, radii and spacing are custom properties.</p></div>
             </details>
             <details class="eo-disclosure eo-violet" name="faq">
               <summary>Does it need JavaScript?</summary>
-              <div class="eo-disclosure__body"><p>Only tabs do.</p></div>
+              <div class="eo-disclosure__body"><p>Not this one. Tabs do, and so does opening a dialog.</p></div>
             </details>
           </div>
         </div>
@@ -217,7 +222,7 @@
             <pre>npm i @eoussama/eomponents</pre>
           </div>
           <div class="eo-col eo-col-md-6">
-            <div class="eo-table-wrap">
+            <div class="eo-table-wrap" tabindex="0" role="region" aria-label="Palette">
               <table class="eo-table eo-table--striped eo-table--hover eo-dark">
                 <caption>Palette</caption>
                 <thead><tr><th>Name</th><th>Hex</th><th>Use</th></tr></thead>

@@ -50,8 +50,8 @@ Aliases point at palette colors, so intent survives a rebrand.
 ## Accents
 
 Components do not come in "blue" and "red" versions. They read a single
-**accent** and derive everything else — hover, edge, soft backgrounds, text —
-from it. An accent class sets it:
+**accent** and derive everything else from it: hover, edge, soft backgrounds and
+text. An accent class sets it:
 
 ```html demo
 <div class="eo-cluster">
@@ -77,8 +77,9 @@ palette. Text and edge colors are worked out in the browser.
 </div>
 ```
 
-In the framework packages the `color` prop accepts both: a palette name becomes
-a class, anything else becomes `--eo-accent`.
+In the framework packages the `color` prop accepts both: a plain word becomes a
+class, anything else becomes `--eo-accent`. Write a CSS color name another way
+there, `#ff69b4` rather than `hotpink`.
 
 ### Accents do not leak
 
@@ -104,9 +105,10 @@ passes its accent down to its keys.
 almost-white one on dark colors. The switch happens at an OKLCH lightness of
 0.58 (`$contrast-threshold` in Sass).
 
-- At **build time**, Sass computes it for the palette — this is the fallback.
+- At **build time**, Sass computes it for the palette. This is the fallback.
 - At **runtime**, browsers with relative color syntax recompute it live, so
-  changing `--eo-color-blue` in plain CSS keeps contrast right.
+  changing `--eo-color-blue` on `:root` in plain CSS keeps contrast right. On
+  another element, set `--eo-on-blue` too, or use `setColor()` with a target.
 - From **JavaScript**, `setColor()` and `configure()` apply the same formula.
 
 ## Changing the palette

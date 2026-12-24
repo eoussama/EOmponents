@@ -15,6 +15,7 @@ Loading the API emits no CSS. The examples assume the default prefix.
 | `eo.token($name, $fallback: null)` | `var(--eo-<name>)` | Any [token](/reference/tokens). |
 | `eo.palette($name)` | `var(--eo-color-<name>)` | Errors on unknown colors. |
 | `eo.on($name)` | `var(--eo-on-<name>)` | Text for that color. |
+| `eo.on-paint($color)` | `var(--eo-on-paint, <color>)` | `$color`, or the text color of the [painted](#looks) surface behind. |
 | `eo.muted()` | `var(--eo-on-paint, var(--eo-text-muted))` | Secondary text and quiet borders, readable on a [painted](#looks) surface too. |
 | `eo.space($step)` | `var(--eo-space-<step>)` | Errors on unknown steps. |
 | `eo.prop($name)` | `--eo-<name>` | A property name, for declarations. |
@@ -54,7 +55,7 @@ For literal colors known to Sass.
 | `eo.on-color($color)` | The ink to place on `$color`. |
 | `eo.contrast($a, $b)` | WCAG contrast ratio. |
 | `eo.luminance($color)` | WCAG relative luminance. |
-| `eo.on-color-runtime($color)` | The same ink as a CSS expression (relative color syntax) — use inside `on-color-supports`. |
+| `eo.on-color-runtime($color)` | The same ink as a CSS expression (relative color syntax). Use it inside `on-color-supports`. |
 
 ## Mixins
 
@@ -73,6 +74,7 @@ For literal colors known to Sass.
 | --- | --- |
 | `eo.accent($fallback, $on-fallback)` | Resolves the element's accent into `--eo-a` and `--eo-on-a`. `$fallback` (default: the neutral color) is used when no accent is set. Pass `false` as `$on-fallback` when nothing is painted on the accent. |
 | `eo.set-accent($color)` | Sets the accent from a palette name, alias or color. |
+| `eo.danger-accent` | Sets the accent to the `danger` color, for invalid states. |
 | `eo.forced-accent` | Makes the system's highlight color the accent in Windows contrast themes, and its gray while disabled, for controls whose accent tells a state. Include it after `eo.accent`. |
 | `eo.on-color-supports { … }` | Content for browsers that can derive contrast live. |
 
@@ -97,15 +99,15 @@ For literal colors known to Sass.
 | `eo.key-pressed($color, $depth)` | The same key, pressed down onto its edge. |
 | `eo.key-motion` | Transitions for a key, minimal under `prefers-reduced-motion`. |
 | `eo.spinner($color)` | A spinning ring that fills the element. |
-| `eo.ink($property, $color, $own-face)` | Sets `$property` to a readable colored ink derived from `$color` — for colored text on a surface. Pass `true` as `$own-face` when the element paints its own background. |
-| `eo.edge($property, $color, $own-face)` | Sets `$property` to `$color`, adjusted to reach 3:1 against the surface — for borders and indicators that carry meaning. |
+| `eo.ink($property, $color, $own-face)` | Sets `$property` to a readable colored ink derived from `$color`, for colored text on a surface. Pass `true` as `$own-face` when the element paints its own background. |
+| `eo.edge($property, $color, $own-face)` | Sets `$property` to `$color`, adjusted to reach 3:1 against the surface, for borders and indicators that carry meaning. |
 | `eo.painted($ink)` | On an element painted with a color: links, focus rings, secondary and colored text inside take `$ink` (default: the text color of the accent). |
 | `eo.unpainted($ring)` | On an element that paints the theme's surface again, inside a painted one. Pass `false` to leave its focus outline where it is. |
 | `eo.own-face` | On a small element with a face of its own, such as a button: secondary and colored text inside take its text color, and the element keeps the focus ring of the surface around it. |
 | `eo.tinted($amount)` | A wash of the accent over the surface, with links in the text color. |
 | `eo.paint-wash($property, $color, $amount)` | Sets `$property` to `$color`, or on a painted surface to a wash that moves away from its text. |
 | `eo.hit-area` | Grows the clickable area of a small, positioned control to 24px. |
-| `eo.depth($level)` | Soft shadow, `0` – `5`. |
+| `eo.depth($level, $important)` | Soft shadow, `0` – `5`. Pass `!important` for a helper class. |
 | `eo.focus-ring($color)` | The focus outline, unconditionally. |
 | `eo.focusable($color)` | The focus outline on `:focus-visible`. |
 | `eo.ring-inside($depth)` | Draws the focus outline of the element inside its edge, `$depth` times its width. `eo.painted` and `eo.unpainted` include it. |
@@ -133,9 +135,9 @@ for loops.
 @use 'sass:map';
 @use '@eoussama/eomponents/scss/api' as eo;
 
-// A ring utility for every palette color.
+// A ring utility for every palette color. The `"" +` tells Sass that the name is text.
 @each $name in map.keys(eo.$palette) {
-  .ring-#{$name} {
+  .ring-#{"" + $name} {
     box-shadow: 0 0 0 3px eo.palette($name);
   }
 }

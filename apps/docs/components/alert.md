@@ -49,6 +49,12 @@ import { Alert } from "@eoussama/eomponents-react";
 </eo-alert>
 ```
 
+```razor [Blazor]
+<EoAlert Color="danger" Title="Payment failed" role="alert">
+    Check the card number and try again.
+</EoAlert>
+```
+
 :::
 
 ## Solid
@@ -72,7 +78,7 @@ the role:
 | *(none)* | Static content that is simply part of the page. |
 
 For an announcement to happen, the element must already be in the page when its
-content changes — render the container first, then fill it.
+content changes: render the container first, then fill it.
 
 ## Reference
 

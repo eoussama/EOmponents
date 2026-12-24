@@ -36,14 +36,15 @@ npm install @eoussama/eomponents-svelte @eoussama/eomponents
   import "@eoussama/eomponents/css";
   import { Button, Field } from "@eoussama/eomponents-svelte";
 
+  let { save } = $props();
   let email = $state("");
 </script>
 
 <Field bind:value={email} label="Email" type="email" color="blue" />
-<Button color="blue" onclick={save}>Save</Button>
+<Button color="blue" onclick={() => save(email)}>Save</Button>
 ```
 
-Every component, with its options, is in the [Svelte guide](https://eomponents.ouss.es/frameworks/svelte), and you can [try it live](https://eomponents.ouss.es/examples/svelte.html).
+Every component is in the [Svelte guide](https://eomponents.ouss.es/frameworks/svelte), its options are on the [component pages](https://eomponents.ouss.es/components/button), and you can [try it live](https://eomponents.ouss.es/examples/svelte.html).
 
 ## License
 

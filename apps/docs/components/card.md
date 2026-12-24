@@ -63,6 +63,16 @@ import { Button, Card, CardBody, CardFooter, CardHeader } from "@eoussama/eompon
 </article>
 ```
 
+```razor [Blazor]
+<EoCard Color="blue" Title="Card title">
+    <ChildContent>Cards group related content.</ChildContent>
+    <Footer>
+        <EoButton Variant="ghost">Cancel</EoButton>
+        <EoButton Color="blue">Continue</EoButton>
+    </Footer>
+</EoCard>
+```
+
 :::
 
 ## In a grid
@@ -92,9 +102,14 @@ import { Button, Card, CardBody, CardFooter, CardHeader } from "@eoussama/eompon
 | `.eo-card__media` | Full-width image or video at the top. |
 | `.eo-card__header` | Heading. |
 | `.eo-card__body` | Content; grows to fill the card. |
-| `.eo-card__footer` | Actions, right-aligned. |
+| `.eo-card__footer` | Actions, aligned to the end. |
+
+No component wraps the media: in React and Angular, put the class on the first
+child of the card; elsewhere, use the plain markup.
 
 | Component prop | Values |
 | --- | --- |
 | `color` | palette name, alias or CSS color |
-| `level` | level of the heading, `3` by default (on `CardHeader` in React) |
+| `title` | text of the heading (Vue, Svelte and Blazor; in React and Angular you write the header) |
+| `level` | level of the heading, `3` by default (on `CardHeader` in React; in Angular, use the tag you want) |
+| `header`, `footer` | slots in Vue, snippets in Svelte; Blazor has `Footer` only |

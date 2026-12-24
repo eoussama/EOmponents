@@ -1,11 +1,13 @@
 # Typography
 
-EOmponents does not restyle bare elements on your page. You choose: a class per
-element, or `.eo-prose` around content you do not control.
+Apart from page defaults (font, colors, no margin on `<body>`, monospaced code),
+EOmponents does not restyle bare elements. You choose: a class per element, or
+`.eo-prose` around content you do not control. To drop the defaults too, exclude the
+`base` [module](/guide/sass#pick-modules).
 
 ## Prose
 
-Wrap class-less HTML — Markdown output, CMS content — in `.eo-prose`.
+Wrap HTML without classes, such as Markdown output or CMS content, in `.eo-prose`.
 
 ```html demo
 <article class="eo-prose">
@@ -44,9 +46,9 @@ keep their own look.
 | Class | On |
 | --- | --- |
 | `.eo-link` | `<a>` |
-| `.eo-mark` | `<mark>` — yellow unless given an accent |
+| `.eo-mark` | `<mark>`, yellow unless given an accent |
 | `.eo-code`, `.eo-code--block` | `<code>`, `<pre>` |
-| `.eo-kbd` | `<kbd>` — drawn as a key |
+| `.eo-kbd` | `<kbd>`, drawn as a key |
 | `.eo-quote` | `<blockquote>` |
 
 ## Lists
@@ -83,7 +85,7 @@ Modifiers: `--check`, `--inline`, `--none` (no markers, no indent).
 ## Fonts
 
 The default stack starts with Roboto and falls back to the system font. The
-library does not download fonts; to use Roboto, load it yourself — or point
+library does not download fonts; to use Roboto, load it yourself, or point
 `--eo-font` at something else.
 
 ```css

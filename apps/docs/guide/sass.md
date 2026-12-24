@@ -6,7 +6,7 @@ the functions and mixins it is built from.
 
 Not using Sass? Most of this works from [plain CSS](/guide/css) too.
 
-Requires Dart Sass 1.79 or newer (2.x included).
+Requires Dart Sass 1.92 or newer (2.x included).
 
 ## Configure
 
@@ -30,17 +30,20 @@ removes a key.
 | `$theme` | `'light'` | Theme used when no `data-eo-theme` is present: `light`, `dark`, `auto` or one of yours. |
 | `$colors` | `()` | Palette changes. Each color gets a property, a text color, an accent class and helpers. |
 | `$semantic` | `()` | Aliases: `(primary: blue)`. |
-| `$tokens` | `()` | Design tokens — see [Design tokens](/reference/tokens). |
-| `$themes` | `()` | New themes, or changes to `light` / `dark` — see [Themes](/guide/themes#your-own-theme). |
+| `$tokens` | `()` | Design tokens, see [Design tokens](/reference/tokens). |
+| `$themes` | `()` | New themes, or changes to `light` / `dark`, see [Themes](/guide/themes#your-own-theme). |
 | `$spacing` | `()` | The spacing scale behind `--eo-space-<n>` and the spacing helpers. |
-| `$breakpoints` | `()` | `sm`, `md`, `lg`, `xl` — used by the grid and by `up()` / `down()`. |
+| `$breakpoints` | `()` | `sm` (480px), `md` (768px), `lg` (1024px), `xl` (1280px), used by the grid and by `up()` / `down()`. |
 | `$include` | `null` | Emit only these modules. `null` means all. |
 | `$exclude` | `()` | Leave these modules out. |
 | `$contrast-threshold` | `0.58` | OKLCH lightness below which text on a color turns light. |
 
 ::: warning Changed the prefix?
 Tell the runtime once, before rendering: `setPrefix('ui')` (or
-`configure({ prefix: 'ui' })`). The framework packages follow it.
+`configure({ prefix: 'ui' })`). The React, Vue, Svelte and Angular packages follow
+it. In Blazor, set `Eo.Prefix = "ui"` at start-up and link your own build of the
+stylesheet. With `@eoussama/eomponents/auto`, call `autoInit()` again after
+`setPrefix()`.
 :::
 
 ## Pick modules

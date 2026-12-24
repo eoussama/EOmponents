@@ -46,9 +46,14 @@ import { EoButton } from '@eoussama/eomponents-vue';
 <button eoButton color="blue" (click)="save()">Save</button>
 ```
 
+```razor [Blazor]
+<EoButton Color="blue" OnClick="Save">Save</EoButton>
+```
+
 :::
 
-`.eo-btn` works on `<button>`, `<a>` and `<input type="button">`.
+`.eo-btn` works on `<button>`, `<a>` and `<input type="button">`. The loading
+state needs one of the first two, as an `<input>` cannot draw the spinner.
 
 ## Variants
 
@@ -99,8 +104,8 @@ States are driven by the attributes that already carry the meaning:
 | State | Attribute |
 | --- | --- |
 | Disabled | `disabled`, or `aria-disabled="true"` where `disabled` does not exist (links). |
-| Loading | `aria-busy="true"` — keeps the size, hides the label, shows a spinner, and keeps the pointer away. With the [runtime](/guide/runtime), which ignores the keyboard too, add `aria-disabled="true"`, so it is announced as unavailable. |
-| Toggled on | `aria-pressed="true"` — the key stays down. |
+| Loading | `aria-busy="true"`: keeps the size, hides the label, shows a spinner, and keeps the pointer away. With the [runtime](/reference/javascript#autoinit-root-document), which ignores the keyboard too, add `aria-disabled="true"`, so it is announced as unavailable. The `loading` prop of the components does all of this without the runtime. |
+| Toggled on | `aria-pressed="true"`: the key stays down. |
 
 ## Piano
 
@@ -132,6 +137,10 @@ sidebar prefer `--vertical`.
 ::: code-group
 
 ```tsx [React]
+import { Button, Piano } from "@eoussama/eomponents-react";
+
+
+
 <Piano color="blue" aria-label="Alignment">
   <Button>Left</Button>
   <Button aria-pressed>Center</Button>
@@ -163,9 +172,18 @@ sidebar prefer `--vertical`.
 </div>
 ```
 
+```razor [Blazor]
+<EoPiano Color="blue" aria-label="Alignment">
+    <EoButton>Left</EoButton>
+    <EoButton aria-pressed="true">Center</EoButton>
+    <EoButton>Right</EoButton>
+</EoPiano>
+```
+
 :::
 
-Modifiers: `--vertical`, `--block`. Give the group `role="group"` and a label.
+Modifiers: `--vertical`, `--block`. Give the group `role="group"` and a label;
+the components set the role.
 
 ## Reference
 
@@ -190,3 +208,9 @@ Modifiers: `--vertical`, `--block`. Give the group `role="group"` and a label.
 | `variant` | `solid` · `invert` · `ghost` · `flat` |
 | `size` | `sm` · `md` · `lg` |
 | `block`, `icon`, `loading` | boolean |
+| `type` | `button` by default, so it never submits a form by accident (set it yourself in Angular) |
+
+| Piano prop | Values |
+| --- | --- |
+| `color` | palette name, alias or CSS color |
+| `vertical`, `block` | boolean |

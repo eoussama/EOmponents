@@ -28,7 +28,7 @@ We have a [Code of Conduct](CODE_OF_CONDUCT.md) that we expect all contributors 
 
 3. Make your changes, keeping each commit focused on a single concern.
 
-4. Check them. This audits, lints, builds, type-checks and tests every package:
+4. Check them. This audits, lints, builds, type-checks and tests the npm packages, and builds Storybook and the docs:
 
    ```bash
    pnpm install
@@ -36,6 +36,8 @@ We have a [Code of Conduct](CODE_OF_CONDUCT.md) that we expect all contributors 
    ```
 
    Changes to the Blazor library also need `pnpm test:blazor`, and the .NET 10 SDK. The [README](README.md#scripts) lists the other scripts.
+
+   Tests cover all of the code. When you change or add some, run `pnpm mutate`, or `pnpm mutate:blazor`, as well: it changes the code in small ways and lists the changes no test notices. It takes minutes, so it is not part of `pnpm check`.
 
 5. Commit your changes with a clear, descriptive message:
 

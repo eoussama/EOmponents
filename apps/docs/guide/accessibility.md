@@ -12,38 +12,41 @@ EOmponents leans on the platform instead of re-implementing it.
 | Disclosure | `<details>` | Toggle semantics, find-in-page, exclusive groups via `name`. |
 | Progress | `<progress>` | The progressbar role and value. |
 
-Only [tabs](/components/tabs) need JavaScript, because HTML has no tab element.
-The runtime implements the WAI-ARIA tabs pattern: roles, `aria-selected`,
-`aria-controls`, roving `tabindex`, arrow keys, <kbd>Home</kbd> and
-<kbd>End</kbd>, with disabled tabs skipped.
+Only [tabs](/components/tabs) need the runtime to work, because HTML has no tab
+element. It implements the WAI-ARIA tabs pattern: `aria-selected`, `aria-controls`,
+roving `tabindex`, arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>, with disabled
+tabs skipped. A modal dialog needs one call to `showModal()`, or `data-eo-open` with
+the runtime.
 
 ## Color contrast
 
 - Text on every color of the default palette, and the theme's own text and link
   colors on every surface, pass WCAG AA (4.5:1). The test suite checks both.
-- Every component is checked with axe in every palette color, at rest, hovered
-  and pressed, in both built-in themes. See [how it is checked](#how-it-is-checked).
+- Every component that takes a color is checked with axe in every palette color, at
+  rest, hovered and pressed, in both built-in themes. See
+  [how it is checked](#how-it-is-checked).
 - Text on arbitrary accents uses the same formula at runtime.
-- Colored text on surfaces — field labels, alert titles, inverted buttons,
-  selected tabs — keeps the accent's hue but takes its lightness from the theme
+- Colored text on surfaces (field labels, alert titles, inverted buttons, selected
+  tabs) keeps the accent's hue but takes its lightness from the theme
   (`--eo-ink-l`), so it stays readable for every color, in light and dark.
-- Borders and indicators that carry meaning — fields, selects, checked controls,
-  the selected tab, the thumb of a range — reach 3:1 against the surface. They
-  use the accent as it is when that is enough, and a darker or lighter version
-  of it (`--eo-edge-l`) when it is not.
-- On a surface painted with a color — a landleg, a solid alert, `.eo-bg-*` —
-  links, focus rings, ghost buttons and `.eo-txt-<color>` take the text color of that
-  surface, and so does text inside a button, a cig or a keyboard key. To keep them
-  colored on a surface, use a themed area instead: `data-eo-theme="dark"` with
-  `.eo-bg-surface`.
+- Borders and indicators that carry meaning (fields, selects, checked controls, the
+  selected tab, the thumb of a range) reach 3:1 against the surface. They use the
+  accent as it is when that is enough, and a darker or lighter version of it
+  (`--eo-edge-l`) when it is not.
+- On a surface painted with a color (a landleg, a solid alert, `.eo-bg-*`), links,
+  focus rings, ghost buttons and `.eo-txt-<color>` (except `light` and `dark`) take
+  the text color of that surface, and so does text inside a button, a cig or a
+  keyboard key. To keep them colored on a surface, use a themed area instead:
+  `data-eo-theme="dark"` with `.eo-bg-surface`.
 - Links are underlined: inside a paragraph, color alone does not mark a link.
 
 ## Focus
 
 Every interactive component shows a visible ring on keyboard focus
 (`:focus-visible`), 2px wide and offset from the element. Its color is
-`--eo-focus`; its size `--eo-focus-width` and `--eo-focus-offset`. A surface that
-takes the focus itself, such as a card that is a link, draws it inside its edge.
+`--eo-focus`, or the accent of a colored field; its size `--eo-focus-width` and
+`--eo-focus-offset`. A surface that takes the focus itself, such as a card that is a
+link, draws it inside its edge.
 
 ## Small screens and zoom
 
@@ -71,15 +74,16 @@ selects get their native arrow back.
 
 `pnpm a11y` opens every story in a real browser, in both themes, and fails on:
 
-- any WCAG 2.2 A or AA rule of [axe](https://github.com/dequelabs/axe-core), with
-  every component in every color, hovered and pressed included;
+- any WCAG 2.2 A or AA rule of [axe](https://github.com/dequelabs/axe-core), and its
+  contrast rule again with every component in every color, hovered and pressed;
 - a control without a focus indicator, or with an indicator or outline below 3:1;
 - a story that scrolls sideways at 320px, left to right or right to left;
 - a state that can not be told apart, or disabled text that can not be read, in a
   contrast theme.
 
-It runs on every push, next to the unit tests. Tools find a part of the problems
-only, so try your own pages with a keyboard and a screen reader too.
+It runs on every pull request and every push to `master`, next to the unit tests.
+Tools find a part of the problems only, so try your own pages with a keyboard and a
+screen reader too.
 
 ## Your part
 
@@ -90,7 +94,8 @@ A stylesheet cannot do everything. Remember to:
 - Give alerts a role: `role="alert"` for urgent messages, `role="status"` for
   polite ones.
 - Name groups: `aria-label` on a piano and on a tab list.
-- Title dialogs with `aria-labelledby` (the framework components do it).
+- Title dialogs with `aria-labelledby` (the React, Vue, Svelte and Angular
+  components do it when you pass `title`).
 - Keep headings in order. Cards start at `<h3>` and landlegs at `<h1>`; change
   the tag, or the `level` of the component, to fit your page.
 - Tell people that a button is loading beyond its spinner, for example with a

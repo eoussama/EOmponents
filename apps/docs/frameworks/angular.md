@@ -12,10 +12,10 @@ Add the stylesheet to the `styles` of your build target in `angular.json`:
 }
 ```
 
-Then import what a component uses — or everything at once.
+Then import what a component uses, or everything at once.
 
 ```ts
-import { Component, signal } from "@angular/core";
+import { Component } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { EOMPONENTS } from "@eoussama/eomponents-angular";
 
@@ -64,12 +64,16 @@ dialogs and disclosures.
 
 ## Reference
 
+The class to import has the name of the selector: `eoButton` is `EoButton`, `eo-field` is
+`EoField`, `eoInput` is `EoInput`. `EOMPONENTS` holds them all.
+
 | Selector | Inputs |
 | --- | --- |
-| `button[eoButton]`, `a[eoButton]` | `color`, `variant`, `size`, `block`, `icon`, `loading`, `aria-disabled` |
+| `eoButton` on `button`, `a`, `input[type=button]`, `input[type=submit]` | `color`, `variant`, `size`, `block`, `icon`, `loading`, `aria-disabled` |
 | `[eoPiano]` | `color`, `vertical`, `block` |
 | `[eoCig]` | `color`, `variant`, `size`, `round` |
-| `eo-field` + `[eoInput]` | `label`, `hint`, `error`, `color`, `block` |
+| `eo-field` | `label`, `hint`, `error`, `color`, `block` |
+| `[eoInput]` | `id`, `placeholder`, `aria-invalid`, `aria-describedby` |
 | `[eoCheck]` | `size` |
 | `input[eoCheckbox]` | `color`, `indeterminate` |
 | `input[eoRadio]`, `input[eoSwitch]` | `color` |
@@ -84,7 +88,8 @@ dialogs and disclosures.
 | `progress[eoProgress]` | `color` |
 | `eo-spinner`, `[eoSpinner]` | `color`, `size`, `label` |
 
-Boolean inputs accept bare attributes: `<button eoButton block>`.
+Boolean inputs accept bare attributes: `<button eoButton block>`. The two-way `open`
+does not: write `[open]="true"`.
 
 ## Validation messages
 
@@ -100,11 +105,13 @@ Decide when with your form state:
 ## Theme
 
 ```ts
-import { EoThemeService } from "@eoussama/eomponents-angular";
+import { Component, inject } from "@angular/core";
+import { EOMPONENTS, EoThemeService } from "@eoussama/eomponents-angular";
 
 
 
 @Component({
+  selector: "app-theme-toggle",
   imports: [EOMPONENTS],
   template: `<button eoButton (click)="theme.toggle()">{{ theme.resolved() === 'dark' ? 'Light' : 'Dark' }} mode</button>`,
 })
@@ -115,10 +122,12 @@ export class ThemeToggle {
 
 `theme()` and `resolved()` are signals; `set()` and `toggle()` change the theme.
 
-## Configure at start-up
+## Runtime configuration
 
 ```ts
+import { bootstrapApplication } from "@angular/platform-browser";
 import { provideEOmponents } from "@eoussama/eomponents-angular";
+import { App } from "./app/app";
 
 
 
@@ -133,5 +142,9 @@ bootstrapApplication(App, {
 });
 ```
 
-Optional — the directives work without it. It is skipped during server
-rendering.
+Optional: the directives work without it. During server rendering only `prefix` is
+applied; the rest waits for the browser.
+
+The runtime API is re-exported, to change something later: `configure`, `getTheme`,
+`setTheme`, `toggleTheme`, `rememberTheme`, `setToken`, `setColor`, `setPrefix`,
+`classes`, `cx`.
