@@ -1,6 +1,8 @@
 {
   "extends": "./tsconfig.lib.json",
   "compilerOptions": {
+    // The tests share the markup they check with those of the other packages.
+    "rootDir": "../..",
     "noEmit": true
   },
   "files": [],

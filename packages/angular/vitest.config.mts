@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { shared } from "../../config/vitest.shared";
 
 
 
@@ -6,8 +7,11 @@ import { defineConfig } from "vitest/config";
 // JIT compiler — the same artifact an application consumes.
 export default defineConfig({
   test: {
-    environment: "jsdom",
+    ...shared,
     include: ["test/**/*.test.ts"],
-    setupFiles: ["test/setup.ts", "../core/test/dialog.setup.ts"],
+    setupFiles: ["test/setup.ts", ...shared.setupFiles],
+    // Goes through Vite rather than Node.js, which is what maps the coverage back
+    // to the sources.
+    server: { deps: { inline: [/\/angular\/dist\//] } },
   },
 });

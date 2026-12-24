@@ -1,18 +1,24 @@
-import { afterEach } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
 import { setPrefix } from "../src";
 
 
 
 // Every test starts from a blank page. The Sass tests run without one.
-afterEach(() => {
+beforeEach(() => {
   setPrefix("eo");
 
-  if (typeof document === "undefined") {
-    return;
+  if (typeof document !== "undefined") {
+    document.body.innerHTML = "";
+    vi.spyOn(document, "addEventListener");
   }
+});
 
-  document.body.innerHTML = "";
-  document.documentElement.removeAttribute("style");
-  document.documentElement.removeAttribute("data-eo-theme");
+// The library listens to the page for good, which is longer than a test.
+afterEach(() => {
+  vi.unstubAllGlobals();
+
+  if (typeof document !== "undefined") {
+    vi.mocked(document.addEventListener).mock.calls.forEach(listener => document.removeEventListener(...listener));
+  }
 });

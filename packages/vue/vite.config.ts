@@ -1,5 +1,6 @@
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vitest/config";
+import { shared } from "../../config/vitest.shared";
 
 
 
@@ -17,8 +18,7 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "jsdom",
+    ...shared,
     include: ["test/**/*.test.ts"],
-    setupFiles: ["../core/test/dialog.setup.ts"],
   },
 });

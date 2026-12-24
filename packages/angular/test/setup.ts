@@ -7,5 +7,9 @@ import { afterEach } from "vitest";
 
 
 
-TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+// Once for all files: they share a page.
+if (!TestBed.platform) {
+  TestBed.initTestEnvironment(BrowserTestingModule, platformBrowserTesting());
+}
+
 afterEach(() => TestBed.resetTestingModule());
