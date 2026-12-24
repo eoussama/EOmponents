@@ -8,10 +8,7 @@ import Overlays from "./fixtures/Overlays.svelte";
 
 
 
-afterEach(() => {
-  cleanup();
-  document.documentElement.removeAttribute("data-eo-theme");
-});
+afterEach(cleanup);
 
 const state = (): Record<string, unknown> => JSON.parse(screen.getByTestId("state").textContent!);
 

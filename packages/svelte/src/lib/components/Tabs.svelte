@@ -8,7 +8,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import { classes, tabs as createTabs } from "@eoussama/eomponents";
-  import { tick, untrack } from "svelte";
+  import { tick } from "svelte";
   import { css } from "../helpers/index.js";
 
 
@@ -47,11 +47,10 @@
   }: TProps = $props();
 
   let root: HTMLDivElement;
-  let controller: ITabsController | undefined;
+  let controller: ITabsController;
 
   $effect(() => {
-    const instance = createTabs(root, {
-      selected: untrack(() => value),
+    controller = createTabs(root, {
       get activation() {
         return activation;
       },
@@ -60,25 +59,15 @@
         onchange?.(index);
 
         // Controlled: if the parent did not accept the change, snap back.
-        void tick().then(() => {
-          if (value !== instance.selected) {
-            instance.select(value, { silent: true });
-          }
-        });
+        void tick().then(() => controller.select(value, { silent: true }));
       },
     });
 
-    controller = instance;
-
-    return () => {
-      instance.destroy();
-      controller = undefined;
-    };
+    return () => controller.destroy();
   });
 
-  $effect(() => {
-    controller?.select(value, { silent: true });
-  });
+  // Selects the first tab too, once the behavior is there.
+  $effect(() => controller.select(value, { silent: true }));
 </script>
 
 <div bind:this={root} class={[classes.tabs({ color, vertical, fill }), className]} style={css(color, style)} {...rest}>

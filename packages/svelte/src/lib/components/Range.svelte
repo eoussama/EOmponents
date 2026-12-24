@@ -25,11 +25,12 @@
   });
 </script>
 
+<!-- The type comes last: it is what puts the thumb in the middle of the limits. -->
 <input
   bind:this={input}
+  {...rest}
   type="range"
   class={[classes.range({ color }), className]}
   style={css(color, style)}
   bind:value
-  {...rest}
 />

@@ -54,6 +54,7 @@
     dismissOnBackdrop = false,
     closeLabel = "Close",
     onclose,
+    onclick,
     class: className,
     style,
     children,
@@ -70,11 +71,13 @@
   class={[classes.dialog({ color, size }), className]}
   style={css(color, style)}
   aria-labelledby={title ? titleId : undefined}
-  onclose={() => {
+  onclose={({ currentTarget }) => {
     open = false;
-    onclose?.(dialog.returnValue);
+    onclose?.(currentTarget.returnValue);
   }}
   onclick={(event) => {
+    onclick?.(event);
+
     if (dismissOnBackdrop && isBackdropClick(dialog, event)) {
       dialog.close();
     }

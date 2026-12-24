@@ -7,7 +7,7 @@
   import type { TEoColor } from "@eoussama/eomponents";
   import type { Snippet } from "svelte";
   import type { HTMLInputAttributes } from "svelte/elements";
-  import { classes } from "@eoussama/eomponents";
+  import { classes, cx } from "@eoussama/eomponents";
   import { css } from "../helpers/index.js";
 
 
@@ -36,7 +36,7 @@
     block?: boolean;
     /**
      * @description
-     * Which control to render. `select` takes `<option>` children.
+     * Which control to render, an `input` by default. `select` takes `<option>` children.
      */
     as?: "input" | "textarea" | "select";
     value?: string | number | null;
@@ -56,7 +56,7 @@
     error,
     color,
     block,
-    as = "input",
+    as,
     value = $bindable(),
     id,
     class: className,
@@ -74,7 +74,7 @@
     "id": controlId,
     "class": classes.fieldInput(),
     "aria-invalid": error ? ("true" as const) : rest["aria-invalid"],
-    "aria-describedby": message ? messageId : rest["aria-describedby"],
+    "aria-describedby": cx(rest["aria-describedby"], message && messageId) || undefined,
   });
 </script>
 

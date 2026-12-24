@@ -22,12 +22,12 @@
   let { color, size, checked = $bindable(false), class: className, style, children, ...rest }: TProps = $props();
 </script>
 
-<label class={[classes.check({ size }), className]}>
+<label class={[classes.check({ size }), className]} {style}>
   <input
     type="checkbox"
     role="switch"
     class={classes.switch({ color })}
-    style={css(color, style)}
+    style={css(color)}
     bind:checked
     {...rest}
   />

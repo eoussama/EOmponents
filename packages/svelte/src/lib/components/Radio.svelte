@@ -31,7 +31,7 @@
   let { value, group = $bindable(), color, size, class: className, style, children, ...rest }: TProps = $props();
 </script>
 
-<label class={[classes.check({ size }), className]}>
-  <input type="radio" class={classes.radio({ color })} style={css(color, style)} {value} bind:group {...rest} />
+<label class={[classes.check({ size }), className]} {style}>
+  <input type="radio" class={classes.radio({ color })} style={css(color)} {value} bind:group {...rest} />
   {@render children?.()}
 </label>

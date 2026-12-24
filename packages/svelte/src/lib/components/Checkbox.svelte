@@ -36,11 +36,11 @@
   }: TProps = $props();
 </script>
 
-<label class={[classes.check({ size }), className]}>
+<label class={[classes.check({ size }), className]} {style}>
   <input
     type="checkbox"
     class={classes.checkbox({ color })}
-    style={css(color, style)}
+    style={css(color)}
     bind:checked
     bind:indeterminate
     {...rest}
