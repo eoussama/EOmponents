@@ -18,7 +18,7 @@ import { EoAccent } from "./accent.directive";
 })
 export class EoRange extends EoAccent implements DoCheck {
   private readonly element = inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
-  private last = "";
+  private last?: string;
 
   protected readonly hostClass = computed(() => classes.range({ color: this.color() }));
 

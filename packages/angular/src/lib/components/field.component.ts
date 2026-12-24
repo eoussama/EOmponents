@@ -1,5 +1,5 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, Directive, inject, input } from "@angular/core";
-import { classes } from "@eoussama/eomponents";
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChild, Directive, ElementRef, inject, input } from "@angular/core";
+import { classes, cx } from "@eoussama/eomponents";
 
 import { EoAccent } from "../directives";
 import { uniqueId } from "../helpers";
@@ -17,13 +17,14 @@ import { uniqueId } from "../helpers";
   host: {
     "[class]": "hostClass",
     "[attr.id]": "controlId()",
-    "[attr.placeholder]": "placeholder()",
-    "[attr.aria-invalid]": "field?.error() ? \"true\" : null",
-    "[attr.aria-describedby]": "field?.message() ? field?.messageId() : null",
+    "[attr.placeholder]": "isSelect ? null : placeholder()",
+    "[attr.aria-invalid]": "field?.error() ? \"true\" : invalid()",
+    "[attr.aria-describedby]": "descriptions()",
   },
 })
 export class EoInput {
   protected readonly field = inject(EoField, { optional: true });
+  protected readonly isSelect = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement.localName === "select";
   private readonly fallbackId = uniqueId("field");
 
   readonly id = input<string>();
@@ -35,9 +36,21 @@ export class EoInput {
 
   /**
    * @description
+   * An error in the field marks the control invalid by itself.
+   */
+  readonly invalid = input<string | boolean>(undefined, { alias: "aria-invalid" });
+  /**
+   * @description
+   * Ids of elements describing the control, next to the message of its field.
+   */
+  readonly describedBy = input<string>(undefined, { alias: "aria-describedby" });
+
+  /**
+   * @description
    * The id the label points at.
    */
   readonly controlId = computed(() => this.id() ?? this.fallbackId);
+  protected readonly descriptions = computed(() => cx(this.describedBy(), this.field?.message() && this.field.messageId()) || null);
   protected readonly hostClass = classes.fieldInput();
 }
 

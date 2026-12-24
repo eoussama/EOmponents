@@ -1,5 +1,5 @@
 import type { ITabsBehaviorOptions, ITabsController } from "@eoussama/eomponents";
-import { afterNextRender, booleanAttribute, computed, DestroyRef, Directive, effect, ElementRef, inject, input, model } from "@angular/core";
+import { afterRenderEffect, booleanAttribute, computed, DestroyRef, Directive, ElementRef, inject, input, model } from "@angular/core";
 import { classes, tabs } from "@eoussama/eomponents";
 
 import { EoAccent } from "./accent.directive";
@@ -39,7 +39,7 @@ export class EoTabs extends EoAccent {
    * @description
    * `auto` selects on arrow keys; `manual` waits for Enter / Space.
    */
-  readonly activation = input<ITabsBehaviorOptions["activation"]>("auto");
+  readonly activation = input<ITabsBehaviorOptions["activation"]>();
 
   protected readonly hostClass = computed(() =>
     classes.tabs({ color: this.color(), vertical: this.vertical(), fill: this.fill() }),
@@ -53,23 +53,18 @@ export class EoTabs extends EoAccent {
   constructor() {
     super();
 
-    // The behavior needs the rendered tabs, and only exists in the browser.
-    afterNextRender(() => {
-      const { activation } = this;
+    const { activation } = this;
 
-      this.controller = tabs(this.element, {
-        selected: this.selected(),
+    // The behavior needs the rendered tabs, and only exists in the browser. The tab to
+    // select may be a new one.
+    afterRenderEffect(() => {
+      this.controller ??= tabs(this.element, {
         get activation() {
           return activation();
         },
         onChange: ({ index }) => this.selected.set(index),
       });
-    });
-
-    effect(() => {
-      const index = this.selected();
-
-      this.controller?.select(index, { silent: true });
+      this.controller.select(this.selected(), { silent: true });
     });
 
     inject(DestroyRef).onDestroy(() => this.controller?.destroy());
@@ -88,7 +83,10 @@ export class EoTabs extends EoAccent {
  * @description
  * The row of tabs. Give it an `aria-label`.
  */
-@Directive({ selector: "[eoTabList]", host: { "role": "tablist", "[class]": "hostClass" } })
+@Directive({
+  selector: "[eoTabList]",
+  host: { "role": "tablist", "[class]": "hostClass" },
+})
 export class EoTabList {
   protected readonly hostClass = classes.tabsList();
 }

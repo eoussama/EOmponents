@@ -2,18 +2,11 @@ import type { ComponentFixture } from "@angular/core/testing";
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormsModule } from "@angular/forms";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { EOMPONENTS, EoThemeService, provideEOmponents, setTheme } from "../dist";
+import { mount, settle, visible } from "./render.fixture";
 
 
-
-async function render<T>(component: new () => T): Promise<{ fixture: ComponentFixture<T>; host: T; root: HTMLElement }> {
-  const fixture = TestBed.createComponent(component);
-
-  await fixture.whenStable();
-
-  return { fixture, host: fixture.componentInstance, root: fixture.nativeElement as HTMLElement };
-}
 
 function $<T extends HTMLElement>(root: ParentNode, selector: string): T {
   const found = root.querySelector<T>(selector);
@@ -25,10 +18,6 @@ function $<T extends HTMLElement>(root: ParentNode, selector: string): T {
   return found;
 }
 
-afterEach(() => {
-  document.documentElement.removeAttribute("data-eo-theme");
-  document.documentElement.removeAttribute("style");
-});
 
 describe("buttons and labels", () => {
   @Component({
@@ -61,7 +50,7 @@ describe("buttons and labels", () => {
   }
 
   it("renders classes, keeps existing ones and reacts to clicks", async () => {
-    const { root, host } = await render(Host);
+    const { root, host } = await mount(Host);
     const save = $(root, "#save");
 
     expect([...save.classList].sort().join(" ")).toBe("eo-blue eo-btn eo-btn--invert eo-btn--lg mine");
@@ -70,7 +59,7 @@ describe("buttons and labels", () => {
   });
 
   it("applies arbitrary colors inline and follows signal changes", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const link = $(root, "#link");
 
     expect([...link.classList].sort().join(" ")).toBe("eo-btn eo-btn--block");
@@ -86,7 +75,7 @@ describe("buttons and labels", () => {
   });
 
   it("ignores clicks while loading", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const link = $(root, "#link");
 
     link.click();
@@ -102,7 +91,7 @@ describe("buttons and labels", () => {
   });
 
   it("stays disabled after loading when the template says so", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const both = $(root, "#both");
 
     host.off.set(true);
@@ -119,7 +108,7 @@ describe("buttons and labels", () => {
   });
 
   it("groups buttons into a piano and renders a cig", async () => {
-    const { root } = await render(Host);
+    const { root } = await mount(Host);
     const piano = $(root, "[eoPiano]");
 
     expect(piano.getAttribute("role")).toBe("group");
@@ -166,7 +155,7 @@ describe("forms", () => {
   }
 
   it("links label, hint and control, and works with ngModel", async () => {
-    const { root, host } = await render(Host);
+    const { root, host } = await mount(Host);
     const field = $(root, "#email-field");
     const input = $<HTMLInputElement>(field, "input");
 
@@ -183,7 +172,7 @@ describe("forms", () => {
   });
 
   it("marks invalid fields and clears the state with the error", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const field = $(root, "#name-field");
     const input = $(field, "input");
 
@@ -200,7 +189,7 @@ describe("forms", () => {
   });
 
   it("supports selects inside a field", async () => {
-    const { root, host } = await render(Host);
+    const { root, host } = await mount(Host);
     const select = $<HTMLSelectElement>(root, "#country-field select");
 
     expect(select.value).toBe("jp");
@@ -210,7 +199,7 @@ describe("forms", () => {
   });
 
   it("styles checkbox, radio and switch while leaving forms in charge", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const checkbox = $<HTMLInputElement>(root, "[eoCheckbox]");
     const radio = $<HTMLInputElement>(root, "[eoRadio]");
     const toggle = $<HTMLInputElement>(root, "[eoSwitch]");
@@ -238,7 +227,7 @@ describe("forms", () => {
   });
 
   it("keeps the range fill in sync, including values written by forms", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const range = $<HTMLInputElement>(root, "[eoRange]");
 
     expect(range.style.getPropertyValue("--eo-range-fill")).toBe("10%");
@@ -278,7 +267,7 @@ describe("surfaces", () => {
   class Host {}
 
   it("renders alert, card, landleg, progress and spinner", async () => {
-    const { root } = await render(Host);
+    const { root } = await mount(Host);
     const alert = $(root, "eo-alert");
 
     expect([...alert.classList].sort().join(" ")).toBe("eo-alert eo-danger");
@@ -345,38 +334,38 @@ describe("overlays", () => {
     closed: string[] = [];
   }
 
-  const settle = async (fixture: ComponentFixture<unknown>): Promise<void> => {
+  const stabilize = async (fixture: ComponentFixture<unknown>): Promise<void> => {
     await fixture.whenStable();
-    await new Promise(resolve => setTimeout(resolve));
+    await settle();
     await fixture.whenStable();
   };
 
   it("opens and closes the dialog through [(open)]", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const dialog = $<HTMLDialogElement>(root, "dialog");
 
     expect(dialog.open).toBe(false);
     host.open.set(true);
-    await settle(fixture);
+    await stabilize(fixture);
     expect(dialog.open).toBe(true);
     expect([...dialog.classList].sort().join(" ")).toBe("eo-dialog eo-red");
     expect(root.querySelector(`#${dialog.getAttribute("aria-labelledby")}`)?.textContent).toBe("Delete?");
     expect($(dialog, "footer").className).toBe("eo-dialog__footer");
 
     $(dialog, "#cancel").click();
-    await settle(fixture);
+    await stabilize(fixture);
     expect(dialog.open).toBe(false);
 
     host.open.set(true);
-    await settle(fixture);
+    await stabilize(fixture);
     $(dialog, ".eo-dialog__close").click();
-    await settle(fixture);
+    await stabilize(fixture);
     expect(host.open()).toBe(false);
     expect(host.closed).toHaveLength(2);
   });
 
   it("binds the disclosure", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
     const details = $<HTMLDetailsElement>(root, "details");
 
     expect([...details.classList].sort().join(" ")).toBe("eo-disclosure eo-violet");
@@ -386,40 +375,38 @@ describe("overlays", () => {
     details.open = true;
     details.dispatchEvent(new Event("toggle"));
     expect(host.expanded()).toBe(true);
-    await settle(fixture);
+    await stabilize(fixture);
 
     host.expanded.set(false);
-    await settle(fixture);
+    await stabilize(fixture);
     expect(details.open).toBe(false);
   });
 
   it("runs tabs: click, keyboard, binding and late additions", async () => {
-    const { root, host, fixture } = await render(Host);
+    const { root, host, fixture } = await mount(Host);
 
-    await settle(fixture);
+    await stabilize(fixture);
     const tabs = (): HTMLElement[] => [...root.querySelectorAll<HTMLElement>("[role=\"tab\"]")];
-    const visible = (): string =>
-      [...root.querySelectorAll<HTMLElement>("[role=\"tabpanel\"]")].filter(p => !p.hidden).map(p => p.textContent).join();
 
     expect(tabs()[0]!.getAttribute("aria-selected")).toBe("true");
     expect(tabs()[0]!.getAttribute("type")).toBe("button");
-    expect(visible()).toBe("First");
+    expect(visible(root)).toBe("First");
 
     tabs()[2]!.click();
     expect(host.index()).toBe(2);
-    expect(visible()).toBe("Third");
+    expect(visible(root)).toBe("Third");
 
     tabs()[2]!.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
     expect(host.index()).toBe(0);
 
     host.index.set(2);
-    await settle(fixture);
-    expect(visible()).toBe("Third");
+    await stabilize(fixture);
+    expect(visible(root)).toBe("Third");
 
     host.extra.set(true);
-    await settle(fixture);
+    await stabilize(fixture);
     tabs()[3]!.click();
-    expect(visible()).toBe("Bonus");
+    expect(visible(root)).toBe("Bonus");
   });
 });
 
@@ -431,11 +418,11 @@ describe("theme", () => {
     expect(theme.resolved()).toBe("light");
 
     theme.toggle();
-    await new Promise(resolve => setTimeout(resolve));
+    await settle();
     expect(theme.theme()).toBe("dark");
 
     setTheme("light");
-    await new Promise(resolve => setTimeout(resolve));
+    await settle();
     expect(theme.resolved()).toBe("light");
   });
 
@@ -444,7 +431,7 @@ describe("theme", () => {
       providers: [provideEOmponents({ theme: "dark", tokens: { radius: "8px" } })],
     });
     await TestBed.inject(EoThemeService);
-    await new Promise(resolve => setTimeout(resolve));
+    await settle();
 
     expect(document.documentElement.getAttribute("data-eo-theme")).toBe("dark");
     expect(document.documentElement.style.getPropertyValue("--eo-radius")).toBe("8px");
