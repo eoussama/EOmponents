@@ -2,8 +2,28 @@ using Xunit;
 
 namespace EOmponents.Blazor.Tests;
 
+// The prefix is shared by every component, so nothing else runs while it changes.
+[CollectionDefinition(nameof(EoTests), DisableParallelization = true)]
+[Collection(nameof(EoTests))]
 public class EoTests
 {
+    [Fact]
+    public void Follows_the_prefix_of_the_stylesheet()
+    {
+        try
+        {
+            Eo.Prefix = "ui";
+
+            Assert.Equal("ui-btn ui-btn--lg ui-blue", Eo.Block("btn", "blue", ("lg", true)));
+            Assert.Equal("ui-field__input", Eo.Element("field", "input"));
+            Assert.Equal("--ui-accent: teal(1)", Eo.Accent("teal(1)"));
+        }
+        finally
+        {
+            Eo.Prefix = null;
+        }
+    }
+
     [Fact]
     public void Builds_class_names()
     {

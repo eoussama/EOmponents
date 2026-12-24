@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
@@ -12,9 +13,10 @@ public static partial class Eo
 {
     /// <summary>
     /// The prefix the stylesheet was compiled with. Change it once at start-up
-    /// if you changed <c>$prefix</c> in Sass.
+    /// if you changed <c>$prefix</c> in Sass. <c>null</c> goes back to the default.
     /// </summary>
-    public static string Prefix { get; set; } = "eo";
+    [AllowNull]
+    public static string Prefix { get => field ?? "eo"; set; }
 
     [GeneratedRegex("^[a-zA-Z][a-zA-Z0-9-]*$")]
     private static partial Regex PaletteName();

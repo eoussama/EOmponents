@@ -1,0 +1,91 @@
+@* What the components have in common: options, accents and passed-through attributes. *@
+@inherits BunitContext
+
+@code {
+    [Theory]
+    [InlineData(typeof(EoAlert), "Variant", "solid", "eo-alert--solid")]
+    [InlineData(typeof(EoButton), "Variant", "invert", "eo-btn--invert")]
+    [InlineData(typeof(EoButton), "Variant", "ghost", "eo-btn--ghost")]
+    [InlineData(typeof(EoButton), "Variant", "flat", "eo-btn--flat")]
+    [InlineData(typeof(EoButton), "Size", "sm", "eo-btn--sm")]
+    [InlineData(typeof(EoButton), "Size", "lg", "eo-btn--lg")]
+    [InlineData(typeof(EoButton), "Block", true, "eo-btn--block")]
+    [InlineData(typeof(EoButton), "Icon", true, "eo-btn--icon")]
+    [InlineData(typeof(EoCheckbox), "Size", "sm", "eo-check--sm")]
+    [InlineData(typeof(EoCheckbox), "Size", "lg", "eo-check--lg")]
+    [InlineData(typeof(EoCig), "Variant", "invert", "eo-cig--invert")]
+    [InlineData(typeof(EoCig), "Round", true, "eo-cig--round")]
+    [InlineData(typeof(EoCig), "Size", "sm", "eo-cig--sm")]
+    [InlineData(typeof(EoCig), "Size", "lg", "eo-cig--lg")]
+    [InlineData(typeof(EoField), "Block", true, "eo-field--block")]
+    [InlineData(typeof(EoField), "Error", "Too short.", "eo-field--invalid")]
+    [InlineData(typeof(EoPiano), "Vertical", true, "eo-piano--vertical")]
+    [InlineData(typeof(EoPiano), "Block", true, "eo-piano--block")]
+    [InlineData(typeof(EoSpinner), "Size", "sm", "eo-spinner--sm")]
+    [InlineData(typeof(EoSpinner), "Size", "lg", "eo-spinner--lg")]
+    [InlineData(typeof(EoSwitch), "Size", "sm", "eo-check--sm")]
+    [InlineData(typeof(EoSwitch), "Size", "lg", "eo-check--lg")]
+    public void Turns_an_option_into_a_modifier(Type component, string option, object value, string modifier)
+    {
+        var block = modifier.Split("--")[0];
+
+        Assert.Equal(block, RenderRoot(component, []).ClassName);
+        Assert.Equal($"{block} {modifier}", RenderRoot(component, new() { [option] = value }).ClassName);
+    }
+
+    [Theory]
+    [InlineData(typeof(EoAlert))]
+    [InlineData(typeof(EoButton))]
+    [InlineData(typeof(EoCard))]
+    [InlineData(typeof(EoCig))]
+    [InlineData(typeof(EoDisclosure))]
+    [InlineData(typeof(EoPiano))]
+    [InlineData(typeof(EoProgress))]
+    [InlineData(typeof(EoSpinner))]
+    public void Adds_the_accent_and_the_attributes_to_the_element(Type component)
+    {
+        var element = RenderRoot(component, new()
+        {
+            ["Color"] = "#0d9488",
+            ["class"] = "mine",
+            ["style"] = "margin: 0",
+            ["lang"] = "en",
+        });
+
+        Assert.EndsWith(" mine", element.ClassName);
+        Assert.Equal("--eo-accent: #0d9488; margin: 0", element.GetAttribute("style"));
+        Assert.Equal("en", element.GetAttribute("lang"));
+    }
+
+    [Theory]
+    [InlineData(typeof(EoCheckbox), "margin: 0", "--eo-accent: #0d9488")]
+    [InlineData(typeof(EoField), "--eo-accent: #0d9488; margin: 0", null)]
+    [InlineData(typeof(EoSwitch), "margin: 0", "--eo-accent: #0d9488")]
+    public void Splits_the_attributes_of_a_control_over_its_wrapper_and_its_input(Type component, string style, string? inputStyle)
+    {
+        var wrapper = RenderRoot(component, new()
+        {
+            ["Color"] = "#0d9488",
+            ["class"] = "mine",
+            ["style"] = "margin: 0",
+            ["name"] = "answer",
+        });
+        var input = wrapper.QuerySelector("input")!;
+
+        Assert.EndsWith(" mine", wrapper.ClassName);
+        Assert.Equal(style, wrapper.GetAttribute("style"));
+        Assert.False(wrapper.HasAttribute("name"));
+        Assert.Equal(inputStyle, input.GetAttribute("style"));
+        Assert.Equal("answer", input.GetAttribute("name"));
+    }
+
+    [Fact]
+    public void Leaves_the_required_texts_empty_until_they_are_set()
+    {
+        Assert.Equal("", new EoDisclosure().Summary);
+        Assert.Equal("", new EoField().Label);
+    }
+
+    private IElement RenderRoot(Type component, Dictionary<string, object> parameters) =>
+        Render(@<DynamicComponent Type="component" Parameters="parameters!" />).Find("*");
+}

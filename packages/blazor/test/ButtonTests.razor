@@ -9,13 +9,6 @@
         button.MarkupMatches(@<button type="button" class="eo-btn eo-btn--ghost eo-btn--lg eo-blue mine">Save</button>);
     }
 
-    [Fact]
-    public void Passes_any_css_color_as_the_accent()
-    {
-        var button = Render(@<EoButton Color="#0d9488" style="margin: 0">Save</EoButton>);
-
-        button.MarkupMatches(@<button type="button" class="eo-btn" style="--eo-accent: #0d9488; margin: 0">Save</button>);
-    }
 
     [Fact]
     public void Calls_both_spellings_of_the_click_handler()
@@ -40,6 +33,20 @@
         Assert.Equal("true", button.GetAttribute("aria-busy"));
         Assert.Equal("true", button.GetAttribute("aria-disabled"));
         Assert.False(button.HasAttribute("disabled"));
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void Keeps_clicks_from_the_form_and_the_parents_while_loading(bool loading)
+    {
+        var clicks = 0;
+        var button = Render(@<div @onclick="() => clicks++"><EoButton Type="submit" Loading="loading">Save</EoButton></div>).Find("button");
+
+        button.Click();
+
+        Assert.Equal(loading ? 0 : 1, clicks);
+        Assert.Equal(loading, button.HasAttribute("blazor:onclick:preventDefault"));
     }
 
     [Fact]

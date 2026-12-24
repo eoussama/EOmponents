@@ -28,6 +28,26 @@
         Assert.Contains("eo-field--invalid", field.Find(".eo-field").ClassList);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    public void Renders_a_plain_field_without_a_message(string? message)
+    {
+        Render(@<EoField Label="Name" Id="name" Hint="@message" Error="@message" />).MarkupMatches(
+            @<div class="eo-field">
+                <div class="eo-field__box">
+                    <input id="name" type="text" class="eo-field__input" placeholder=" " />
+                    <label class="eo-field__label" for="name">Name</label>
+                </div>
+            </div>);
+    }
+
+    [Fact]
+    public void Keeps_an_invalid_state_the_caller_sets()
+    {
+        Assert.Equal("grammar", Render(@<EoField Label="Bio" aria-invalid="grammar" />).Find("input").GetAttribute("aria-invalid"));
+    }
+
     [Fact]
     public void Gives_every_field_an_id_of_its_own()
     {
@@ -65,9 +85,13 @@
 
         var choice = Render(@<DynamicComponent Type="component" Parameters="parameters" />);
 
+        Assert.False(choice.Find("input").HasAttribute("checked"));
+
         choice.Find("input").Change(true);
 
         Assert.True(isChecked);
+        Assert.True(choice.Find("input").HasAttribute("checked"));
+        Assert.Equal("checkbox", choice.Find("input").GetAttribute("type"));
         Assert.Equal(role, choice.Find("input").GetAttribute("role"));
         Assert.Equal($"{css} eo-green", choice.Find("input").ClassName);
         Assert.Equal("Wi-Fi", choice.Find("label.eo-check").TextContent.Trim());
@@ -81,15 +105,5 @@
         checkbox.Find("input").Change(true);
 
         Assert.True(checkbox.Find("input").HasAttribute("checked"));
-    }
-
-    [Fact]
-    public void Puts_the_class_and_style_on_the_label_and_the_rest_on_the_input()
-    {
-        Render(@<EoCheckbox class="mine" style="margin: 0" name="terms" required Color="#0d9488">Terms</EoCheckbox>).MarkupMatches(
-            @<label class="eo-check mine" style="margin: 0">
-                <input type="checkbox" class="eo-checkbox" style="--eo-accent: #0d9488" name="terms" required />
-                Terms
-            </label>);
     }
 }
