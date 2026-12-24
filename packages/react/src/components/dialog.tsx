@@ -69,9 +69,7 @@ export const Dialog = /* @__PURE__ */ forwardRef<HTMLDialogElement, IDialogProps
   const titleId = useId();
 
   useEffect(() => {
-    if (localRef.current) {
-      syncDialog(localRef.current, open);
-    }
+    syncDialog(localRef.current!, open);
   }, [open]);
 
   return (
@@ -107,7 +105,7 @@ export const Dialog = /* @__PURE__ */ forwardRef<HTMLDialogElement, IDialogProps
                       type="button"
                       className={classes.dialogClose()}
                       aria-label={closeLabel}
-                      onClick={() => localRef.current?.close()}
+                      onClick={() => localRef.current!.close()}
                     >
                       ×
                     </button>

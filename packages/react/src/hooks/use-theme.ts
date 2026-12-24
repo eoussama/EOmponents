@@ -27,6 +27,11 @@ export interface IUseTheme {
   toggle: () => void;
 }
 
+// Functions of their own, not one for each render: React would read the page again after it.
+const readTheme = (): TEoTheme | null => getTheme();
+
+const readResolved = (): string => resolveTheme();
+
 const subscribe = (notify: () => void): (() => void) => onThemeChange(notify);
 
 const apply = (theme: TEoTheme | null): void => setTheme(theme);
@@ -40,8 +45,8 @@ const toggle = (): void => void toggleTheme();
  * @returns The current theme and the functions that change it.
  */
 export function useTheme(): IUseTheme {
-  const theme = useSyncExternalStore(subscribe, () => getTheme(), () => null);
-  const resolved = useSyncExternalStore(subscribe, () => resolveTheme(), () => "light");
+  const theme = useSyncExternalStore(subscribe, readTheme, () => null);
+  const resolved = useSyncExternalStore(subscribe, readResolved, () => "light");
 
   return { theme, resolved, setTheme: apply, toggle };
 }

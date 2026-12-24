@@ -5,6 +5,7 @@ import { forwardRef, useEffect, useRef } from "react";
 import { useMergedRef, withAccent } from "../helpers";
 
 
+
 export interface ITabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "onChange">, ITabsOptions {
   /**
    * @description
@@ -47,19 +48,14 @@ export const Tabs = /* @__PURE__ */ forwardRef<HTMLDivElement, ITabsProps>((
   const localRef = useRef<HTMLDivElement | null>(null);
   const mergedRef = useMergedRef(localRef, ref);
   const controllerRef = useRef<ITabsController | null>(null);
-  const latestRef = useRef({ value, defaultValue, activation, onChange });
+  const latest = { value, defaultValue, activation, onChange };
+  const latestRef = useRef(latest);
 
-  latestRef.current = { value, defaultValue, activation, onChange };
+  latestRef.current = latest;
 
   useEffect(() => {
-    const element = localRef.current;
-
-    if (!element) {
-      return;
-    }
-
-    const instance = createTabs(element, {
-      selected: latestRef.current.value ?? latestRef.current.defaultValue,
+    const instance = createTabs(localRef.current!, {
+      selected: latestRef.current.defaultValue,
       get activation() {
         return latestRef.current.activation;
       },
@@ -67,31 +63,17 @@ export const Tabs = /* @__PURE__ */ forwardRef<HTMLDivElement, ITabsProps>((
         latestRef.current.onChange?.(index);
 
         // Controlled: if the parent did not accept the change, snap back.
-        queueMicrotask(() => {
-          const controlled = latestRef.current.value;
-
-          if (controlled !== undefined && controlled !== instance.selected) {
-            instance.select(controlled, { silent: true });
-          }
-        });
+        queueMicrotask(() => instance.select(latestRef.current.value, { silent: true }));
       },
     });
 
     controllerRef.current = instance;
 
-    return () => {
-      instance.destroy();
-      controllerRef.current = null;
-    };
+    return () => instance.destroy();
   }, []);
 
-  // After every render: pick up added / removed tabs and follow `value`.
-  useEffect(() => {
-    controllerRef.current?.refresh();
-    if (value !== undefined) {
-      controllerRef.current?.select(value, { silent: true });
-    }
-  });
+  // After every render: the tab to select may be a new one.
+  useEffect(() => controllerRef.current!.select(value, { silent: true }));
 
   return (
     <div

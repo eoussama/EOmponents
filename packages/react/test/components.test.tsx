@@ -1,5 +1,8 @@
+import type { FormEvent } from "react";
+import type { IUseTheme } from "../src";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { createRef, StrictMode, useState } from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Alert,
@@ -31,10 +34,7 @@ import {
 
 
 
-afterEach(() => {
-  cleanup();
-  document.documentElement.removeAttribute("data-eo-theme");
-});
+afterEach(cleanup);
 
 describe("button", () => {
   it("renders classes, defaults to type=\"button\" and forwards props", () => {
@@ -88,6 +88,17 @@ describe("button", () => {
     expect(button.hasAttribute("aria-disabled")).toBe(false);
   });
 
+  it("hands the capture phase of a click to its user, but not while loading", () => {
+    const onClickCapture = vi.fn();
+    const { rerender } = render(<Button onClickCapture={onClickCapture}>Save</Button>);
+
+    fireEvent.click(screen.getByRole("button"));
+    expect(onClickCapture).toHaveBeenCalledOnce();
+    rerender(<Button loading onClickCapture={onClickCapture}>Save</Button>);
+    fireEvent.click(screen.getByRole("button"));
+    expect(onClickCapture).toHaveBeenCalledOnce();
+  });
+
   it("groups into a piano", () => {
     render(
       <Piano color="blue" vertical aria-label="Zoom">
@@ -126,6 +137,22 @@ describe("field", () => {
     expect(input.closest(".eo-field")!.classList.contains("eo-field--invalid")).toBe(true);
   });
 
+  it("keeps the messages and the state its user gives it", () => {
+    render(
+      <>
+        <p id="note">Note</p>
+        <Field label="Alone" aria-describedby="note" aria-invalid="true" />
+        <Field label="Both" aria-describedby="note" hint="Hint" />
+        <Field label="Neither" aria-invalid="false" error="Error" />
+      </>,
+    );
+
+    expect(screen.getByLabelText("Alone").getAttribute("aria-describedby")).toBe("note");
+    expect(screen.getByLabelText("Alone").getAttribute("aria-invalid")).toBe("true");
+    expect(screen.getByLabelText("Both").getAttribute("aria-describedby")).toBe(`note ${screen.getByLabelText("Both").id}-message`);
+    expect(screen.getByLabelText("Neither").getAttribute("aria-invalid")).toBe("true");
+  });
+
   it("renders a textarea or a select", () => {
     render(
       <>
@@ -142,6 +169,11 @@ describe("field", () => {
     expect(select.tagName).toBe("SELECT");
     expect(select.value).toBe("jp");
     expect(select.hasAttribute("placeholder")).toBe(false);
+  });
+
+  it("has options in a select only", () => {
+    render(<Field label="Name"><option>One</option></Field>);
+    expect(screen.getByLabelText("Name").children).toHaveLength(0);
   });
 });
 
@@ -178,6 +210,24 @@ describe("choices", () => {
 
     rerender(<Checkbox aria-label="All" className="x" />);
     expect(checkbox.indeterminate).toBe(false);
+  });
+
+  it("have a name in the developer tools", () => {
+    expect([Checkbox, Radio, Switch].map(({ displayName }) => displayName)).toEqual(["Checkbox", "Radio", "Switch"]);
+  });
+
+  it("fills the range as the thumb moves, before its user hears about it", () => {
+    const onInput = vi.fn((event: FormEvent<HTMLInputElement>) => event.currentTarget.style.getPropertyValue("--eo-range-fill"));
+    const { rerender } = render(<Range defaultValue={20} onInput={onInput} />);
+    const range = screen.getByRole<HTMLInputElement>("slider");
+
+    expect(range.style.getPropertyValue("--eo-range-fill")).toBe("20%");
+    fireEvent.input(range, { target: { value: "60" } });
+    expect(onInput).toHaveReturnedWith("60%");
+
+    rerender(<Range defaultValue={20} />);
+    fireEvent.input(range, { target: { value: "80" } });
+    expect(range.style.getPropertyValue("--eo-range-fill")).toBe("80%");
   });
 
   it("keeps the range fill in sync", () => {
@@ -304,13 +354,45 @@ describe("dialog", () => {
     expect(onClose).toHaveBeenCalledOnce();
     expect(document.querySelector("dialog")!.open).toBe(false);
   });
+
+  it("is open from the start when asked to, and returns the value it is closed with", () => {
+    const onClose = vi.fn();
+
+    render(<Dialog open onClose={onClose}>Text</Dialog>);
+
+    const dialog = document.querySelector("dialog")!;
+
+    expect(dialog.open).toBe(true);
+    act(() => dialog.close("saved"));
+    expect(onClose).toHaveBeenCalledExactlyOnceWith("saved");
+  });
+
+  it("closes on a click on the backdrop only when asked to", () => {
+    const onClick = vi.fn();
+    const view = (dismissOnBackdrop?: boolean) => <Dialog open onClose={() => {}} onClick={onClick} dismissOnBackdrop={dismissOnBackdrop}>Text</Dialog>;
+    const { rerender } = render(view());
+    const dialog = document.querySelector("dialog")!;
+
+    fireEvent.click(dialog, { clientX: 1 });
+    expect(dialog.open).toBe(true);
+
+    rerender(view(true));
+    fireEvent.click(dialog);
+    expect(dialog.open).toBe(true);
+    fireEvent.click(dialog, { clientX: 1 });
+    expect(dialog.open).toBe(false);
+    expect(onClick).toHaveBeenCalledTimes(3);
+
+    // Nobody has to listen.
+    rerender(<Dialog open={false} onClose={() => {}}>Text</Dialog>);
+    fireEvent.click(dialog);
+  });
 });
 
 describe("disclosure", () => {
   it("renders details and reports toggling", () => {
     const onToggle = vi.fn();
-
-    render(
+    const { rerender } = render(
       <Disclosure summary="More" color="violet" name="faq" onToggle={onToggle}>
         Hidden
       </Disclosure>,
@@ -323,7 +405,14 @@ describe("disclosure", () => {
 
     details.open = true;
     fireEvent(details, new Event("toggle"));
-    expect(onToggle).toHaveBeenCalledWith(true);
+    expect(onToggle).toHaveBeenLastCalledWith(true);
+    details.open = false;
+    fireEvent(details, new Event("toggle"));
+    expect(onToggle).toHaveBeenLastCalledWith(false);
+
+    rerender(<Disclosure summary="More">Hidden</Disclosure>);
+    fireEvent(details, new Event("toggle"));
+    expect(onToggle).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -361,17 +450,6 @@ describe("tabs", () => {
     expect(three!.getAttribute("aria-selected")).toBe("false");
   });
 
-  it("attaches the ref of the user once, and runs its cleanup", () => {
-    const cleanup = vi.fn();
-    const ref = vi.fn(() => cleanup);
-    const { rerender, unmount } = render(<Range ref={ref} />);
-
-    rerender(<Range ref={ref} color="blue" />);
-    expect(ref).toHaveBeenCalledOnce();
-    unmount();
-    expect(cleanup).toHaveBeenCalledOnce();
-  });
-
   it("changes on click and with the keyboard", () => {
     const onChange = vi.fn();
 
@@ -387,16 +465,50 @@ describe("tabs", () => {
     expect(document.activeElement).toBe(one);
   });
 
+  it("leaves the selection to itself when it is not controlled", async () => {
+    const { rerender } = render(tree());
+
+    await act(async () => fireEvent.click(screen.getAllByRole("tab")[2]!));
+    expect(screen.getByRole("tabpanel").textContent).toBe("Third");
+    rerender(tree({ color: "red" }));
+    expect(screen.getByRole("tabpanel").textContent).toBe("Third");
+  });
+
+
+  it("works in strict mode, and lets go of the page when it leaves", () => {
+    const onChange = vi.fn();
+    const { container, unmount } = render(<StrictMode>{tree({ onChange })}</StrictMode>);
+    const root = container.firstElementChild!;
+
+    fireEvent.click(screen.getAllByRole("tab")[2]!);
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(2);
+    expect(root.hasAttribute("data-eo-tabs-root")).toBe(true);
+    unmount();
+    expect(root.hasAttribute("data-eo-tabs-root")).toBe(false);
+  });
+
+
   it("respects defaultValue", () => {
     render(tree({ defaultValue: 2 }));
     expect(screen.getByRole("tabpanel").textContent).toBe("Third");
   });
 
   it("can be controlled, and snaps back when the parent refuses a change", async () => {
+    const changed = vi.fn();
+    const onChange = vi.fn();
+
     function Controlled({ locked }: { locked: boolean }) {
       const [value, setValue] = useState(2);
 
-      return tree({ value, onChange: index => !locked && setValue(index) });
+      return tree({
+        value,
+        onChange: (index) => {
+          onChange(index);
+          if (!locked) {
+            setValue(index);
+          }
+        },
+      });
     }
 
     const { unmount } = render(<Controlled locked={false} />);
@@ -406,9 +518,25 @@ describe("tabs", () => {
     expect(screen.getByRole("tabpanel").textContent).toBe("First");
     unmount();
 
-    render(<Controlled locked />);
+    onChange.mockClear();
+
+    const { container } = render(<Controlled locked />);
+
+    container.firstElementChild!.addEventListener("eo:change", changed);
     await act(async () => fireEvent.click(screen.getAllByRole("tab")[0]!));
     expect(screen.getByRole("tabpanel").textContent).toBe("Third");
+    // Going back is not a change of its own.
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(0);
+    expect(changed).toHaveBeenCalledOnce();
+  });
+
+  it("follows its parent without reporting it", () => {
+    const onChange = vi.fn();
+    const { rerender } = render(tree({ value: 0, onChange }));
+
+    rerender(tree({ value: 2, onChange }));
+    expect(screen.getByRole("tabpanel").textContent).toBe("Third");
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   it("picks up tabs added later", () => {
@@ -436,6 +564,45 @@ describe("tabs", () => {
   });
 });
 
+describe("refs", () => {
+  it("attaches the ref of the user once, and runs its cleanup", () => {
+    const cleanup = vi.fn();
+    const ref = vi.fn(() => cleanup);
+    const { rerender, unmount } = render(<Range ref={ref} />);
+
+    rerender(<Range ref={ref} color="blue" />);
+    expect(ref).toHaveBeenCalledExactlyOnceWith(screen.getByRole("slider"));
+    unmount();
+    expect(cleanup).toHaveBeenCalledOnce();
+    expect(ref).toHaveBeenCalledOnce();
+  });
+
+  it("clears a ref without a cleanup", () => {
+    const seen: unknown[] = [];
+    const object = createRef<HTMLInputElement>();
+    const { unmount } = render(
+      <>
+        <Range ref={(element) => { seen.push(element?.type ?? null); }} />
+        <Range ref={object} />
+      </>,
+    );
+
+    expect(object.current!.type).toBe("range");
+    unmount();
+    expect(seen).toEqual(["range", null]);
+    expect(object.current).toBeNull();
+  });
+
+  it("follows a ref that changes", () => {
+    const [first, second] = [createRef<HTMLInputElement>(), createRef<HTMLInputElement>()];
+    const { rerender } = render(<Range ref={first} />);
+
+    rerender(<Range ref={second} />);
+    expect(first.current).toBeNull();
+    expect(second.current).toBe(screen.getByRole("slider"));
+  });
+});
+
 describe("useTheme", () => {
   it("follows and controls the page theme", async () => {
     function Toggle() {
@@ -451,5 +618,31 @@ describe("useTheme", () => {
     expect(button.textContent).toBe("dark/dark");
     await act(async () => setTheme("light"));
     expect(button.textContent).toBe("light/light");
+  });
+
+  it("applies a theme, or none", async () => {
+    let theme: IUseTheme;
+
+    function Reader() {
+      theme = useTheme();
+
+      return null;
+    }
+    render(<Reader />);
+    await act(async () => theme.setTheme("ocean"));
+    expect(document.documentElement.getAttribute("data-eo-theme")).toBe("ocean");
+    expect(theme!).toMatchObject({ theme: "ocean", resolved: "ocean" });
+    await act(async () => theme.setTheme(null));
+    expect(document.documentElement.hasAttribute("data-eo-theme")).toBe(false);
+  });
+
+  it("starts from no theme on a server, whatever the page has", () => {
+    function Reader() {
+      const { theme, resolved } = useTheme();
+
+      return <p>{`${theme}/${resolved}`}</p>;
+    }
+    setTheme("dark");
+    expect(renderToString(<Reader />)).toBe("<p>null/light</p>");
   });
 });

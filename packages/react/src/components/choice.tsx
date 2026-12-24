@@ -31,9 +31,7 @@ function build<P extends IChoiceProps & { indeterminate?: boolean }>(kind: TKind
     const mergedRef = useMergedRef(localRef, ref);
 
     useEffect(() => {
-      if (kind === "checkbox" && localRef.current) {
-        localRef.current.indeterminate = Boolean(indeterminate);
-      }
+      localRef.current!.indeterminate = Boolean(indeterminate);
     }, [indeterminate]);
 
     const input = (

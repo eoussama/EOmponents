@@ -23,9 +23,7 @@ export const Range = /* @__PURE__ */ forwardRef<HTMLInputElement, IRangeProps>((
 
   // Runs after every render so controlled value / min / max changes are reflected.
   useEffect(() => {
-    if (localRef.current) {
-      syncRange(localRef.current);
-    }
+    syncRange(localRef.current!);
   });
 
   return (
