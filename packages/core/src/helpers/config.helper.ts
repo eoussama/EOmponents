@@ -61,22 +61,9 @@ export function getToken(name: string, target?: TNullable<Element>): string {
  * @param target - The element to change, the root element by default.
  */
 export function setColor(name: string, value: string, target?: TNullable<HTMLElement>): void {
-  const el = resolveRoot(target);
-
-  if (!el) {
-    return;
-  }
-
-  el.style.setProperty(prop(`color-${name}`), value);
-
-  const ink = onColor(value);
-
-  if (ink) {
-    el.style.setProperty(prop(`on-${name}`), ink);
-  }
-  else {
-    el.style.removeProperty(prop(`on-${name}`));
-  }
+  setToken(`color-${name}`, value, target);
+  // An empty value removes the property, and leaves the text color to the stylesheet.
+  setToken(`on-${name}`, onColor(value) ?? "", target);
 }
 
 /**
@@ -87,10 +74,8 @@ export function setColor(name: string, value: string, target?: TNullable<HTMLEle
  * @param target - The element to change, the root element by default.
  */
 export function unsetColor(name: string, target?: TNullable<HTMLElement>): void {
-  const el = resolveRoot(target);
-
-  el?.style.removeProperty(prop(`color-${name}`));
-  el?.style.removeProperty(prop(`on-${name}`));
+  unsetToken(`color-${name}`, target);
+  unsetToken(`on-${name}`, target);
 }
 
 /**
@@ -149,13 +134,9 @@ export function configure(config: IEoConfig): () => void {
   }
 
   return () => {
+    // Properties that were not there have an empty value, which removes them.
     for (const [property, previous] of touched) {
-      if (previous) {
-        el.style.setProperty(property, previous);
-      }
-      else {
-        el.style.removeProperty(property);
-      }
+      el.style.setProperty(property, previous);
     }
 
     // `null` is a theme to go back to: there was no attribute before.

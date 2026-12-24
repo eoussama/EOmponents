@@ -41,7 +41,7 @@ function reserveScrollbar(element: HTMLDialogElement): void {
   const page = element.ownerDocument;
   const { body, documentElement: root } = page;
   // The dialog may be in a frame or a popup.
-  const view = page.defaultView ?? globalThis;
+  const view = page.defaultView!;
   const { innerWidth } = view;
   const { overflowY, scrollbarGutter } = view.getComputedStyle(root);
 

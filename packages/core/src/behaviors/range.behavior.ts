@@ -10,7 +10,7 @@ import { prop } from "../helpers";
  * @returns The percentage.
  */
 export function rangePercent(input: HTMLInputElement): number {
-  const min = Number(input.min || 0);
+  const min = Number(input.min);
   const max = Number(input.max || 100);
   const value = Number(input.value);
 

@@ -19,11 +19,13 @@ const UNITS: Record<string, number> = { deg: 1, grad: 0.9, rad: 180 / Math.PI, t
 
 // One component of a color function as a number. `whole` is what `100%` stands for.
 function component(token: TUnsafe<string>, whole: number): number {
-  const [, value, unit = "deg"] = COMPONENT.exec(token ?? "") ?? [];
+  const match = COMPONENT.exec(String(token));
 
-  if (!value) {
+  if (!match) {
     return token === "none" ? 0 : Number.NaN;
   }
+
+  const [, value, unit = "deg"] = match;
 
   return Number(value) * (unit === "%" ? whole / 100 : UNITS[unit.toLowerCase()]!);
 }
@@ -51,6 +53,7 @@ function fromHwb(hue: number, whiteness: number, blackness: number): TRgb {
 function gamma(value: number): number {
   const v = Math.abs(value);
 
+  // Stryker disable next-line EqualityOperator: no color lands on the very value where the two halves meet.
   return Math.sign(value) * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
 }
 
@@ -70,10 +73,15 @@ function fromOklch(lightness: number, chroma: number, hue: number): TRgb {
 }
 
 function parseFunction(input: string): TNullable<TRgb> {
-  const [, name, body] = COLOR_FN.exec(input) ?? [];
-  const args = body?.trim().split(/[\s,]+/) ?? [];
+  const match = COLOR_FN.exec(input);
 
-  switch (name?.toLowerCase()) {
+  if (!match) {
+    return null;
+  }
+
+  const args = match[2]!.trim().split(/[\s,]+/);
+
+  switch (match[1]!.toLowerCase()) {
     case "rgb":
       return [component(args[0], 255), component(args[1], 255), component(args[2], 255)];
 
@@ -86,13 +94,11 @@ function parseFunction(input: string): TNullable<TRgb> {
     case "oklch":
       return fromOklch(component(args[0], 1), component(args[1], 0.4), component(args[2], 360));
 
-    case "color":
-      return args[0]?.toLowerCase() === "srgb"
+    // `color()`, which is only read in sRGB.
+    default:
+      return args[0]!.toLowerCase() === "srgb"
         ? [component(args[1], 1) * 255, component(args[2], 1) * 255, component(args[3], 1) * 255]
         : null;
-
-    default:
-      return null;
   }
 }
 

@@ -1,4 +1,3 @@
-import type { TNullable } from "@eoussama/core";
 import { isFunction } from "@eoussama/core";
 import { cls, data, toggleTheme } from "../helpers";
 import { blockClick } from "./busy.behavior";
@@ -17,17 +16,16 @@ function delegate(): void {
   delegated = true;
 
   document.addEventListener("click", (event) => {
-    const target = event.target as TNullable<Element>;
-
-    if (target?.closest?.(`.${cls("btn")}[aria-busy="true"]`)) {
+    // The document has no `closest()`, and can be clicked from a script.
+    if ((event.target as Element).closest?.(`.${cls("btn")}[aria-busy="true"]`)) {
       blockClick(event);
     }
   }, true);
 
   document.addEventListener("click", (event) => {
-    const target = event.target as TNullable<Element>;
+    const target = event.target as Element;
 
-    if (!target?.closest) {
+    if (!target.closest) {
       return;
     }
 
@@ -35,7 +33,7 @@ function delegate(): void {
     const opener = target.closest(`[${data("open")}]`);
 
     if (opener) {
-      const element = document.getElementById(opener.getAttribute(data("open")) ?? "");
+      const element = document.getElementById(opener.getAttribute(data("open"))!);
 
       if (element instanceof HTMLDialogElement) {
         syncDialog(element, true);
