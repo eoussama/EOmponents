@@ -1,7 +1,8 @@
 # Examples
 
-The same small form — a field, a checkbox, a range, tabs, a dialog and a theme
-toggle — built once with each framework package.
+The same small form, with a field, a checkbox, a range, tabs, a dialog and a theme
+toggle, built once with each npm framework package. There is no Blazor page: that
+library has [tests of its own](../../packages/blazor/test).
 
 ```sh
 pnpm build                               # at the repository root, once

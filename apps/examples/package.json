@@ -2,7 +2,7 @@
   "name": "@eoussama/eomponents-examples",
   "type": "module",
   "private": true,
-  "description": "The same small form built with each framework package, and a real-browser test that drives all four.",
+  "description": "The same small form built with the React, Vue, Svelte and Angular packages, and a real-browser test that drives all four.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
