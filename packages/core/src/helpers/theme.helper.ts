@@ -34,19 +34,26 @@ export function getTheme(target?: TNullable<Element>): TNullable<TEoTheme> {
 
 /**
  * @description
- * The theme actually painted: `auto` becomes `light` or `dark`.
+ * The theme actually painted: `auto` becomes `light` or `dark`, and so does no
+ * theme at all, whatever the default of the stylesheet is.
  *
  * @param target - The element to read, the root element by default.
  * @returns The name of the painted theme.
  */
 export function resolveTheme(target?: TNullable<Element>): string {
-  const theme = getTheme(target);
+  const el = resolveRoot(target);
+  const theme = getTheme(el);
 
   if (theme === "auto") {
     return darkMedia()?.matches ? "dark" : "light";
   }
 
-  return theme ?? "light";
+  if (theme) {
+    return theme;
+  }
+
+  // The default of the stylesheet, or the theme around the element. Both set `color-scheme`.
+  return el && globalThis.getComputedStyle?.(el).colorScheme === "dark" ? "dark" : "light";
 }
 
 /**
@@ -121,8 +128,8 @@ export function toggleTheme(target?: TNullable<Element>): "light" | "dark" {
 /**
  * @description
  * Calls `listener` whenever the painted theme of `target` changes: through
- * `setTheme()`, a direct attribute change, or the operating system switching
- * while the theme is `auto`.
+ * `setTheme()`, a direct attribute change, the operating system switching while
+ * the theme is `auto`, or the theme around `target` while it has none itself.
  *
  * @param listener - Receives the theme and what it resolves to.
  * @param target - The element to watch, the root element by default.
@@ -133,11 +140,6 @@ export function onThemeChange(
   target?: TNullable<Element>,
 ): () => void {
   const el = resolveRoot(target);
-
-  if (!el) {
-    return () => {};
-  }
-
   const read = (): IThemeChangeDetail => ({ theme: getTheme(el), resolved: resolveTheme(el) });
   let last = read();
   const notify = (): void => {
@@ -153,8 +155,14 @@ export function onThemeChange(
 
   const observer = isFunction(globalThis.MutationObserver) ? new MutationObserver(notify) : null;
   const media = darkMedia();
+  const filter = { attributeFilter: [data("theme")] };
 
-  observer?.observe(el, { attributes: true, attributeFilter: [data("theme")] });
+  if (el) {
+    observer?.observe(el, filter);
+    // The theme around it too, wherever the element is by then.
+    observer?.observe(el.ownerDocument, { ...filter, subtree: true });
+  }
+
   media?.addEventListener?.("change", notify);
 
   return () => {
@@ -186,7 +194,15 @@ export function rememberTheme(key = "eo-theme", target?: TNullable<Element>): ()
     el.setAttribute(data("theme"), saved);
   }
 
+  let last = getTheme(el);
+
   return onThemeChange(({ theme }) => {
+    // Only the theme around the element changed, or the one of the system.
+    if (theme === last) {
+      return;
+    }
+
+    last = theme;
     tryCatchSync(() => {
       if (isDefined(theme)) {
         globalThis.localStorage.setItem(key, theme);
