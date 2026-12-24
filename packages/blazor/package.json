@@ -5,7 +5,9 @@
   "private": true,
   "description": "Blazor (Razor class library) components for EOmponents. The .NET project lives next to this file; this manifest only syncs the stylesheet into wwwroot.",
   "scripts": {
-    "build": "node scripts/sync-assets.mjs"
+    "build": "node scripts/sync-assets.mjs",
+    "test": "dotnet build test && dotnet tool exec coverlet.console@10.1.1 --yes -- test/bin/Debug/net10.0/EOmponents.Blazor.Tests.dll --target dotnet --targetargs test/bin/Debug/net10.0/EOmponents.Blazor.Tests.dll --exclude-by-attribute GeneratedCode --output ../../reports/blazor/ --threshold 100",
+    "mutate": "node scripts/mutate.mjs"
   },
   "devDependencies": {
     "@eoussama/eomponents": "workspace:^"

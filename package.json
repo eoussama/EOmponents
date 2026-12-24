@@ -23,8 +23,10 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "dx lint",
     "lint:fix": "dx fix",
-    "test": "pnpm -r test",
-    "test:blazor": "dotnet run --project packages/blazor/test",
+    "test": "vitest run --config config/vitest.config.ts --coverage",
+    "test:blazor": "pnpm --filter @eoussama/eomponents-blazor test",
+    "mutate": "stryker run config/stryker.config.js",
+    "mutate:blazor": "pnpm --filter @eoussama/eomponents-blazor mutate",
     "e2e": "pnpm --filter @eoussama/eomponents-examples e2e",
     "a11y": "pnpm --filter @eoussama/eomponents-storybook a11y",
     "check": "pnpm audit && pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm storybook:build && pnpm docs:build",
@@ -35,17 +37,24 @@
     "storybook:build": "pnpm --filter @eoussama/eomponents-storybook build",
     "pack:all": "pnpm --filter \"./packages/*\" --filter \"!@eoussama/eomponents-blazor\" exec pnpm pack",
     "pack:blazor": "dotnet pack packages/blazor",
-    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/angular/.angular','packages/blazor/wwwroot','packages/blazor/bin','packages/blazor/obj','packages/blazor/test/bin','packages/blazor/test/obj','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache'])fs.rmSync(d,{recursive:true,force:true})\""
+    "clean": "node -e \"const fs=require('fs');for(const d of ['packages/core/dist','packages/react/dist','packages/vue/dist','packages/svelte/dist','packages/angular/dist','packages/angular/.angular','packages/blazor/wwwroot','packages/blazor/bin','packages/blazor/obj','packages/blazor/test/bin','packages/blazor/test/obj','apps/examples/dist','apps/storybook/storybook-static','apps/docs/.vitepress/dist','apps/docs/.vitepress/cache','reports','.stryker-tmp'])fs.rmSync(d,{recursive:true,force:true})\""
   },
   "devDependencies": {
     "@eoussama/dx": "^0.1.3",
     "@eslint-react/eslint-plugin": "^5.30.9",
+    "@stryker-mutator/api": "^10.2.0",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@typescript/native": "npm:typescript@^7.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint-plugin-react-refresh": "^0.5.8",
     "eslint-plugin-svelte": "^3.24.1",
+    "jsdom": "^31.3.0",
     "playwright-core": "^1.66.1",
     "svelte": "^5.63.0",
     "svelte-eslint-parser": "^1.13.0",
-    "typescript": "npm:@typescript/typescript6@^6.0.2"
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

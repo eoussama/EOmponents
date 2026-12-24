@@ -17,9 +17,12 @@ overrides:
   # - katex (GHSA-238p-pmpm-9mq7), through the Markdown linting in @eoussama/dx.
   # - glob (GHSA-qxr8-q827-836c) and minimatch (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4),
   #   through js-beautify, in @vue/test-utils.
+  # - qs (GHSA-q8mj-m7cp-5q26, GHSA-x5fp-wj9c-mxmx, GHSA-4mjr-xmp4-gh2g, GHSA-6pq8-jhm2-2vcw),
+  #   through typed-rest-client, in @stryker-mutator/core.
   glob@>=13.0.5 <14.0.6: ^14.0.6
   katex@>=0.11.0 <0.18.2: ^0.18.2
   minimatch@>=7.0.0 <11.0.8: ^11.0.8
+  qs@>=6.7.0 <6.16.1: ^6.16.1
 
   # VitePress 1 asks for Vite 5, whose last releases fail the trust policy above.
   # It cannot go past Vite 7: Vite 8 drops the lean page chunks VitePress adds to

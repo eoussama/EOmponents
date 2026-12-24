@@ -16,7 +16,9 @@ storybook-static/
 packages/blazor/wwwroot/
 
 # Caches and reports
+reports/
 coverage/
+.stryker-tmp/
 .eslintcache
 *.tsbuildinfo
 **/.vitepress/cache/

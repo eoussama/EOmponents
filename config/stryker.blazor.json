@@ -1,0 +1,9 @@
+{
+  "stryker-config": {
+    "test-runner": "mtp",
+    "coverage-analysis": "off",
+    "ignore-methods": ["*SetUpdatesAttributeName"],
+    "reporters": ["html", "json", "cleartext", "progress"],
+    "thresholds": { "high": 100, "low": 100, "break": 100 }
+  }
+}
