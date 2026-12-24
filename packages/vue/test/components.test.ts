@@ -1,6 +1,7 @@
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { createApp, createSSRApp, defineComponent, effectScope, h, nextTick, ref, Suspense } from "vue";
+import * as library from "../src";
 import {
   EoAlert,
   EoButton,
@@ -30,7 +31,6 @@ import {
 
 afterEach(() => {
   document.body.innerHTML = "";
-  document.documentElement.removeAttribute("data-eo-theme");
 });
 
 describe("eoButton", () => {
@@ -136,6 +136,34 @@ describe("eoField", () => {
     expect(select.find("select").attributes("placeholder")).toBeUndefined();
   });
 
+  it("keeps the messages and the state its user gives it", async () => {
+    const wrapper = mount(EoField, { props: { label: "Name" }, attrs: { "id": "name", "aria-describedby": "note", "aria-invalid": "true" } });
+    const input = wrapper.get("input");
+
+    expect(input.attributes("aria-describedby")).toBe("note");
+    expect(input.attributes("aria-invalid")).toBe("true");
+
+    await wrapper.setProps({ "error": "Required", "aria-invalid": "false" } as object);
+    expect(input.attributes("aria-describedby")).toBe("note name-message");
+    expect(input.attributes("aria-invalid")).toBe("true");
+  });
+
+  it("leaves the value to the control without v-model", () => {
+    const options = { default: () => [h("option", "Fig"), h("option", "Date")] };
+
+    expect(mount(EoField, { props: { label: "Name" }, attrs: { value: "Ada" } }).get("input").element.value).toBe("Ada");
+    expect(mount(EoField, { props: { label: "Fruit", as: "select" }, slots: options }).get("select").element.value).toBe("Fig");
+    expect((mount(EoSelect, { slots: options }).element as HTMLSelectElement).value).toBe("Fig");
+  });
+
+  it("follows v-model, over the value attribute", async () => {
+    const wrapper = mount(EoField, { props: { label: "Name", modelValue: "Ada" }, attrs: { value: "Bob" } });
+
+    expect(wrapper.get("input").element.value).toBe("Ada");
+    await wrapper.setProps({ modelValue: "Eve" });
+    expect(wrapper.get("input").element.value).toBe("Eve");
+  });
+
   it("renders an input for anything else", () => {
     const wrapper = mount(EoField, { props: { label: "Name", as: "img" as never } });
 
@@ -210,6 +238,42 @@ describe("choices", () => {
     expect(input.style.getPropertyValue("--eo-range-fill")).toBe("50%");
   });
 
+  it("fills the range without v-model too, and when its limits change", async () => {
+    const wrapper = mount(EoRange, { attrs: { max: 200, value: 20 } });
+    const input = wrapper.element as HTMLInputElement;
+    const fill = (): string => input.style.getPropertyValue("--eo-range-fill");
+
+    expect(fill()).toBe("10%");
+    await wrapper.setProps({ max: 40 } as object);
+    expect(fill()).toBe("50%");
+
+    input.value = "10";
+    input.dispatchEvent(new Event("input"));
+    expect(fill()).toBe("25%");
+  });
+
+  it("leaves a range alone that was moved before the page came alive", () => {
+    document.body.innerHTML = "<div><input type=\"range\" class=\"eo-range\"></div>";
+
+    const input = document.querySelector("input")!;
+
+    input.value = "80";
+    createSSRApp(EoRange).mount(input.parentElement!);
+    expect(input.value).toBe("80");
+    expect(input.style.getPropertyValue("--eo-range-fill")).toBe("80%");
+  });
+
+  it("starts unchecked, and follows the indeterminate state", async () => {
+    const wrapper = mount(EoCheckbox);
+    const { element } = wrapper.get("input");
+
+    expect(element.checked).toBe(false);
+    expect(element.indeterminate).toBe(false);
+    expect(mount(EoSwitch).get("input").element.checked).toBe(false);
+    await wrapper.setProps({ indeterminate: true });
+    expect(element.indeterminate).toBe(true);
+  });
+
   it("binds a select", async () => {
     const wrapper = mount(EoSelect, {
       props: { modelValue: "fig", size: "sm", block: true },
@@ -261,6 +325,12 @@ describe("headings", () => {
 });
 
 describe("eoDialog", () => {
+  const show = (): { wrapper: ReturnType<typeof mount>; dialog: HTMLDialogElement } => {
+    const wrapper = mount(EoDialog, { props: { open: true } });
+
+    return { wrapper, dialog: wrapper.element as HTMLDialogElement };
+  };
+
   it("follows v-model:open and reports closing", async () => {
     const wrapper = mount(EoDialog, {
       props: { "open": false, "title": "Delete?", "color": "red", "onUpdate:open": (open: boolean) => wrapper.setProps({ open }) },
@@ -282,6 +352,36 @@ describe("eoDialog", () => {
     expect(wrapper.props("open")).toBe(false);
     wrapper.unmount();
   });
+
+  it("is open from the start when asked to, and returns the value it is closed with", () => {
+    const { wrapper, dialog } = show();
+
+    expect(dialog.open).toBe(true);
+    dialog.close("saved");
+    expect(wrapper.emitted("close")).toEqual([["saved"]]);
+    expect(wrapper.emitted("update:open")).toEqual([[false]]);
+  });
+
+  it("has nothing left to report once it left the page", () => {
+    const { wrapper, dialog } = show();
+
+    wrapper.unmount();
+    dialog.close("late");
+    expect(wrapper.emitted("close")).toBeUndefined();
+  });
+
+  it("closes on a click on the backdrop only when asked to", async () => {
+    const { wrapper, dialog } = show();
+
+    await wrapper.trigger("click", { clientX: 1 });
+    expect(dialog.open).toBe(true);
+
+    await wrapper.setProps({ dismissOnBackdrop: true });
+    await wrapper.trigger("click");
+    expect(dialog.open).toBe(true);
+    await wrapper.trigger("click", { clientX: 1 });
+    expect(dialog.open).toBe(false);
+  });
 });
 
 describe("eoDisclosure", () => {
@@ -296,6 +396,21 @@ describe("eoDisclosure", () => {
     details.open = true;
     await wrapper.trigger("toggle");
     expect(wrapper.emitted("update:open")![0]).toEqual([true]);
+
+    details.open = false;
+    await wrapper.trigger("toggle");
+    expect(wrapper.emitted("update:open")![1]).toEqual([false]);
+  });
+
+  it("starts closed, and follows v-model:open", async () => {
+    const wrapper = mount(EoDisclosure);
+    const details = wrapper.element as HTMLDetailsElement;
+
+    expect(details.open).toBe(false);
+    await wrapper.setProps({ open: true });
+    expect(details.open).toBe(true);
+    await wrapper.setProps({ open: false });
+    expect(details.open).toBe(false);
   });
 });
 
@@ -360,13 +475,70 @@ describe("eoTabs", () => {
     wrapper.unmount();
   });
 
+
+  it("lets go of the page when it leaves", () => {
+    const wrapper = mount(EoTabs);
+    const { element } = wrapper;
+
+    expect(element.hasAttribute("data-eo-tabs-root")).toBe(true);
+    wrapper.unmount();
+    expect(element.hasAttribute("data-eo-tabs-root")).toBe(false);
+  });
+
+  it("can leave before it was on the page", async () => {
+    const errorHandler = vi.fn();
+    const Slow = defineComponent({ setup: () => new Promise<() => null>(() => {}) });
+    const wrapper = mount(defineComponent({
+      props: ["left"],
+      setup: props => () => props.left ? null : h(Suspense, () => h("div", [h(Slow), tree()])),
+    }), { global: { config: { errorHandler } } });
+
+    await wrapper.setProps({ left: true });
+    expect(errorHandler).not.toHaveBeenCalled();
+  });
+
+  it("reads its tabs again on demand", () => {
+    const wrapper = mount(EoTabs);
+
+    wrapper.element.innerHTML = "<div role=\"tablist\"><button role=\"tab\">One</button></div>";
+    wrapper.vm.refresh();
+    expect(wrapper.get("[role=\"tab\"]").attributes("aria-selected")).toBe("true");
+  });
+
   it("snaps back when the parent refuses a change", async () => {
     const wrapper = mount(defineComponent(() => () => tree({ "modelValue": 2, "onUpdate:modelValue": () => {} })), { attachTo: document.body });
 
+    const changed = vi.fn();
+
     expect(visible(wrapper)).toBe("Third");
+    wrapper.element.addEventListener("eo:change", changed);
     await wrapper.findAll("[role=\"tab\"]")[0]!.trigger("click");
     await nextTick();
     expect(visible(wrapper)).toBe("Third");
+    // Going back is not a change of its own.
+    expect(changed).toHaveBeenCalledOnce();
+    wrapper.unmount();
+  });
+
+  it("follows its parent without reporting it, also to a tab that is added at the same time", async () => {
+    const names = ref(["One", "Two"]);
+    const index = ref(0);
+    const wrapper = mount(
+      defineComponent(() => () =>
+        h(EoTabs, { modelValue: index.value }, () => [
+          h(EoTabList, () => names.value.map(name => h(EoTab, { key: name }, () => name))),
+          ...names.value.map(name => h(EoTabPanel, { key: name }, () => name)),
+        ])),
+      { attachTo: document.body },
+    );
+    const changed = vi.fn();
+
+    wrapper.element.addEventListener("eo:change", changed);
+    names.value = ["One", "Two", "Three"];
+    index.value = 2;
+    await nextTick();
+    expect(visible(wrapper)).toBe("Three");
+    expect(changed).not.toHaveBeenCalled();
     wrapper.unmount();
   });
 });
@@ -379,6 +551,39 @@ describe("plugin and composable", () => {
 
     expect(wrapper.find("button").classes().join(" ")).toBe("eo-btn eo-red");
     expect(wrapper.find("span").classes()).toContain("eo-cig");
+  });
+
+  it("registers them under the names they are exported with", () => {
+    const app = createApp({});
+    const names = Object.keys(library).filter(name => /^Eo[A-Z]/.test(name));
+
+    app.use(EOmponents);
+    expect(Object.keys(app._context.components).sort()).toEqual(names.sort());
+    expect(names).toHaveLength(22);
+  });
+
+  it("applies a theme, or none", () => {
+    const { setTheme: apply } = useTheme();
+
+    apply("ocean");
+    expect(document.documentElement.getAttribute("data-eo-theme")).toBe("ocean");
+    apply(null);
+    expect(document.documentElement.hasAttribute("data-eo-theme")).toBe(false);
+  });
+
+  it("stops with the scope it is used in, and needs none", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const scope = effectScope();
+    const inside = scope.run(useTheme)!;
+    const outside = useTheme();
+
+    scope.stop();
+    setTheme("dark");
+    await nextTick();
+    expect(inside.theme.value).toBeNull();
+    expect(inside.resolved.value).toBe("light");
+    expect(outside.theme.value).toBe("dark");
+    expect(warn).not.toHaveBeenCalled();
   });
 
   it("follows and controls the page theme", async () => {

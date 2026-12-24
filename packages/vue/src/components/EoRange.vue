@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { TEoColor } from "@eoussama/eomponents";
 import { accentStyle, classes, syncRange } from "@eoussama/eomponents";
-import { computed, onMounted, onUpdated, useTemplateRef } from "vue";
+import { onMounted, onUpdated, useTemplateRef } from "vue";
+import { valueOf } from "../helpers/index.js";
 
 
 
@@ -9,18 +10,19 @@ import { computed, onMounted, onUpdated, useTemplateRef } from "vue";
  * @description
  * A slider whose track fills up to the thumb. Supports `v-model` (number).
  */
+// Bound by hand, to set the type last: it is what puts the thumb in the middle of the limits.
+defineOptions({ inheritAttrs: false });
+
 defineProps<{
   color?: TEoColor;
 }>();
 
 const model = defineModel<number>();
 const input = useTemplateRef<HTMLInputElement>("input");
-const value = computed(() => (model.value === undefined ? {} : { value: model.value }));
+
 
 function sync(): void {
-  if (input.value) {
-    syncRange(input.value);
-  }
+  syncRange(input.value!);
 }
 
 function onInput(event: Event): void {
@@ -35,10 +37,10 @@ onUpdated(sync);
 <template>
   <input
     ref="input"
-    v-bind="value"
-    type="range"
     :class="classes.range({ color })"
     :style="accentStyle(color)"
+    v-bind="{ ...$attrs, ...valueOf(model) }"
+    type="range"
     @input="onInput"
   >
 </template>

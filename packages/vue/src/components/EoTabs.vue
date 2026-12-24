@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ITabsBehaviorOptions, ITabsController, TEoColor } from "@eoussama/eomponents";
 import { accentStyle, classes, tabs as createTabs } from "@eoussama/eomponents";
-import { nextTick, onBeforeUnmount, onMounted, onUpdated, useTemplateRef, watch } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch } from "vue";
 
 
 
@@ -23,14 +23,10 @@ const props = defineProps<{
 
 const model = defineModel<number>({ default: 0 });
 const root = useTemplateRef<HTMLElement>("root");
-let controller: ITabsController | null = null;
+let controller: ITabsController | undefined;
 
 onMounted(() => {
-  if (!root.value) {
-    return;
-  }
-
-  controller = createTabs(root.value, {
+  controller = createTabs(root.value!, {
     selected: model.value,
     get activation() {
       return props.activation;
@@ -39,17 +35,14 @@ onMounted(() => {
       model.value = index;
 
       // Controlled: if the parent did not accept the change, snap back.
-      void nextTick(() => {
-        if (controller && model.value !== controller.selected) {
-          controller.select(model.value, { silent: true });
-        }
-      });
+      void nextTick(() => controller!.select(model.value, { silent: true }));
     },
   });
 });
 
-onUpdated(refresh);
-watch(model, index => controller?.select(index, { silent: true }), { flush: "post" });
+// Once the page is up to date: the tab to select may be a new one.
+watch(model, index => controller!.select(index, { silent: true }), { flush: "post" });
+// There is none yet when the set leaves a `<Suspense>` that is still pending.
 onBeforeUnmount(() => controller?.destroy());
 
 /**
@@ -57,7 +50,7 @@ onBeforeUnmount(() => controller?.destroy());
  * Re-reads tabs and panels from the DOM after adding or removing some.
  */
 function refresh(): void {
-  controller?.refresh();
+  controller!.refresh();
 }
 
 defineExpose({ refresh });

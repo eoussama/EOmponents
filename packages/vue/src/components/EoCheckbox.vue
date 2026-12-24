@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TEoColor, TEoSize } from "@eoussama/eomponents";
 import { accentStyle, classes } from "@eoussama/eomponents";
-import { onMounted, useTemplateRef, watch } from "vue";
+import { useTemplateRef, watchPostEffect } from "vue";
 
 
 
@@ -24,14 +24,9 @@ const props = defineProps<{
 const model = defineModel<boolean>({ default: false });
 const input = useTemplateRef<HTMLInputElement>("input");
 
-function sync(): void {
-  if (input.value) {
-    input.value.indeterminate = Boolean(props.indeterminate);
-  }
-}
-
-onMounted(sync);
-watch(() => props.indeterminate, sync);
+watchPostEffect(() => {
+  input.value!.indeterminate = props.indeterminate;
+});
 </script>
 
 <template>

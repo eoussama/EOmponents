@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { TEoColor } from "@eoussama/eomponents";
-import { accentStyle, classes } from "@eoussama/eomponents";
+import { accentStyle, classes, cx } from "@eoussama/eomponents";
 import { computed, useAttrs, useId } from "vue";
+import { valueOf } from "../helpers/index.js";
 
 
 
@@ -53,7 +54,7 @@ const tag = computed(() => (props.as === "textarea" || props.as === "select" ? p
 const controlId = computed(() => props.id ?? uid);
 const messageId = computed(() => `${controlId.value}-message`);
 const message = computed(() => props.error || props.hint);
-const value = computed(() => (model.value === undefined ? {} : { value: model.value }));
+
 
 function onInput(event: Event): void {
   model.value = (event.target as HTMLInputElement).value;
@@ -65,12 +66,12 @@ function onInput(event: Event): void {
     <div :class="classes.fieldBox()">
       <component
         :is="tag"
-        v-bind="{ ...attrs, ...value }"
+        v-bind="{ ...attrs, ...valueOf(model) }"
         :id="controlId"
         :class="classes.fieldInput()"
         :placeholder="tag === 'select' ? undefined : (attrs.placeholder ?? ' ')"
-        :aria-invalid="error ? 'true' : undefined"
-        :aria-describedby="message ? messageId : undefined"
+        :aria-invalid="error ? 'true' : attrs['aria-invalid']"
+        :aria-describedby="cx(attrs['aria-describedby'] as string, message && messageId) || undefined"
         @input="onInput"
       >
         <slot v-if="tag === 'select'" />

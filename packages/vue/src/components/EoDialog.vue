@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TEoColor, TEoSize } from "@eoussama/eomponents";
 import { accentStyle, classes, isBackdropClick, syncDialog } from "@eoussama/eomponents";
-import { onMounted, useId, useTemplateRef, watch } from "vue";
+import { useId, useTemplateRef, watchPostEffect } from "vue";
 
 
 
@@ -45,23 +45,16 @@ const open = defineModel<boolean>("open", { default: false });
 const dialog = useTemplateRef<HTMLDialogElement>("dialog");
 const titleId = useId();
 
-function sync(): void {
-  if (dialog.value) {
-    syncDialog(dialog.value, open.value);
-  }
-}
+watchPostEffect(() => syncDialog(dialog.value!, open.value));
 
-onMounted(sync);
-watch(open, sync);
-
-function onClose(): void {
+function onClose(event: Event): void {
   open.value = false;
-  emit("close", dialog.value?.returnValue ?? "");
+  emit("close", (event.target as HTMLDialogElement).returnValue);
 }
 
 function onClick(event: MouseEvent): void {
-  if (props.dismissOnBackdrop && dialog.value && isBackdropClick(dialog.value, event)) {
-    dialog.value.close();
+  if (props.dismissOnBackdrop && isBackdropClick(dialog.value!, event)) {
+    dialog.value!.close();
   }
 }
 </script>
@@ -87,7 +80,7 @@ function onClick(event: MouseEvent): void {
         type="button"
         :class="classes.dialogClose()"
         :aria-label="closeLabel"
-        @click="dialog?.close()"
+        @click="dialog!.close()"
       >
         ×
       </button>
