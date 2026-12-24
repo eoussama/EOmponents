@@ -9,19 +9,21 @@
 @use "../config";
 @use "../abstracts" as eo;
 
+// Read with a default rather than set here, so they can come from the label too.
+$width: eo.token(switch-w, 2.4em);
+$height: eo.token(switch-h, 1.35em);
+
 @if config.enabled(switch) {
   @include eo.component(switch) {
     @include eo.accent(eo.token(text), eo.token(surface));
     @include eo.forced-accent;
 
-    #{eo.prop(switch-h)}: 1.35em;
-    #{eo.prop(switch-w)}: 2.4em;
-    #{eo.prop(switch-thumb)}: calc(#{eo.token(switch-h)} - 8px);
+    #{eo.prop(switch-thumb)}: calc(#{$height} - 8px);
 
     position: relative;
     flex: none;
-    width: eo.token(switch-w);
-    height: eo.token(switch-h);
+    width: $width;
+    height: $height;
     margin: 0;
     font: inherit;
     vertical-align: -0.25em;

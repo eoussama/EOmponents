@@ -71,6 +71,11 @@ describe("default build", () => {
     expect(css).toContain("@property --eo-accent");
   });
 
+  it("lets the size of a switch come from its label", () => {
+    expect(css).toContain("width: var(--eo-switch-w, 2.4em);");
+    expect(css).not.toMatch(/--eo-switch-[wh]:/);
+  });
+
   it("never leaks Sass into the output", () => {
     expect(css).not.toMatch(/\$[a-z-]+|#\{|@include|@use|eo\.[a-z-]+\(/);
     expect(css).not.toContain("null");
