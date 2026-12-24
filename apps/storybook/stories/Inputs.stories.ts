@@ -1,25 +1,34 @@
+import type { IColorOnly, ISelectOptions } from "@eoussama/eomponents";
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import { html } from "./shared";
+import { classes } from "@eoussama/eomponents";
+import { accent, colorArg, html, sizeArg } from "./shared";
 
 
 
 const meta: Meta = {
   title: "Components/Range, select & file",
-  parameters: { controls: { disable: true } },
 };
 
 export default meta;
 type TStory = StoryObj;
 
-export const Range: TStory = {
+export const Range: StoryObj<IColorOnly> = {
   parameters: {
     docs: {
       description: {
         story:
-          "The filled part of the track follows `--eo-range-fill`. `autoInit()` (or a framework component) keeps it in sync; without JavaScript the slider still works, just without the fill.",
+          "The filled part of the track follows `--eo-range-fill`. The runtime updates it as the thumb moves; without JavaScript the slider still works, just without the fill.",
       },
     },
   },
+  argTypes: colorArg,
+  args: { color: "blue" },
+  render: ({ color }) =>
+    `<input type="range" class="${classes.range({ color })}"${accent(color)} value="40" aria-label="Volume" />`,
+};
+
+export const Ranges: TStory = {
+  parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-stack" style="max-width: 24rem">
       <input type="range" class="eo-range eo-blue" value="40" aria-label="Volume" />
@@ -29,7 +38,22 @@ export const Range: TStory = {
     </div>`,
 };
 
-export const Select: TStory = {
+export const Select: StoryObj<ISelectOptions> = {
+  parameters: {
+    docs: { description: { story: "A native `<select>` dressed as a key. The picker itself stays the one of the operating system." } },
+  },
+  argTypes: { ...colorArg, ...sizeArg, block: { control: "boolean", description: "Stretch to the container width." } },
+  args: { color: "blue", size: "md", block: false },
+  render: ({ color, size, block }) => html`
+    <select class="${classes.select({ color, size, block })}"${accent(color)} aria-label="Fruit">
+      <option>Banana</option>
+      <option>Fig</option>
+      <option>Mango</option>
+    </select>`,
+};
+
+export const Selects: TStory = {
+  parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-cluster">
       <select class="eo-select" aria-label="Fruit"><option>Banana</option><option>Fig</option><option>Mango</option></select>
@@ -40,7 +64,15 @@ export const Select: TStory = {
     </div>`,
 };
 
-export const File: TStory = {
+export const File: StoryObj<IColorOnly> = {
+  argTypes: colorArg,
+  args: { color: "violet" },
+  render: ({ color }) =>
+    `<input type="file" class="${classes.file({ color })}"${accent(color)} aria-label="Attachment" />`,
+};
+
+export const Files: TStory = {
+  parameters: { controls: { disable: true } },
   render: () => html`
     <div class="eo-stack">
       <input type="file" class="eo-file" aria-label="Attachment" />

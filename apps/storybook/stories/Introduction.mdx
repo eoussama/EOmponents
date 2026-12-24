@@ -6,26 +6,33 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 **Vivid lightweight stylesheet.** Flat colors, chunky keys, and nothing you have to fight.
 
-This Storybook renders the plain HTML + CSS of `@eoussama/eomponents`. Every story's
-**Docs** tab shows the exact markup, so anything here can be copied into a page
-that only loads the stylesheet. The framework packages (`@eoussama/eomponents-react`,
-`-vue`, `-svelte`, `-angular`) produce this same markup.
+This Storybook renders the plain HTML and CSS of `@eoussama/eomponents`. The **Docs**
+page of each component shows the exact markup of its stories, to copy into a page that
+loads the stylesheet. Tabs, the filled part of a range and `data-eo-open` also need the
+small runtime: `import "@eoussama/eomponents/auto"`.
+
+The framework packages produce this same markup: `@eoussama/eomponents-react`, `-vue`,
+`-svelte` and `-angular`, and `EOmponents.Blazor` for .NET. The Blazor one covers
+buttons, pianos, cigs, fields, checkboxes, switches, alerts, cards, disclosures,
+progress bars and spinners; the rest is plain markup in Razor.
+
+[Documentation](https://eomponents.ouss.es/) · [Framework examples](https://eomponents.ouss.es/examples/) · [GitHub](https://github.com/eoussama/eomponents)
 
 ## What to look at
 
-- **Foundations** — the palette, the design tokens (try changing them live) and themes.
-- **Components** — buttons, fields, choices, dialogs, tabs and friends.
-- **Elements** — typography helpers for prose, tables, code and keys.
-- **Layout** — container, grid and flow utilities.
+- **Foundations**: the palette, the design tokens (try changing them live) and themes.
+- **Components**: buttons, fields, choices, dialogs, tabs and friends.
+- **Elements**: prose, tables, lists, code and keys.
+- **Layout**: container, grid, flow and the helper classes.
 
 ## Try it
 
-- Use the **paintbrush** in the toolbar to switch between light, dark and system themes.
-- Open the **Controls** panel to change a component's color, size or variant.
+- Use the **paintbrush** in the toolbar to switch between the light, dark and auto themes. The last one follows the operating system.
+- Open the **Controls** panel, on the stories that have it, to change the color, size or variant of a component.
 - Open the **Accessibility** panel to run axe on the story.
 
 ## How it is built
 
-- **Extensible with CSS or SCSS** — your own rules win over the `eo` layer, or `@use "@eoussama/eomponents" with ($prefix: "ui", $colors: (brand: #6b21a8))`.
-- **Configurable at runtime** — every value is a CSS custom property: `configure({ tokens: { radius: '8px' } })`.
-- **Native first** — `<dialog>`, `<details>`, real checkboxes and selects. JavaScript is only needed for tabs.
+- **Extensible with CSS or SCSS**: your own rules win over every component, or `@use "@eoussama/eomponents" with ($prefix: "ui", $colors: (brand: #6b21a8))`.
+- **Configurable at runtime**: colors, fonts, radii, spacing and the key depth are CSS custom properties, `configure({ tokens: { radius: "8px" } })`.
+- **Native first**: `<dialog>`, `<details>`, real checkboxes and selects. Only tabs do not work without the runtime.

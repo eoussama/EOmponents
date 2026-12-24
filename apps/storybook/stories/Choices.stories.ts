@@ -1,7 +1,7 @@
 import type { IColorOnly, ISizeOnly } from "@eoussama/eomponents";
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import { accentCss, classes } from "@eoussama/eomponents";
-import { attr, colorArg, html, sizeArg } from "./shared";
+import { classes } from "@eoussama/eomponents";
+import { accent, attr, colorArg, html, sizeArg, sizes } from "./shared";
 
 
 
@@ -13,7 +13,7 @@ interface IChoiceArgs extends IColorOnly, ISizeOnly {
 }
 
 function choice({ kind = "checkbox", label = "Label", checked, disabled, color, size }: Partial<IChoiceArgs>, extra = ""): string {
-  return `<label class="${classes.check({ size })}"><input type="${kind === "radio" ? "radio" : "checkbox"}"${kind === "switch" ? " role=\"switch\"" : ""} class="${classes[kind]({ color })}"${attr("style", accentCss(color))}${attr("checked", checked)}${attr("disabled", disabled)}${extra} /> ${label}</label>`;
+  return `<label class="${classes.check({ size })}"><input type="${kind === "radio" ? "radio" : "checkbox"}"${kind === "switch" ? " role=\"switch\"" : ""} class="${classes[kind]({ color })}"${accent(color)}${attr("checked", checked)}${attr("disabled", disabled)}${extra} /> ${label}</label>`;
 }
 
 const meta: Meta<IChoiceArgs> = {
@@ -22,7 +22,7 @@ const meta: Meta<IChoiceArgs> = {
     docs: {
       description: {
         component:
-          "Real `<input>` elements, restyled. Keyboard, forms and screen readers work untouched; no JavaScript involved.",
+          "Real `<input>` elements, restyled. Keyboard, forms and screen readers work untouched, without any JavaScript.",
       },
     },
   },
@@ -50,7 +50,30 @@ export const Checkboxes: TStory = {
       ${choice({ label: "Blue", color: "blue", checked: true })}
       ${choice({ label: "Unchecked", color: "red" })}
       ${choice({ label: "Disabled", color: "blue", checked: true, disabled: true })}
-      ${choice({ label: "Large", color: "pink", size: "lg", checked: true })}
+    </div>`,
+};
+
+export const Mixed: TStory = {
+  parameters: {
+    controls: { disable: true },
+    docs: { description: { story: "The mixed state is the `indeterminate` property of the input. It has no HTML attribute, so a script sets it." } },
+  },
+  render: () => {
+    const root = document.createElement("div");
+
+    root.innerHTML = choice({ label: "Select all", color: "blue" });
+    root.querySelector("input")!.indeterminate = true;
+
+    return root;
+  },
+};
+
+export const Sizes: TStory = {
+  parameters: { controls: { disable: true } },
+  render: () => html`
+    <div class="eo-cluster eo-gap-4">
+      ${(["checkbox", "radio", "switch"] as const).flatMap(kind =>
+        sizes.map(size => choice({ kind, size, label: `${kind} ${size}`, color: "pink", checked: true }))).join("\n      ")}
     </div>`,
 };
 

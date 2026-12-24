@@ -26,6 +26,7 @@ const config: StorybookConfig = {
         ],
         "Elements",
         "Layout",
+        ["Grid & flow", "Helpers"],
       ],
     },
   ],

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
 import { block, classes } from "@eoussama/eomponents";
-import { html, palette, uid } from "./shared";
+import { adapts, html, palette, uid } from "./shared";
 
 
 
@@ -19,8 +19,7 @@ type TColor = (typeof palette)[number] | undefined;
 
 const accents: TColor[] = [undefined, ...palette];
 const named = (color: TColor): string => color ?? "default";
-// The text helpers of the other two are for a background of your own.
-const adapts = (color: TColor): boolean => !!color && color !== "light" && color !== "dark";
+
 
 // Text with a color of its own, inside something else.
 const asides = html`<span class="eo-txt-muted">muted</span> <span class="eo-txt-red">red</span>`;
@@ -94,6 +93,11 @@ function controls(color: TColor): string {
       <button class="${classes.btn({ color, variant: "flat" })}">Flat</button>
       <span class="${classes.cig({ color })}">Cig</span>
       <span class="${classes.cig({ color, variant: "invert" })}">Cig</span>
+      <div class="${classes.piano({ color })}" role="group" aria-label="${name}">
+        <button class="${classes.btn()}">Key</button>
+        <button class="${classes.btn()}" aria-pressed="true">Key</button>
+      </div>
+      <span class="${classes.spinner({ color })}" role="status" aria-label="${name}"></span>
       <kbd class="${block("kbd", undefined, color)}">Esc</kbd>
       <mark class="${block("mark", undefined, color)}">mark</mark>
       ${adapts(color) && html`<span class="eo-txt-${color}">Text</span>`}
@@ -108,15 +112,30 @@ function controls(color: TColor): string {
       <select class="${classes.select({ color })}" aria-label="${name}"><option>Select</option></select>
       <div class="${classes.field({ color })}">
         <div class="${classes.fieldBox()}">
-          <input class="${classes.fieldInput()}" id="${id}" placeholder=" " value="Value" />
+          <input class="${classes.fieldInput()}" id="${id}" placeholder=" " value="Value" aria-describedby="${id}-hint" />
           <label class="${classes.fieldLabel()}" for="${id}">Field</label>
         </div>
-        <p class="${classes.fieldHint()}">Hint</p>
+        <p class="${classes.fieldHint()}" id="${id}-hint">Hint</p>
       </div>
     </div>
+    <input type="file" class="${classes.file({ color })}" aria-label="${name}" />
     <input type="range" class="${classes.range({ color })}" aria-label="${name}" value="60" />
     <progress class="${classes.progress({ color })}" aria-label="${name}" value="60" max="100"></progress>
     ${tabs(name, color)}
+    <details class="${classes.disclosure({ color })}" open>
+      <summary>Summary</summary>
+      <div class="${classes.disclosureBody()}">Body, <a class="eo-link" href="#">link</a></div>
+    </details>
+    <article class="${classes.card({ color })}">
+      <div class="${classes.cardBody()}">Card, <a class="eo-link" href="#">link</a></div>
+      <footer class="${classes.cardFooter()}">Footer</footer>
+    </article>
+    <dialog class="${classes.dialog({ color })}" style="position: static; margin: 0" aria-label="${name}" open>
+      <div class="${classes.dialogBody()}">Dialog, <a class="eo-link" href="#">link</a></div>
+      <footer class="${classes.dialogFooter()}">Footer</footer>
+    </dialog>
+    <ul class="${block("list", { check: true }, color)}"><li>Item</li></ul>
+    <hr class="${block("hr", undefined, color)}" />
     <blockquote class="${block("quote", undefined, color)}">Quote</blockquote>
     <table class="${block("table", { hover: true }, color)}">
       <thead><tr><th>Head, <a class="eo-link" href="#">link</a></th></tr></thead>

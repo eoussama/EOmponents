@@ -1,7 +1,7 @@
 import type { ICigOptions } from "@eoussama/eomponents";
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import { accentCss, classes } from "@eoussama/eomponents";
-import { attr, colorArg, html, palette, sizeArg } from "./shared";
+import { classes } from "@eoussama/eomponents";
+import { accent, colorArg, html, palette, sizeArg } from "./shared";
 
 
 
@@ -10,7 +10,7 @@ interface ICigArgs extends ICigOptions {
 }
 
 function cig({ label, ...options }: Partial<ICigArgs>): string {
-  return `<span class="${classes.cig(options)}"${attr("style", accentCss(options.color))}>${label ?? "cig"}</span>`;
+  return `<span class="${classes.cig(options)}"${accent(options.color)}>${label ?? "cig"}</span>`;
 }
 
 const meta: Meta<ICigArgs> = {

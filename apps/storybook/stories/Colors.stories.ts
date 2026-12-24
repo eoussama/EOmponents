@@ -39,7 +39,7 @@ export const SemanticAliases: TStory = {
   parameters: {
     docs: {
       description: {
-        story: "Aliases point at palette colors and are remapped in Sass: `$semantic: (primary: violet)`.",
+        story: "Aliases point at palette colors. Point one at another in Sass, `$semantic: (primary: violet)`, or in CSS, `--eo-color-primary: var(--eo-color-violet); --eo-on-primary: var(--eo-on-violet)`.",
       },
     },
   },

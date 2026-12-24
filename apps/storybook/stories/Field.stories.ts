@@ -1,7 +1,7 @@
 import type { IFieldOptions } from "@eoussama/eomponents";
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import { accentCss, classes } from "@eoussama/eomponents";
-import { attr, colorArg, html, uid } from "./shared";
+import { classes } from "@eoussama/eomponents";
+import { accent, attr, colorArg, html, uid } from "./shared";
 
 
 
@@ -26,7 +26,7 @@ function field({ label = "Label", value = "", hint, error, disabled, as = "input
         : `<input ${shared} placeholder=" "${attr("value", value)} />`;
 
   return html`
-    <div class="${classes.field(options)}"${attr("style", accentCss(options.color))}>
+    <div class="${classes.field(options)}"${accent(options.color)}>
       <div class="${classes.fieldBox()}">
         ${control}
         <label class="${classes.fieldLabel()}" for="${id}">${label}</label>
@@ -49,9 +49,9 @@ const meta: Meta<IFieldArgs> = {
     as: { control: "inline-radio", options: ["input", "textarea", "select"] },
     block: { control: "boolean" },
     disabled: { control: "boolean" },
-    invalid: { table: { disable: true } },
+    invalid: { control: "boolean", description: "Force the invalid look. An `error` sets it by itself." },
   },
-  args: { label: "Email", value: "", hint: "We never share it.", error: "", color: "blue", as: "input", block: false, disabled: false },
+  args: { label: "Email", value: "", hint: "We never share it.", error: "", color: "blue", as: "input", block: false, disabled: false, invalid: false },
   render: field,
 };
 

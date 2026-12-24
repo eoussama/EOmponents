@@ -1,7 +1,8 @@
-import type { IColorOnly, ISizeOnly } from "@eoussama/eomponents";
+import type { IColorOnly, ISizeOnly, TEoColor } from "@eoussama/eomponents";
 import type { ArgTypes } from "@storybook/html-vite";
 
 import { isNil } from "@eoussama/core";
+import { accentCss } from "@eoussama/eomponents";
 
 
 
@@ -22,11 +23,13 @@ export const palette = [
 
 export const semantic = ["primary", "info", "success", "warning", "danger"] as const;
 
+export const sizes = ["sm", "md", "lg"] as const;
+
 export const colorArg: ArgTypes<IColorOnly> = {
   color: {
     control: "select",
-    options: [undefined, ...palette, ...semantic],
-    description: "Accent: a palette name or semantic alias. Any CSS color works through `--eo-accent`.",
+    options: [undefined, ...palette, ...semantic, "#0d9488"],
+    description: "Accent: a palette name, a semantic alias or any CSS color.",
     table: { type: { summary: "TEoColor" } },
   },
 };
@@ -34,7 +37,7 @@ export const colorArg: ArgTypes<IColorOnly> = {
 export const sizeArg: ArgTypes<ISizeOnly> = {
   size: {
     control: "inline-radio",
-    options: ["sm", "md", "lg"],
+    options: sizes,
     table: { type: { summary: "'sm' | 'md' | 'lg'" }, defaultValue: { summary: "md" } },
   },
 };
@@ -66,6 +69,30 @@ export function attr(name: string, value: unknown): string {
   }
 
   return value === false || isNil(value) || value === "" ? "" : ` ${name}="${String(value)}"`;
+}
+
+/**
+ * @description
+ * The `style` attribute of an element with an accent, which only a custom color needs.
+ *
+ * @param color - The accent.
+ * @param style - Other styles of the element.
+ * @returns The attribute with a leading space, or an empty string.
+ */
+export function accent(color?: TEoColor, style?: string): string {
+  return attr("style", [accentCss(color), style].filter(Boolean).join("; "));
+}
+
+/**
+ * @description
+ * Whether the text helper of a color follows the theme. Those of `light` and `dark` do
+ * not: they are for a background of your own.
+ *
+ * @param color - The color.
+ * @returns False for those two, and without a color.
+ */
+export function adapts(color?: string): boolean {
+  return !!color && color !== "light" && color !== "dark";
 }
 
 let counter = 0;
