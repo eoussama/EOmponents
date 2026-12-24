@@ -122,7 +122,7 @@ async function forceState(page, states) {
   await session.send("CSS.enable");
 
   const { root: { nodeId } } = await session.send("DOM.getDocument");
-  const { nodeIds } = await session.send("DOM.querySelectorAll", { nodeId, selector: "#storybook-root :is(a, button, input, select, tr)" });
+  const { nodeIds } = await session.send("DOM.querySelectorAll", { nodeId, selector: "#storybook-root :is(a, button, input, select, summary, tr)" });
 
   await Promise.all(nodeIds.map(id => session.send("CSS.forcePseudoState", { nodeId: id, forcedPseudoClasses: states })));
 
