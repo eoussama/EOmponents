@@ -27,7 +27,8 @@ export interface ITabsBehaviorOptions {
   onChange?: (detail: ITabsChangeDetail) => void;
   /**
    * @description
-   * Watch the DOM and pick up added / removed tabs automatically. Default `true`.
+   * Watch the DOM and pick up changes automatically: tabs that are added, removed or
+   * disabled, other ids, and a set that turns vertical. Default `true`.
    */
   observe?: boolean;
 }
@@ -40,9 +41,9 @@ export interface ITabsController {
   readonly selected: number;
   /**
    * @description
-   * Selects a tab. Does nothing for disabled or missing tabs.
+   * Selects a tab. Does nothing for disabled or missing tabs, or without an index.
    */
-  select: (index: number, options?: { focus?: boolean; silent?: boolean }) => void;
+  select: (index?: number, options?: { focus?: boolean; silent?: boolean }) => void;
   /**
    * @description
    * Re-reads tabs and panels from the DOM. Rarely needed: changes are observed automatically.

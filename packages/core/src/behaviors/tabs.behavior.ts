@@ -1,4 +1,3 @@
-import type { TNullable } from "@eoussama/core";
 import type { ITabsBehaviorOptions, ITabsChangeDetail, ITabsController } from "../types";
 import { isFunction } from "@eoussama/core";
 import { TABS_EVENT } from "../constants";
@@ -12,8 +11,8 @@ let uid = 0;
 
 const registry = new WeakMap<Element, ITabsController>();
 
-function isDisabled(tab: HTMLElement): boolean {
-  return (tab as HTMLButtonElement).disabled === true || tab.getAttribute("aria-disabled") === "true";
+function isEnabled(tab: HTMLElement): boolean {
+  return !(tab as HTMLButtonElement).disabled && tab.getAttribute("aria-disabled") !== "true";
 }
 
 /**
@@ -21,7 +20,8 @@ function isDisabled(tab: HTMLElement): boolean {
  * Turns `.eo-tabs` markup into an accessible tab set: ids, ARIA wiring,
  * roving tabindex, arrow / Home / End keys, and showing the right panel.
  *
- * Tabs are matched to panels by order. Nested tab sets are supported.
+ * Tabs are matched to panels by order. A set can hold others, in its panels or
+ * marked with `data-eo-tabs`.
  * Calling it twice on the same element returns the same controller.
  *
  * @param root - The element holding the tabs and their panels.
@@ -40,23 +40,33 @@ export function tabs(root: HTMLElement, options: ITabsBehaviorOptions = {}): ITa
 
   root.setAttribute(marker, "");
 
-  const owned = <T extends HTMLElement>(selector: string): T[] =>
-    Array.from(root.querySelectorAll<T>(selector)).filter(
-      node => node.closest(`[${marker}]`) === root,
+  // What sits in one of our panels, or in a set of its own, is not ours.
+  const edges = `[role="tabpanel"], [${data("tabs")}], [${marker}]`;
+  const owned = (role: string): HTMLElement[] =>
+    Array.from(root.querySelectorAll<HTMLElement>(`[role="${role}"]`)).filter(
+      node => node.parentElement!.closest(edges) === root,
     );
 
-  let tabList: HTMLElement[] = [];
-  let panels: HTMLElement[] = [];
+  let tabList: HTMLElement[];
+  let panels: HTMLElement[];
   let selected = -1;
+  let current: HTMLElement | undefined;
+  let turned = false;
+  let observer: MutationObserver | undefined;
 
   const apply = (): void => {
+    current = tabList[selected];
+
+    // A disabled tab cannot take the focus, not even the selected one.
+    const stop = current && isEnabled(current) ? current : tabList.find(isEnabled);
+
     tabList.forEach((tab, index) => {
       const active = index === selected;
       const panel = panels[index];
 
       tab.id ||= `${id}-tab-${index}`;
       tab.setAttribute("aria-selected", String(active));
-      tab.tabIndex = active ? 0 : -1;
+      tab.tabIndex = tab === stop ? 0 : -1;
 
       if (panel) {
         panel.id ||= `${id}-panel-${index}`;
@@ -70,34 +80,72 @@ export function tabs(root: HTMLElement, options: ITabsBehaviorOptions = {}): ITa
     });
   };
 
-  const firstEnabled = (): number => tabList.findIndex(tab => !isDisabled(tab));
-
   const refresh = (): void => {
-    tabList = owned("[role=\"tab\"]");
-    panels = owned("[role=\"tabpanel\"]");
+    tabList = owned("tab");
+    panels = owned("tabpanel");
 
-    if (selected >= tabList.length || selected < 0 || isDisabled(tabList[selected]!)) {
-      const marked = tabList.findIndex(
-        tab => tab.getAttribute("aria-selected") === "true" && !isDisabled(tab),
-      );
+    // The selected tab stays selected when it gets disabled: its panel is being read.
+    const candidates = tabList.filter(tab => tab === current || isEnabled(tab));
+    const next
+      = candidates.find(tab => tab === tabList[selected])
+        ?? candidates.find(tab => tab.getAttribute("aria-selected") === "true")
+        ?? candidates[0];
 
-      selected = marked >= 0 ? marked : firstEnabled();
+    selected = tabList.findIndex(tab => tab === next);
+
+    // The class turns the set for the eye, the attribute for screen readers and the
+    // arrow keys. A list that has the attribute without the class keeps it.
+    const vertical = root.classList.contains(`${cls("tabs")}--vertical`);
+
+    if (vertical) {
+      owned("tablist").forEach(list => list.setAttribute("aria-orientation", "vertical"));
+    }
+    else if (turned) {
+      owned("tablist").forEach(list => list.removeAttribute("aria-orientation"));
     }
 
+    turned = vertical;
     apply();
+    // The ids given just now are not changes to pick up.
+    observer?.takeRecords();
   };
 
-  const select: ITabsController["select"] = (index, { focus = false, silent = false } = {}) => {
+  // Changes made later (by a framework, by hand) are picked up automatically: tabs or
+  // panels that come and go or get another id, tabs that are disabled, a set that is
+  // turned. Unrelated changes inside panels are ignored.
+  const structural = (nodes: NodeList): boolean =>
+    Array.from(nodes).some(
+      node =>
+        node instanceof Element
+        && (node.matches(ROLES) || node.querySelector(ROLES) !== null),
+    );
+  const notice = (mutations: MutationRecord[]): void => {
+    if (mutations.some(({ type, target, addedNodes, removedNodes }) =>
+      type === "attributes"
+        ? [root, ...tabList, ...panels].includes(target as HTMLElement)
+        : structural(addedNodes) || structural(removedNodes))) {
+      refresh();
+    }
+  };
+
+  // There is no tab at -1.
+  const select: ITabsController["select"] = (index = -1, { focus = false, silent = false } = {}) => {
+    // The tab may have been added a moment ago, before the observer reports.
+    notice(observer?.takeRecords() ?? []);
+
     const tab = tabList[index];
 
-    if (!tab || isDisabled(tab)) {
+    if (!tab || !isEnabled(tab)) {
       return;
     }
 
     const changed = index !== selected;
 
-    selected = index;
-    apply();
+    if (changed) {
+      selected = index;
+      apply();
+    }
+
     if (focus) {
       tab.focus();
     }
@@ -110,100 +158,56 @@ export function tabs(root: HTMLElement, options: ITabsBehaviorOptions = {}): ITa
     }
   };
 
-  const tabOf = (event: Event): TNullable<HTMLElement> => {
-    const tab = (event.target as TNullable<Element>)?.closest<HTMLElement>("[role=\"tab\"]");
+  // The tab an event comes from, `-1` when it is none of ours.
+  const indexOf = (event: Event): number => tabList.findIndex(tab => tab.contains(event.target as Node));
 
-    return tab && tabList.includes(tab) ? tab : null;
-  };
-
-  const onClick = (event: MouseEvent): void => {
-    const tab = tabOf(event);
-
-    if (tab) {
-      select(tabList.indexOf(tab));
-    }
-  };
-
-  const move = (from: number, step: 1 | -1): number => {
-    const count = tabList.length;
-
-    for (let i = 1; i <= count; i++) {
-      const next = (from + step * i + count * i) % count;
-
-      if (!isDisabled(tabList[next]!)) {
-        return next;
-      }
-    }
-
-    return from;
-  };
+  const onClick = (event: MouseEvent): void => select(indexOf(event));
 
   const onKeydown = (event: KeyboardEvent): void => {
-    const tab = tabOf(event);
+    const index = indexOf(event);
+    const tab = tabList[index];
 
     if (!tab) {
       return;
     }
 
-    const list = tab.closest("[role=\"tablist\"]");
-    const vertical
-      = list?.getAttribute("aria-orientation") === "vertical"
-        || root.classList.contains(`${cls("tabs")}--vertical`);
+    const vertical = tab.closest("[role=\"tablist\"][aria-orientation=\"vertical\"]");
     const rtl = getComputedStyle(root).direction === "rtl";
-    const current = tabList.indexOf(tab);
 
     const forward = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
     const backward = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
 
-    let next: number;
+    // Disabled tabs are skipped, and both ends lead to the other one.
+    const enabled = tabList.filter(isEnabled);
+    const targets: Record<string, HTMLElement | undefined> = {
+      [forward]: tabList.slice(index + 1).find(isEnabled) ?? enabled[0],
+      [backward]: tabList.slice(0, index).filter(isEnabled).at(-1) ?? enabled.at(-1),
+      Home: enabled[0],
+      End: enabled.at(-1),
+    };
+    const next = targets[event.key];
 
-    if (event.key === forward) {
-      next = move(current, 1);
+    if (!next) {
+      return;
     }
-    else if (event.key === backward) {
-      next = move(current, -1);
-    }
-    else if (event.key === "Home") {
-      next = move(-1, 1);
-    }
-    else if (event.key === "End") {
-      next = move(tabList.length, -1);
-    }
-    else { return; }
 
     event.preventDefault();
     if (options.activation === "manual") {
-      tabList[next]?.focus();
+      next.focus();
     }
-    else { select(next, { focus: true }); }
+    else { select(tabList.indexOf(next), { focus: true }); }
   };
 
   root.addEventListener("click", onClick);
   root.addEventListener("keydown", onKeydown);
 
-  // Tabs or panels added / removed later (by a framework, by hand) are picked
-  // up automatically. Unrelated changes inside panels are ignored.
-  const structural = (nodes: NodeList): boolean =>
-    Array.from(nodes).some(
-      node =>
-        node instanceof Element
-        && (node.matches(ROLES) || node.querySelector(ROLES) !== null),
-    );
-  const observer
-    = options.observe !== false && isFunction(globalThis.MutationObserver)
-      ? new MutationObserver((mutations) => {
-          if (mutations.some(m => structural(m.addedNodes) || structural(m.removedNodes))) {
-            refresh();
-          }
-        })
-      : null;
-
-  observer?.observe(root, { childList: true, subtree: true });
+  if (options.observe !== false && isFunction(globalThis.MutationObserver)) {
+    observer = new MutationObserver(notice);
+    observer.observe(root, { attributeFilter: ["aria-disabled", "class", "disabled", "id"], childList: true, subtree: true });
+  }
 
   refresh();
-  if (options.selected !== undefined) {
-    select(options.selected, { silent: true });
-  }
+  select(options.selected, { silent: true });
 
   const controller: ITabsController = {
     get selected() {
